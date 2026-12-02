@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1572" height="474" viewBox="0 0 1572 474" role="img" aria-labelledby="title desc"><title id="title">C3 — Frontend e composição das áreas</title><desc id="desc">Escopo: Frontend Web. AfApp.vue e App.vue fazem parte da mesma SPA. A área anterior é exibida para ADMIN.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Frontend e composição das áreas</text><text x="30" y="94" font-size="15">Escopo: Frontend Web · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 239.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-239.4 1517.48,-239.4 1517.48,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M460.04,-8C460.04,-8 1483.08,-8 1483.08,-8 1489.08,-8 1495.08,-14 1495.08,-20 1495.08,-20 1495.08,-205 1495.08,-205 1495.08,-211 1489.08,-217 1483.08,-217 1483.08,-217 460.04,-217 460.04,-217 454.04,-217 448.04,-211 448.04,-205 448.04,-205 448.04,-20 448.04,-20 448.04,-14 454.04,-8 460.04,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="971.56" y="-200.4" font-family="Arial" font-size="14.00" fill="#526174">Frontend Web · Container</text>
+</g>
+<!-- collaborator&#45;&gt;ui_af -->
+<g id="edge1" class="edge">
+<title>collaborator&#45;&gt;ui_af</title>
+<path fill="none" stroke="#175b99" d="M319.3,-100C365.68,-100 415.6,-100 459.21,-100"/>
+<polygon fill="#175b99" stroke="#175b99" points="459.04,-102.45 466.04,-100 459.04,-97.55 459.04,-102.45"/>
+<text xml:space="preserve" text-anchor="middle" x="391.99" y="-135.1" font-family="Arial" font-size="13.00" fill="#334155">Usa os fluxos de</text>
+<text xml:space="preserve" text-anchor="middle" x="391.99" y="-119.5" font-family="Arial" font-size="13.00" fill="#334155">capacitação</text>
+<text xml:space="preserve" text-anchor="middle" x="391.99" y="-103.9" font-family="Arial" font-size="13.00" fill="#334155">[Navegador / UI]</text>
+</g>
+<!-- ui_af&#45;&gt;ui_courses -->
+<g id="edge2" class="edge">
+<title>ui_af&#45;&gt;ui_courses</title>
+<path fill="none" stroke="#175b99" d="M694.07,-100C744.11,-100 803.12,-100 854.07,-100"/>
+<polygon fill="#175b99" stroke="#175b99" points="853.99,-102.45 860.99,-100 853.99,-97.55 853.99,-102.45"/>
+<text xml:space="preserve" text-anchor="middle" x="778.16" y="-135.1" font-family="Arial" font-size="13.00" fill="#334155">Renderiza a área</text>
+<text xml:space="preserve" text-anchor="middle" x="778.16" y="-119.5" font-family="Arial" font-size="13.00" fill="#334155">anterior para ADMIN</text>
+<text xml:space="preserve" text-anchor="middle" x="778.16" y="-103.9" font-family="Arial" font-size="13.00" fill="#334155">[Vue / composição]</text>
+</g>
+<!-- ui_courses&#45;&gt;ui_game -->
+<g id="edge3" class="edge">
+<title>ui_courses&#45;&gt;ui_game</title>
+<path fill="none" stroke="#175b99" d="M1088.86,-100C1136.57,-100 1192.27,-100 1240.83,-100"/>
+<polygon fill="#175b99" stroke="#175b99" points="1240.67,-102.45 1247.67,-100 1240.67,-97.55 1240.67,-102.45"/>
+<text xml:space="preserve" text-anchor="middle" x="1168.92" y="-135.1" font-family="Arial" font-size="13.00" fill="#334155">Renderiza o painel</text>
+<text xml:space="preserve" text-anchor="middle" x="1168.92" y="-119.5" font-family="Arial" font-size="13.00" fill="#334155">de progresso</text>
+<text xml:space="preserve" text-anchor="middle" x="1168.92" y="-103.9" font-family="Arial" font-size="13.00" fill="#334155">[Vue / composição]</text>
+</g>
+<!-- collaborator -->
+<g id="node1" class="node">
+<title>collaborator</title>
+<ellipse fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" cx="159.47" cy="-100" rx="159.47" ry="83.72"/>
+<text xml:space="preserve" text-anchor="start" x="102.99" y="-132.5" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Colaborador</text>
+<text xml:space="preserve" text-anchor="start" x="136.12" y="-101.8" font-family="Arial" font-size="12.00" fill="#334155">[Pessoa]</text>
+<text xml:space="preserve" text-anchor="start" x="88.6" y="-72.4" font-family="Arial" font-size="15.00" fill="#334155">Desenvolve a própria</text>
+<text xml:space="preserve" text-anchor="start" x="116.94" y="-54.4" font-family="Arial" font-size="15.00" fill="#334155">capacitação.</text>
+</g>
+<!-- ui_af -->
+<g id="node2" class="node">
+<title>ui_af</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M681.56,-163.4C681.56,-163.4 480.04,-163.4 480.04,-163.4 474.04,-163.4 468.04,-157.4 468.04,-151.4 468.04,-151.4 468.04,-48.6 468.04,-48.6 468.04,-42.6 474.04,-36.6 480.04,-36.6 480.04,-36.6 681.56,-36.6 681.56,-36.6 687.56,-36.6 693.56,-42.6 693.56,-48.6 693.56,-48.6 693.56,-151.4 693.56,-151.4 693.56,-157.4 687.56,-163.4 681.56,-163.4"/>
+<text xml:space="preserve" text-anchor="start" x="532.23" y="-136.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Área da AF</text>
+<text xml:space="preserve" text-anchor="start" x="543.11" y="-106" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="570.12" y="-79.6" font-family="Arial" font-size="12.00" fill="#334155">Vue</text>
+<text xml:space="preserve" text-anchor="start" x="490.75" y="-50.2" font-family="Arial" font-size="15.00" fill="#334155">Apresenta os fluxos da AF.</text>
+</g>
+<!-- ui_courses -->
+<g id="node3" class="node">
+<title>ui_courses</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1076.29,-172.4C1076.29,-172.4 874.77,-172.4 874.77,-172.4 868.77,-172.4 862.77,-166.4 862.77,-160.4 862.77,-160.4 862.77,-39.6 862.77,-39.6 862.77,-33.6 868.77,-27.6 874.77,-27.6 874.77,-27.6 1076.29,-27.6 1076.29,-27.6 1082.29,-27.6 1088.29,-33.6 1088.29,-39.6 1088.29,-39.6 1088.29,-160.4 1088.29,-160.4 1088.29,-166.4 1082.29,-172.4 1076.29,-172.4"/>
+<text xml:space="preserve" text-anchor="start" x="908.46" y="-145.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Área de cursos</text>
+<text xml:space="preserve" text-anchor="start" x="937.84" y="-115" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="964.85" y="-88.6" font-family="Arial" font-size="12.00" fill="#334155">Vue</text>
+<text xml:space="preserve" text-anchor="start" x="894.64" y="-59.2" font-family="Arial" font-size="15.00" fill="#334155">Busca e andamento dos</text>
+<text xml:space="preserve" text-anchor="start" x="951.35" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">cursos.</text>
+</g>
+<!-- ui_game -->
+<g id="node4" class="node">
+<title>ui_game</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1463.08,-163.4C1463.08,-163.4 1261.56,-163.4 1261.56,-163.4 1255.56,-163.4 1249.56,-157.4 1249.56,-151.4 1249.56,-151.4 1249.56,-48.6 1249.56,-48.6 1249.56,-42.6 1255.56,-36.6 1261.56,-36.6 1261.56,-36.6 1463.08,-36.6 1463.08,-36.6 1469.08,-36.6 1475.08,-42.6 1475.08,-48.6 1475.08,-48.6 1475.08,-151.4 1475.08,-151.4 1475.08,-157.4 1469.08,-163.4 1463.08,-163.4"/>
+<text xml:space="preserve" text-anchor="start" x="1263.07" y="-136.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Painel de gamificação</text>
+<text xml:space="preserve" text-anchor="start" x="1324.63" y="-106" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1351.64" y="-79.6" font-family="Arial" font-size="12.00" fill="#334155">Vue</text>
+<text xml:space="preserve" text-anchor="start" x="1264.77" y="-50.2" font-family="Arial" font-size="15.00" fill="#334155">Ranking, moedas e resgates.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1542" y1="404" y2="404" stroke="#D8E0E8"/><text x="30" y="427">AfApp.vue e App.vue fazem parte da mesma SPA. A área anterior é exibida para ADMIN.</text><text x="30" y="449">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

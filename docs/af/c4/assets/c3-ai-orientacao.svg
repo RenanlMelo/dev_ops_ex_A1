@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1672" viewBox="0 0 1000 1672" role="img" aria-labelledby="title desc">
+<title id="title">Componentes — AI Orchestrator: orientação</title><desc id="desc">Escopo: AI Orchestrator. Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados. Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#17324D"><text x="26" y="25" font-size="11" letter-spacing="2">FORMA / ARQUITETURA DE SOFTWARE</text><text x="26" y="58" font-size="24" font-weight="bold">Componentes — AI Orchestrator: orientação</text><text x="26" y="85" font-size="13">Escopo: AI Orchestrator · Implementado · revisão 2026-12-01 · v1.2</text></g>
+<g transform="translate(55,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1435.64)">
+<title>c3_ai_orientacao</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-1435.64 871.55,-1435.64 871.55,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#8591a0" stroke-dasharray="5,2" d="M20,-222.04C20,-222.04 437,-222.04 437,-222.04 443,-222.04 449,-228.04 449,-234.04 449,-234.04 449,-1397.64 449,-1397.64 449,-1403.64 443,-1409.64 437,-1409.64 437,-1409.64 20,-1409.64 20,-1409.64 14,-1409.64 8,-1403.64 8,-1397.64 8,-1397.64 8,-234.04 8,-234.04 8,-228.04 14,-222.04 20,-222.04"/>
+<text xml:space="preserve" text-anchor="middle" x="113.82" y="-1391.24" font-family="Arial" font-size="16.00" fill="#364152">AI Orchestrator · Container</text>
+</g>
+<!-- core&#45;&gt;ai_auth -->
+<g id="edge1" class="edge">
+<title>core&#45;&gt;ai_auth</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M659.67,-147.95C687.78,-184.92 716,-222.04 716,-222.04 716,-222.04 749,-312.56 749,-312.56 749,-1030.48 749,-1030.48 749,-1030.48 749,-1030.48 559.19,-1136.21 428.62,-1208.93"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="427.66,-1206.66 422.74,-1212.21 430.04,-1210.95 427.66,-1206.66"/>
+<text xml:space="preserve" text-anchor="middle" x="801.27" y="-677.82" font-family="Arial" font-size="11.00" fill="#334155">Inicia orientação com</text>
+<text xml:space="preserve" text-anchor="middle" x="801.27" y="-664.62" font-family="Arial" font-size="11.00" fill="#334155">contexto confiável</text>
+<text xml:space="preserve" text-anchor="middle" x="801.27" y="-651.42" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- ai_auth&#45;&gt;ai_api -->
+<g id="edge2" class="edge">
+<title>ai_auth&#45;&gt;ai_api</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M303.78,-1196.37C302.35,-1169.33 300.75,-1139.1 299.31,-1111.92"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="301.77,-1112.12 298.96,-1105.26 296.88,-1112.38 301.77,-1112.12"/>
+<text xml:space="preserve" text-anchor="middle" x="353.95" y="-1159.9" font-family="Arial" font-size="11.00" fill="#334155">Libera a chamada de</text>
+<text xml:space="preserve" text-anchor="middle" x="353.95" y="-1146.7" font-family="Arial" font-size="11.00" fill="#334155">serviço</text>
+<text xml:space="preserve" text-anchor="middle" x="353.95" y="-1133.5" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- ai_api&#45;&gt;ai_guide -->
+<g id="edge3" class="edge">
+<title>ai_api&#45;&gt;ai_guide</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M293.47,-955.46C292.91,-928.71 292.28,-898.28 291.7,-870.84"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="294.16,-871.03 291.56,-864.09 289.26,-871.14 294.16,-871.03"/>
+<text xml:space="preserve" text-anchor="middle" x="359.76" y="-918.86" font-family="Arial" font-size="11.00" fill="#334155">Encaminha pedido e opção</text>
+<text xml:space="preserve" text-anchor="middle" x="359.76" y="-905.66" font-family="Arial" font-size="11.00" fill="#334155">de salvar</text>
+<text xml:space="preserve" text-anchor="middle" x="359.76" y="-892.46" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- ai_guide&#45;&gt;ai_tools -->
+<g id="edge5" class="edge">
+<title>ai_guide&#45;&gt;ai_tools</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M197.81,-714.25C141.61,-669.63 80.51,-621.12 80.51,-621.12 80.51,-621.12 80.51,-473.68 80.51,-473.68 80.51,-473.68 146.96,-427.81 208.5,-385.32"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="209.85,-387.37 214.22,-381.37 207.07,-383.34 209.85,-387.37"/>
+<text xml:space="preserve" text-anchor="middle" x="131.26" y="-557.3" font-family="Arial" font-size="11.00" fill="#334155">Executa workflow</text>
+<text xml:space="preserve" text-anchor="middle" x="131.26" y="-544.1" font-family="Arial" font-size="11.00" fill="#334155">autorizado de salvar</text>
+<text xml:space="preserve" text-anchor="middle" x="131.26" y="-530.9" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- ai_guide&#45;&gt;ai_chat -->
+<g id="edge4" class="edge">
+<title>ai_guide&#45;&gt;ai_chat</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M296.41,-714.42C298.76,-687.67 301.44,-657.24 303.85,-629.8"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="306.27,-630.23 304.44,-623.04 301.39,-629.8 306.27,-630.23"/>
+<text xml:space="preserve" text-anchor="middle" x="354.65" y="-677.82" font-family="Arial" font-size="11.00" fill="#334155">Solicita orientação ou</text>
+<text xml:space="preserve" text-anchor="middle" x="354.65" y="-664.62" font-family="Arial" font-size="11.00" fill="#334155">plano estruturado</text>
+<text xml:space="preserve" text-anchor="middle" x="354.65" y="-651.42" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- ai_tools&#45;&gt;core -->
+<g id="edge7" class="edge">
+<title>ai_tools&#45;&gt;core</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M392.23,-246.62C427.93,-217.64 470.13,-183.39 507.43,-153.11"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="508.67,-155.26 512.56,-148.95 505.58,-151.46 508.67,-155.26"/>
+<text xml:space="preserve" text-anchor="middle" x="534.35" y="-204.14" font-family="Arial" font-size="11.00" fill="#334155">Invoca ferramentas com</text>
+<text xml:space="preserve" text-anchor="middle" x="534.35" y="-190.94" font-family="Arial" font-size="11.00" fill="#334155">sessão e consentimento</text>
+<text xml:space="preserve" text-anchor="middle" x="534.35" y="-177.74" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- ai_chat&#45;&gt;ai_tools -->
+<g id="edge6" class="edge">
+<title>ai_chat&#45;&gt;ai_tools</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M311,-473.36C311,-446.53 311,-416.14 311,-389.18"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="313.45,-389.22 311,-382.22 308.55,-389.22 313.45,-389.22"/>
+<text xml:space="preserve" text-anchor="middle" x="366.03" y="-436.78" font-family="Arial" font-size="11.00" fill="#334155">Executa callbacks de</text>
+<text xml:space="preserve" text-anchor="middle" x="366.03" y="-423.58" font-family="Arial" font-size="11.00" fill="#334155">leitura</text>
+<text xml:space="preserve" text-anchor="middle" x="366.03" y="-410.38" font-family="Arial" font-size="11.00" fill="#334155">[Java / Spring AI tools]</text>
+</g>
+<!-- ai_chat&#45;&gt;ollama -->
+<g id="edge8" class="edge">
+<title>ai_chat&#45;&gt;ollama</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M397.95,-473.36C431.13,-445.49 468.9,-413.77 501.9,-386.04"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="503.38,-388 507.17,-381.62 500.23,-384.25 503.38,-388"/>
+<text xml:space="preserve" text-anchor="middle" x="539.15" y="-436.78" font-family="Arial" font-size="11.00" fill="#334155">Gera resposta ou proposta</text>
+<text xml:space="preserve" text-anchor="middle" x="539.15" y="-423.58" font-family="Arial" font-size="11.00" fill="#334155">de plano</text>
+<text xml:space="preserve" text-anchor="middle" x="539.15" y="-410.38" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / Ollama API]</text>
+</g>
+<!-- core -->
+<g id="node1" class="node">
+<title>core</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="716.76,-147.44 491.24,-147.44 491.24,0 716.76,0 716.76,-147.44"/>
+<text xml:space="preserve" text-anchor="start" x="585.77" y="-122.72" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Core</text>
+<text xml:space="preserve" text-anchor="start" x="577.1" y="-93.92" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="546.82" y="-68.72" font-family="Arial" font-size="11.00" fill="#17324d">Java 21 / Spring Boot 4</text>
+<text xml:space="preserve" text-anchor="start" x="520.94" y="-42.52" font-family="Arial" font-size="12.00" fill="#17324d">Regras de negócio, identidade,</text>
+<text xml:space="preserve" text-anchor="start" x="523.95" y="-28.12" font-family="Arial" font-size="12.00" fill="#17324d">consentimento, documentos e</text>
+<text xml:space="preserve" text-anchor="start" x="539.62" y="-13.72" font-family="Arial" font-size="12.00" fill="#17324d">pedidos de treinamento.</text>
+</g>
+<!-- ai_auth -->
+<g id="node2" class="node">
+<title>ai_auth</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="420.76,-1357.44 195.24,-1357.44 195.24,-1196.8 420.76,-1196.8 420.76,-1357.44"/>
+<text xml:space="preserve" text-anchor="start" x="237.74" y="-1332.72" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Acesso de serviço</text>
+<text xml:space="preserve" text-anchor="start" x="273.45" y="-1303.92" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="274.08" y="-1278.72" font-family="Arial" font-size="11.00" fill="#17324d">Servlet Filter /</text>
+<text xml:space="preserve" text-anchor="start" x="254.8" y="-1265.52" font-family="Arial" font-size="11.00" fill="#17324d">ServiceAuthentication</text>
+<text xml:space="preserve" text-anchor="start" x="257.3" y="-1239.32" font-family="Arial" font-size="12.00" fill="#17324d">Valida a credencial</text>
+<text xml:space="preserve" text-anchor="start" x="227.62" y="-1224.92" font-family="Arial" font-size="12.00" fill="#17324d">compartilhada antes das rotas</text>
+<text xml:space="preserve" text-anchor="start" x="269.31" y="-1210.52" font-family="Arial" font-size="12.00" fill="#17324d">internas de IA.</text>
+</g>
+<!-- ai_api -->
+<g id="node3" class="node">
+<title>ai_api</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="407.76,-1103.2 182.24,-1103.2 182.24,-955.76 407.76,-955.76 407.76,-1103.2"/>
+<text xml:space="preserve" text-anchor="start" x="259.88" y="-1078.48" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">API de IA</text>
+<text xml:space="preserve" text-anchor="start" x="260.45" y="-1049.68" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="232.03" y="-1024.48" font-family="Arial" font-size="11.00" fill="#17324d">Spring MVC / AiController</text>
+<text xml:space="preserve" text-anchor="start" x="207.6" y="-998.28" font-family="Arial" font-size="12.00" fill="#17324d">Recebe pedidos autenticados de</text>
+<text xml:space="preserve" text-anchor="start" x="218.95" y="-983.88" font-family="Arial" font-size="12.00" fill="#17324d">indexação, recomendação e</text>
+<text xml:space="preserve" text-anchor="start" x="264.98" y="-969.48" font-family="Arial" font-size="12.00" fill="#17324d">orientação.</text>
+</g>
+<!-- ai_guide -->
+<g id="node4" class="node">
+<title>ai_guide</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="402.76,-862.16 177.24,-862.16 177.24,-714.72 402.76,-714.72 402.76,-862.16"/>
+<text xml:space="preserve" text-anchor="start" x="200.65" y="-837.44" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Orientação e propostas</text>
+<text xml:space="preserve" text-anchor="start" x="255.45" y="-808.64" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="220.91" y="-783.44" font-family="Arial" font-size="11.00" fill="#17324d">Spring AI / GuidanceService</text>
+<text xml:space="preserve" text-anchor="start" x="223.63" y="-757.24" font-family="Arial" font-size="12.00" fill="#17324d">Gera propostas e solicita</text>
+<text xml:space="preserve" text-anchor="start" x="226.96" y="-742.84" font-family="Arial" font-size="12.00" fill="#17324d">gravação autorizada ao</text>
+<text xml:space="preserve" text-anchor="start" x="205.29" y="-728.44" font-family="Arial" font-size="12.00" fill="#17324d">responsável por Aprendizagem.</text>
+</g>
+<!-- ai_tools -->
+<g id="node5" class="node">
+<title>ai_tools</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="423.76,-380.08 198.24,-380.08 198.24,-247.04 423.76,-247.04 423.76,-380.08"/>
+<text xml:space="preserve" text-anchor="start" x="211.42" y="-355.36" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Adaptador de ferramentas</text>
+<text xml:space="preserve" text-anchor="start" x="276.45" y="-326.56" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="251.39" y="-301.36" font-family="Arial" font-size="11.00" fill="#17324d">Spring AI / LearnerTools</text>
+<text xml:space="preserve" text-anchor="start" x="234.63" y="-275.16" font-family="Arial" font-size="12.00" fill="#17324d">Mantém contexto confiável e</text>
+<text xml:space="preserve" text-anchor="start" x="223.29" y="-260.76" font-family="Arial" font-size="12.00" fill="#17324d">encaminha ferramentas ao Core.</text>
+</g>
+<!-- ai_chat -->
+<g id="node6" class="node">
+<title>ai_chat</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="423.76,-621.12 198.24,-621.12 198.24,-473.68 423.76,-473.68 423.76,-621.12"/>
+<text xml:space="preserve" text-anchor="start" x="239.87" y="-596.4" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Cliente de geração</text>
+<text xml:space="preserve" text-anchor="start" x="276.45" y="-567.6" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="258.11" y="-542.4" font-family="Arial" font-size="11.00" fill="#17324d">Spring AI / ChatClient</text>
+<text xml:space="preserve" text-anchor="start" x="230.96" y="-516.2" font-family="Arial" font-size="12.00" fill="#17324d">Solicita geração estruturada e</text>
+<text xml:space="preserve" text-anchor="start" x="256.3" y="-501.8" font-family="Arial" font-size="12.00" fill="#17324d">suporta callbacks de</text>
+<text xml:space="preserve" text-anchor="start" x="277.32" y="-487.4" font-family="Arial" font-size="12.00" fill="#17324d">ferramentas.</text>
+</g>
+<!-- ollama -->
+<g id="node7" class="node">
+<title>ollama</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="699.76,-380.08 474.24,-380.08 474.24,-247.04 699.76,-247.04 699.76,-380.08"/>
+<text xml:space="preserve" text-anchor="start" x="528.76" y="-355.36" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Inferência local</text>
+<text xml:space="preserve" text-anchor="start" x="560.1" y="-326.56" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="569.58" y="-301.36" font-family="Arial" font-size="11.00" fill="#17324d">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="503.28" y="-275.16" font-family="Arial" font-size="12.00" fill="#17324d">Gera texto com qwen2.5:1.5b e</text>
+<text xml:space="preserve" text-anchor="start" x="512.64" y="-260.76" font-family="Arial" font-size="12.00" fill="#17324d">embeddings com all&#45;minilm.</text>
+</g>
+</g>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" fill="#334155"><line x1="26" x2="974" y1="1584" y2="1584" stroke="#D7DEE7"/><text x="26" y="1607">Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados</text><text x="26" y="1630">Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</text><text x="26" y="1653" fill="#526174">c3-ai-orientacao · Fontes versionadas: tools/model.mjs e source/c4-codigo-*.mmd</text></g></svg>

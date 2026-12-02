@@ -1,0 +1,22 @@
+---
+title: "Pedidos, outbox e resultados de treinamento"
+---
+flowchart LR
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+  core_training["Pedidos de treinamento<br/>[Componente · Java / Transactions]<br/>Grava job e outbox."]
+  core_messaging["Mensageria de treino<br/>[Componente · Spring AMQP]<br/>Publica e consome eventos."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+  broker["RabbitMQ<br/>[Container · AMQP]<br/>Transporta pedidos e resultados."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  subgraph scope["Core · Container"]
+    core_api
+    core_training
+    core_messaging
+    core_store
+  end
+  core_store -->|"Executa SQL da AF [JDBC / SQL]"| coredb
+  core_api -->|"Cria e acompanha pedidos [Java / em processo]"| core_training
+  core_training -->|"Grava job e outbox atomicamente [Java / em processo]"| core_store
+  core_messaging -->|"Lê pendências e confirma entrega [Java / em processo]"| core_store
+  core_messaging -->|"Aplica resultado recebido [Java / em processo]"| core_training
+  core_messaging -.->|"Publica pedidos e escuta resultados [AMQP]"| broker

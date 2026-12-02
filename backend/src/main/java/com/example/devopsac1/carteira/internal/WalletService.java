@@ -9,6 +9,7 @@ import com.example.devopsac1.shared.CommittedMetrics;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Wallet remains inside gamification so reward debits join the redemption transaction. */
 @Service
 public class WalletService implements WalletOperations, WalletQuery {
     private final WalletEntryRepository repository;

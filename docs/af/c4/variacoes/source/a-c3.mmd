@@ -1,0 +1,23 @@
+---
+title: "Quem autoriza e salva o plano"
+---
+flowchart LR
+    core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+    core_agents["Coordenação do agente<br/>[Componente · Java / AfAgentService]<br/>Encaminha a ferramenta."]
+    core_plans["Planos de Aprendizagem<br/>[Componente · Java / AfStudyPlanService]<br/>Valida e salva o plano."]
+    core_consents["Consentimento<br/>[Componente · Java / AfLearningConsentService]<br/>Autoriza o uso do recurso."]
+    courses["Catálogo de cursos<br/>[Componente · Java / CourseCatalog]<br/>Fornece IDs e nomes oficiais."]
+    core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+    subgraph scope["Container Core · componentes selecionados"]
+        core_api
+        core_agents
+        core_plans
+        core_consents
+        courses
+        core_store
+    end
+    core_api -->|"Encaminha"| core_agents
+    core_agents -->|"Solicita gravação"| core_plans
+    core_plans -->|"Autoriza"| core_consents
+    core_plans -->|"Valida cursos"| courses
+    core_plans -->|"Persiste"| core_store

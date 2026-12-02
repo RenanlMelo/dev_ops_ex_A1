@@ -1,9 +1,11 @@
 const BASE = '/api'
 
 async function request(path, options = {}) {
+  const token = sessionStorage.getItem('af-token')
+  const multipart = options.body instanceof FormData
   const response = await fetch(`${BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options
+    ...options,
+    headers: { ...(multipart ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers }
   })
 
   if (!response.ok) {
@@ -14,8 +16,11 @@ async function request(path, options = {}) {
   }
 
   if (response.status === 204) return null
-  return response.json()
+  const text = await response.text()
+  return text ? JSON.parse(text) : null
 }
+
+export const afRequest = request
 
 export function createStudent(name) {
   return request('/students', { method: 'POST', body: JSON.stringify({ name }) })

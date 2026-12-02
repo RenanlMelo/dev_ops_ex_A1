@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1478" height="659" viewBox="0 0 1478 659" role="img" aria-labelledby="title desc"><title id="title">C3 — Acesso e encaminhamento da API de IA</title><desc id="desc">Escopo: AI Orchestrator. O filtro de serviço valida a chave compartilhada antes das rotas internas.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Acesso e encaminhamento da API de IA</text><text x="30" y="94" font-size="15">Escopo: AI Orchestrator · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 424.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-424.4 1424.06,-424.4 1424.06,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M389.04,-8C389.04,-8 1389.66,-8 1389.66,-8 1395.66,-8 1401.66,-14 1401.66,-20 1401.66,-20 1401.66,-390 1401.66,-390 1401.66,-396 1395.66,-402 1389.66,-402 1389.66,-402 389.04,-402 389.04,-402 383.04,-402 377.04,-396 377.04,-390 377.04,-390 377.04,-20 377.04,-20 377.04,-14 383.04,-8 389.04,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="889.35" y="-385.4" font-family="Arial" font-size="14.00" fill="#526174">AI Orchestrator · Container</text>
+</g>
+<!-- core&#45;&gt;ai_auth -->
+<g id="edge1" class="edge">
+<title>core&#45;&gt;ai_auth</title>
+<path fill="none" stroke="#175b99" d="M225.91,-161C276.68,-161 336.78,-161 388.49,-161"/>
+<polygon fill="#175b99" stroke="#175b99" points="388.2,-163.45 395.2,-161 388.2,-158.55 388.2,-163.45"/>
+<text xml:space="preserve" text-anchor="middle" x="309.78" y="-196.1" font-family="Arial" font-size="13.00" fill="#334155">Envia documento ou</text>
+<text xml:space="preserve" text-anchor="middle" x="309.78" y="-180.5" font-family="Arial" font-size="13.00" fill="#334155">pergunta autorizada</text>
+<text xml:space="preserve" text-anchor="middle" x="309.78" y="-164.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- ai_auth&#45;&gt;ai_api -->
+<g id="edge2" class="edge">
+<title>ai_auth&#45;&gt;ai_api</title>
+<path fill="none" stroke="#175b99" d="M622.96,-161C661.68,-161 705.22,-161 744.59,-161"/>
+<polygon fill="#175b99" stroke="#175b99" points="744.41,-163.45 751.41,-161 744.41,-158.55 744.41,-163.45"/>
+<text xml:space="preserve" text-anchor="middle" x="688.03" y="-164.9" font-family="Arial" font-size="13.00" fill="#334155">Libera acesso</text>
+</g>
+<!-- ai_api&#45;&gt;ai_rag -->
+<g id="edge3" class="edge">
+<title>ai_api&#45;&gt;ai_rag</title>
+<path fill="none" stroke="#175b99" d="M979.53,-143.64C1030.12,-135.82 1089.94,-126.57 1141.46,-118.61"/>
+<polygon fill="#175b99" stroke="#175b99" points="1141.62,-121.06 1148.16,-117.57 1140.87,-116.22 1141.62,-121.06"/>
+<text xml:space="preserve" text-anchor="middle" x="1061.48" y="-143.43" font-family="Arial" font-size="13.00" fill="#334155">Indexa / recomenda</text>
+</g>
+<!-- ai_api&#45;&gt;ai_guide -->
+<g id="edge4" class="edge">
+<title>ai_api&#45;&gt;ai_guide</title>
+<path fill="none" stroke="#175b99" d="M979.53,-196.28C1028.18,-211.57 1085.35,-229.55 1135.48,-245.3"/>
+<polygon fill="#175b99" stroke="#175b99" points="1134.61,-247.59 1142.02,-247.36 1136.07,-242.92 1134.61,-247.59"/>
+<text xml:space="preserve" text-anchor="middle" x="1061.48" y="-241.65" font-family="Arial" font-size="13.00" fill="#334155">Orienta</text>
+</g>
+<!-- core -->
+<g id="node1" class="node">
+<title>core</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M213.52,-233.4C213.52,-233.4 12,-233.4 12,-233.4 6,-233.4 0,-227.4 0,-221.4 0,-221.4 0,-100.6 0,-100.6 0,-94.6 6,-88.6 12,-88.6 12,-88.6 213.52,-88.6 213.52,-88.6 219.52,-88.6 225.52,-94.6 225.52,-100.6 225.52,-100.6 225.52,-221.4 225.52,-221.4 225.52,-227.4 219.52,-233.4 213.52,-233.4"/>
+<text xml:space="preserve" text-anchor="start" x="91.12" y="-206.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Core</text>
+<text xml:space="preserve" text-anchor="start" x="83.41" y="-176" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="81.41" y="-149.6" font-family="Arial" font-size="12.00" fill="#334155">Spring Boot</text>
+<text xml:space="preserve" text-anchor="start" x="41.89" y="-120.2" font-family="Arial" font-size="15.00" fill="#334155">Executa as regras de</text>
+<text xml:space="preserve" text-anchor="start" x="84.41" y="-102.2" font-family="Arial" font-size="15.00" fill="#334155">negócio.</text>
+</g>
+<!-- ai_auth -->
+<g id="node2" class="node">
+<title>ai_auth</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M610.56,-224.4C610.56,-224.4 409.04,-224.4 409.04,-224.4 403.04,-224.4 397.04,-218.4 397.04,-212.4 397.04,-212.4 397.04,-109.6 397.04,-109.6 397.04,-103.6 403.04,-97.6 409.04,-97.6 409.04,-97.6 610.56,-97.6 610.56,-97.6 616.56,-97.6 622.56,-103.6 622.56,-109.6 622.56,-109.6 622.56,-212.4 622.56,-212.4 622.56,-218.4 616.56,-224.4 610.56,-224.4"/>
+<text xml:space="preserve" text-anchor="start" x="426.37" y="-197.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Acesso de serviço</text>
+<text xml:space="preserve" text-anchor="start" x="472.11" y="-167" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="476.13" y="-140.6" font-family="Arial" font-size="12.00" fill="#334155">Servlet Filter</text>
+<text xml:space="preserve" text-anchor="start" x="433.5" y="-111.2" font-family="Arial" font-size="15.00" fill="#334155">Valida a chave interna.</text>
+</g>
+<!-- ai_api -->
+<g id="node3" class="node">
+<title>ai_api</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M967.02,-224.4C967.02,-224.4 765.5,-224.4 765.5,-224.4 759.5,-224.4 753.5,-218.4 753.5,-212.4 753.5,-212.4 753.5,-109.6 753.5,-109.6 753.5,-103.6 759.5,-97.6 765.5,-97.6 765.5,-97.6 967.02,-97.6 967.02,-97.6 973.02,-97.6 979.02,-103.6 979.02,-109.6 979.02,-109.6 979.02,-212.4 979.02,-212.4 979.02,-218.4 973.02,-224.4 967.02,-224.4"/>
+<text xml:space="preserve" text-anchor="start" x="824.56" y="-197.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">API de IA</text>
+<text xml:space="preserve" text-anchor="start" x="828.57" y="-167" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="833.92" y="-140.6" font-family="Arial" font-size="12.00" fill="#334155">Spring MVC</text>
+<text xml:space="preserve" text-anchor="start" x="781.21" y="-111.2" font-family="Arial" font-size="15.00" fill="#334155">Recebe operações de IA.</text>
+</g>
+<!-- ai_rag -->
+<g id="node4" class="node">
+<title>ai_rag</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1363.55,-172.4C1363.55,-172.4 1162.03,-172.4 1162.03,-172.4 1156.03,-172.4 1150.03,-166.4 1150.03,-160.4 1150.03,-160.4 1150.03,-39.6 1150.03,-39.6 1150.03,-33.6 1156.03,-27.6 1162.03,-27.6 1162.03,-27.6 1363.55,-27.6 1363.55,-27.6 1369.55,-27.6 1375.55,-33.6 1375.55,-39.6 1375.55,-39.6 1375.55,-160.4 1375.55,-160.4 1375.55,-166.4 1369.55,-172.4 1363.55,-172.4"/>
+<text xml:space="preserve" text-anchor="start" x="1184.66" y="-145.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Indexação e RAG</text>
+<text xml:space="preserve" text-anchor="start" x="1225.1" y="-115" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1238.11" y="-88.6" font-family="Arial" font-size="12.00" fill="#334155">Spring AI</text>
+<text xml:space="preserve" text-anchor="start" x="1199.84" y="-59.2" font-family="Arial" font-size="15.00" fill="#334155">Recupera contexto</text>
+<text xml:space="preserve" text-anchor="start" x="1225.68" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">autorizado.</text>
+</g>
+<!-- ai_guide -->
+<g id="node5" class="node">
+<title>ai_guide</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1369.66,-357.4C1369.66,-357.4 1155.93,-357.4 1155.93,-357.4 1149.93,-357.4 1143.93,-351.4 1143.93,-345.4 1143.93,-345.4 1143.93,-224.6 1143.93,-224.6 1143.93,-218.6 1149.93,-212.6 1155.93,-212.6 1155.93,-212.6 1369.66,-212.6 1369.66,-212.6 1375.66,-212.6 1381.66,-218.6 1381.66,-224.6 1381.66,-224.6 1381.66,-345.4 1381.66,-345.4 1381.66,-351.4 1375.66,-357.4 1369.66,-357.4"/>
+<text xml:space="preserve" text-anchor="start" x="1156.69" y="-330.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Orientação e propostas</text>
+<text xml:space="preserve" text-anchor="start" x="1225.1" y="-300" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1238.11" y="-273.6" font-family="Arial" font-size="12.00" fill="#334155">Spring AI</text>
+<text xml:space="preserve" text-anchor="start" x="1181.91" y="-244.2" font-family="Arial" font-size="15.00" fill="#334155">Coordena o workflow do</text>
+<text xml:space="preserve" text-anchor="start" x="1237.77" y="-226.2" font-family="Arial" font-size="15.00" fill="#334155">agente.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1448" y1="589" y2="589" stroke="#D8E0E8"/><text x="30" y="612">O filtro de serviço valida a chave compartilhada antes das rotas internas.</text><text x="30" y="634">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

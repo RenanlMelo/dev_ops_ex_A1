@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1427" height="960" viewBox="0 0 1427 960" role="img" aria-labelledby="title desc"><title id="title">C3 — Coordenação e consentimento de Aprendizagem</title><desc id="desc">Escopo: Core. A coordenação não acessa tabelas. O proprietário do recurso aplica consentimento, validade, revogação e auditoria.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Coordenação e consentimento de Aprendizagem</text><text x="30" y="94" font-size="15">Escopo: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 725.8)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-725.8 1372.3,-725.8 1372.3,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-146.4C20,-146.4 1337.9,-146.4 1337.9,-146.4 1343.9,-146.4 1349.9,-152.4 1349.9,-158.4 1349.9,-158.4 1349.9,-691.4 1349.9,-691.4 1349.9,-697.4 1343.9,-703.4 1337.9,-703.4 1337.9,-703.4 20,-703.4 20,-703.4 14,-703.4 8,-697.4 8,-691.4 8,-691.4 8,-158.4 8,-158.4 8,-152.4 14,-146.4 20,-146.4"/>
+<text xml:space="preserve" text-anchor="middle" x="678.95" y="-686.8" font-family="Arial" font-size="14.00" fill="#526174">Core · Container</text>
+</g>
+<!-- core_api&#45;&gt;core_agents -->
+<g id="edge1" class="edge">
+<title>core_api&#45;&gt;core_agents</title>
+<path fill="none" stroke="#175b99" d="M253.84,-503.97C280.95,-494.19 310.14,-483.66 337.93,-473.64"/>
+<polygon fill="#175b99" stroke="#175b99" points="338.55,-476.02 344.31,-471.34 336.89,-471.41 338.55,-476.02"/>
+<text xml:space="preserve" text-anchor="middle" x="299.84" y="-496.81" font-family="Arial" font-size="13.00" fill="#334155">Orienta</text>
+</g>
+<!-- core_api&#45;&gt;core_consents -->
+<g id="edge2" class="edge">
+<title>core_api&#45;&gt;core_consents</title>
+<path fill="none" stroke="#175b99" d="M254.07,-552.51C383.42,-561.85 595.09,-577.13 727.74,-586.71"/>
+<polygon fill="#175b99" stroke="#175b99" points="727.3,-589.13 734.46,-587.19 727.66,-584.25 727.3,-589.13"/>
+<text xml:space="preserve" text-anchor="middle" x="467.11" y="-579.7" font-family="Arial" font-size="13.00" fill="#334155">Autoriza / revoga</text>
+</g>
+<!-- core_agents&#45;&gt;core_learning -->
+<g id="edge3" class="edge">
+<title>core_agents&#45;&gt;core_learning</title>
+<path fill="none" stroke="#175b99" d="M588.61,-422.64C632.92,-420.89 683.09,-418.91 727.42,-417.16"/>
+<polygon fill="#175b99" stroke="#175b99" points="727.51,-419.61 734.41,-416.89 727.32,-414.72 727.51,-419.61"/>
+<text xml:space="preserve" text-anchor="middle" x="662.21" y="-425.14" font-family="Arial" font-size="13.00" fill="#334155">Consulta dados</text>
+</g>
+<!-- core_agents&#45;&gt;core_consents -->
+<g id="edge4" class="edge">
+<title>core_agents&#45;&gt;core_consents</title>
+<path fill="none" stroke="#175b99" d="M588.61,-480.67C633.2,-500.39 683.72,-522.72 728.25,-542.41"/>
+<polygon fill="#175b99" stroke="#175b99" points="727.14,-544.6 734.54,-545.19 729.12,-540.12 727.14,-544.6"/>
+<text xml:space="preserve" text-anchor="middle" x="662.21" y="-535.29" font-family="Arial" font-size="13.00" fill="#334155">Confere escopos</text>
+</g>
+<!-- core_agents&#45;&gt;core_gateways -->
+<g id="edge6" class="edge">
+<title>core_agents&#45;&gt;core_gateways</title>
+<path fill="none" stroke="#175b99" d="M588.61,-364.62C633.29,-341.33 683.93,-314.95 728.53,-291.71"/>
+<polygon fill="#175b99" stroke="#175b99" points="729.5,-293.97 734.58,-288.56 727.24,-289.62 729.5,-293.97"/>
+<text xml:space="preserve" text-anchor="middle" x="662.21" y="-350.03" font-family="Arial" font-size="13.00" fill="#334155">Solicita IA</text>
+</g>
+<!-- core_consents&#45;&gt;core_store -->
+<g id="edge5" class="edge">
+<title>core_consents&#45;&gt;core_store</title>
+<path fill="none" stroke="#175b99" d="M962.42,-592.64C1004.58,-591.6 1052.66,-590.42 1095.54,-589.37"/>
+<polygon fill="#175b99" stroke="#175b99" points="1095.59,-591.81 1102.53,-589.19 1095.47,-586.92 1095.59,-591.81"/>
+<text xml:space="preserve" text-anchor="middle" x="1033.13" y="-595.87" font-family="Arial" font-size="13.00" fill="#334155">Confere / audita</text>
+</g>
+<!-- core_gateways&#45;&gt;ai -->
+<g id="edge7" class="edge">
+<title>core_gateways&#45;&gt;ai</title>
+<path fill="none" stroke="#175b99" d="M962.42,-178.47C1004.85,-159.23 1053.26,-137.27 1096.34,-117.73"/>
+<polygon fill="#175b99" stroke="#175b99" points="1097.3,-119.98 1102.67,-114.86 1095.28,-115.52 1097.3,-119.98"/>
+<text xml:space="preserve" text-anchor="middle" x="1033.13" y="-185.65" font-family="Arial" font-size="13.00" fill="#334155">Solicita IA</text>
+<text xml:space="preserve" text-anchor="middle" x="1033.13" y="-170.05" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / JSON]</text>
+</g>
+<!-- core_api -->
+<g id="node1" class="node">
+<title>core_api</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M241.52,-607.8C241.52,-607.8 40,-607.8 40,-607.8 34,-607.8 28,-601.8 28,-595.8 28,-595.8 28,-493 28,-493 28,-487 34,-481 40,-481 40,-481 241.52,-481 241.52,-481 247.52,-481 253.52,-487 253.52,-493 253.52,-493 253.52,-595.8 253.52,-595.8 253.52,-601.8 247.52,-607.8 241.52,-607.8"/>
+<text xml:space="preserve" text-anchor="start" x="95.89" y="-581.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">API da AF</text>
+<text xml:space="preserve" text-anchor="start" x="103.07" y="-550.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="108.42" y="-524" font-family="Arial" font-size="12.00" fill="#334155">Spring MVC</text>
+<text xml:space="preserve" text-anchor="start" x="51.13" y="-494.6" font-family="Arial" font-size="15.00" fill="#334155">Recebe a operação HTTP.</text>
+</g>
+<!-- core_agents -->
+<g id="node2" class="node">
+<title>core_agents</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M576.07,-490.8C576.07,-490.8 358.15,-490.8 358.15,-490.8 352.15,-490.8 346.15,-484.8 346.15,-478.8 346.15,-478.8 346.15,-376 346.15,-376 346.15,-370 352.15,-364 358.15,-364 358.15,-364 576.07,-364 576.07,-364 582.07,-364 588.07,-370 588.07,-376 588.07,-376 588.07,-478.8 588.07,-478.8 588.07,-484.8 582.07,-490.8 576.07,-490.8"/>
+<text xml:space="preserve" text-anchor="start" x="358.91" y="-464.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Coordenação do agente</text>
+<text xml:space="preserve" text-anchor="start" x="429.42" y="-433.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="454.44" y="-407" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="382.9" y="-377.6" font-family="Arial" font-size="15.00" fill="#334155">Encaminha a ferramenta.</text>
+</g>
+<!-- core_learning -->
+<g id="node3" class="node">
+<title>core_learning</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M949.87,-492.4C949.87,-492.4 748.35,-492.4 748.35,-492.4 742.35,-492.4 736.35,-486.4 736.35,-480.4 736.35,-480.4 736.35,-344.4 736.35,-344.4 736.35,-338.4 742.35,-332.4 748.35,-332.4 748.35,-332.4 949.87,-332.4 949.87,-332.4 955.87,-332.4 961.87,-338.4 961.87,-344.4 961.87,-344.4 961.87,-480.4 961.87,-480.4 961.87,-486.4 955.87,-492.4 949.87,-492.4"/>
+<text xml:space="preserve" text-anchor="start" x="791.04" y="-465.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Avaliação de</text>
+<text xml:space="preserve" text-anchor="start" x="785.76" y="-446.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">competências</text>
+<text xml:space="preserve" text-anchor="start" x="811.42" y="-419.8" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="836.44" y="-393.4" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="789.09" y="-364" font-family="Arial" font-size="15.00" fill="#334155">Consulta scores e</text>
+<text xml:space="preserve" text-anchor="start" x="816.61" y="-346" font-family="Arial" font-size="15.00" fill="#334155">classifica.</text>
+</g>
+<!-- core_consents -->
+<g id="node4" class="node">
+<title>core_consents</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M949.87,-658.8C949.87,-658.8 748.35,-658.8 748.35,-658.8 742.35,-658.8 736.35,-652.8 736.35,-646.8 736.35,-646.8 736.35,-544 736.35,-544 736.35,-538 742.35,-532 748.35,-532 748.35,-532 949.87,-532 949.87,-532 955.87,-532 961.87,-538 961.87,-544 961.87,-544 961.87,-646.8 961.87,-646.8 961.87,-652.8 955.87,-658.8 949.87,-658.8"/>
+<text xml:space="preserve" text-anchor="start" x="779.98" y="-632.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Consentimento</text>
+<text xml:space="preserve" text-anchor="start" x="811.42" y="-601.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="836.44" y="-575" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="761.57" y="-545.6" font-family="Arial" font-size="15.00" fill="#334155">Autoriza o uso do recurso.</text>
+</g>
+<!-- core_gateways -->
+<g id="node5" class="node">
+<title>core_gateways</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M949.87,-292.8C949.87,-292.8 748.35,-292.8 748.35,-292.8 742.35,-292.8 736.35,-286.8 736.35,-280.8 736.35,-280.8 736.35,-178 736.35,-178 736.35,-172 742.35,-166 748.35,-166 748.35,-166 949.87,-166 949.87,-166 955.87,-166 961.87,-172 961.87,-178 961.87,-178 961.87,-280.8 961.87,-280.8 961.87,-286.8 955.87,-292.8 949.87,-292.8"/>
+<text xml:space="preserve" text-anchor="start" x="787.36" y="-266.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Cliente de ML</text>
+<text xml:space="preserve" text-anchor="start" x="811.42" y="-235.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="821.44" y="-209" font-family="Arial" font-size="12.00" fill="#334155">RestClient</text>
+<text xml:space="preserve" text-anchor="start" x="775.33" y="-179.6" font-family="Arial" font-size="15.00" fill="#334155">Encaminha os scores.</text>
+</g>
+<!-- ai -->
+<g id="node6" class="node">
+<title>ai</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1317.9,-126.8C1317.9,-126.8 1116.38,-126.8 1116.38,-126.8 1110.38,-126.8 1104.38,-120.8 1104.38,-114.8 1104.38,-114.8 1104.38,-12 1104.38,-12 1104.38,-6 1110.38,0 1116.38,0 1116.38,0 1317.9,0 1317.9,0 1323.9,0 1329.9,-6 1329.9,-12 1329.9,-12 1329.9,-114.8 1329.9,-114.8 1329.9,-120.8 1323.9,-126.8 1317.9,-126.8"/>
+<text xml:space="preserve" text-anchor="start" x="1147.45" y="-100.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">AI Orchestrator</text>
+<text xml:space="preserve" text-anchor="start" x="1187.79" y="-69.4" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1192.46" y="-43" font-family="Arial" font-size="12.00" fill="#334155">Spring AI</text>
+<text xml:space="preserve" text-anchor="start" x="1130.42" y="-13.6" font-family="Arial" font-size="15.00" fill="#334155">RAG e agente autorizado.</text>
+</g>
+<!-- core_store -->
+<g id="node7" class="node">
+<title>core_store</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1317.9,-658.8C1317.9,-658.8 1116.38,-658.8 1116.38,-658.8 1110.38,-658.8 1104.38,-652.8 1104.38,-646.8 1104.38,-646.8 1104.38,-526 1104.38,-526 1104.38,-520 1110.38,-514 1116.38,-514 1116.38,-514 1317.9,-514 1317.9,-514 1323.9,-514 1329.9,-520 1329.9,-526 1329.9,-526 1329.9,-646.8 1329.9,-646.8 1329.9,-652.8 1323.9,-658.8 1317.9,-658.8"/>
+<text xml:space="preserve" text-anchor="start" x="1132.14" y="-632.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Persistência da AF</text>
+<text xml:space="preserve" text-anchor="start" x="1179.45" y="-601.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1182.46" y="-575" font-family="Arial" font-size="12.00" fill="#334155">Spring JDBC</text>
+<text xml:space="preserve" text-anchor="start" x="1150.02" y="-545.6" font-family="Arial" font-size="15.00" fill="#334155">Executa consultas e</text>
+<text xml:space="preserve" text-anchor="start" x="1180.04" y="-527.6" font-family="Arial" font-size="15.00" fill="#334155">gravações.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1397" y1="890" y2="890" stroke="#D8E0E8"/><text x="30" y="913">A coordenação não acessa tabelas. O proprietário do recurso aplica consentimento, validade, revogação e auditoria.</text><text x="30" y="935">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

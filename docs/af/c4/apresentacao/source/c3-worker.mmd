@@ -1,0 +1,23 @@
+---
+title: "Consumo, treinamento e resultados"
+---
+flowchart LR
+  broker["RabbitMQ<br/>[Container · AMQP]<br/>Transporta pedidos e resultados."]
+  worker_transport["Integração AMQP<br/>[Componente · Python / pika]<br/>Conecta e declara as filas."]
+  worker_consumer["Consumo e tentativas<br/>[Componente · Python]<br/>Coordena treino e ACK."]
+  worker_train["Treino e versões<br/>[Componente · scikit-learn]<br/>Treina e publica o modelo."]
+  worker_events["Resultados<br/>[Componente · Python / pika]<br/>Publica eventos confirmados."]
+  models["Registry de ML<br/>[Container de dados · SQLite / joblib]<br/>Versão ativa e artefatos."]
+  subgraph scope["Training Worker · Container"]
+    worker_transport
+    worker_consumer
+    worker_train
+    worker_events
+  end
+  worker_transport -.->|"Declara filas e mantém consumo [AMQP]"| broker
+  worker_transport -->|"Registra callback de entrega [Python / pika]"| worker_consumer
+  worker_consumer -->|"Executa treino idempotente [Python / chamadas]"| worker_train
+  worker_consumer -->|"Solicita andamento e resultado [Python / chamadas]"| worker_events
+  worker_events -.->|"Publica evento persistente confirmado [AMQP]"| broker
+  worker_consumer -.->|"Reconhece ou rejeita o pedido [AMQP]"| broker
+  worker_train -->|"Persiste artefato e promove versão [SQLite / joblib]"| models

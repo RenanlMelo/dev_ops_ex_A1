@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1469" height="739" viewBox="0 0 1469 739" role="img" aria-labelledby="title desc"><title id="title">C3 — Consumo, treinamento e resultados</title><desc id="desc">Escopo: Training Worker. O worker confirma resultados antes do ACK e reutiliza treinos já concluídos na reentrega.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Consumo, treinamento e resultados</text><text x="30" y="94" font-size="15">Escopo: Training Worker · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 504.8)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-504.8 1414.7,-504.8 1414.7,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-124.4C20,-124.4 1030.06,-124.4 1030.06,-124.4 1036.06,-124.4 1042.06,-130.4 1042.06,-136.4 1042.06,-136.4 1042.06,-470.4 1042.06,-470.4 1042.06,-476.4 1036.06,-482.4 1030.06,-482.4 1030.06,-482.4 20,-482.4 20,-482.4 14,-482.4 8,-476.4 8,-470.4 8,-470.4 8,-136.4 8,-136.4 8,-130.4 14,-124.4 20,-124.4"/>
+<text xml:space="preserve" text-anchor="middle" x="525.03" y="-465.8" font-family="Arial" font-size="14.00" fill="#526174">Training Worker · Container</text>
+</g>
+<!-- worker_transport&#45;&gt;broker -->
+<g id="edge1" class="edge">
+<title>worker_transport&#45;&gt;broker</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M253.85,-171.72C324.52,-149.22 402.51,-124.4 402.51,-124.4 402.51,-124.4 653.03,-62.2 653.03,-62.2 653.03,-62.2 771.54,-62.2 771.54,-62.2 771.54,-62.2 1149.78,-68.4 1149.78,-68.4 1149.78,-68.4 1156.09,-68.58 1166,-68.87"/>
+<polygon fill="#175b99" stroke="#175b99" points="1165.65,-71.32 1172.72,-69.07 1165.8,-66.42 1165.65,-71.32"/>
+<text xml:space="preserve" text-anchor="middle" x="712.28" y="-81.7" font-family="Arial" font-size="13.00" fill="#334155">Declara / consome</text>
+<text xml:space="preserve" text-anchor="middle" x="712.28" y="-66.1" font-family="Arial" font-size="13.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- worker_transport&#45;&gt;worker_consumer -->
+<g id="edge2" class="edge">
+<title>worker_transport&#45;&gt;worker_consumer</title>
+<path fill="none" stroke="#175b99" d="M254.03,-207.4C298.19,-207.4 348.99,-207.4 393.91,-207.4"/>
+<polygon fill="#175b99" stroke="#175b99" points="393.71,-209.85 400.71,-207.4 393.71,-204.95 393.71,-209.85"/>
+<text xml:space="preserve" text-anchor="middle" x="328.01" y="-226.9" font-family="Arial" font-size="13.00" fill="#334155">Registra callback</text>
+<text xml:space="preserve" text-anchor="middle" x="328.01" y="-211.3" font-family="Arial" font-size="13.00" fill="#334155">[Python / pika]</text>
+</g>
+<!-- worker_consumer&#45;&gt;broker -->
+<g id="edge6" class="edge">
+<title>worker_consumer&#45;&gt;broker</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M628.24,-161.77C706.31,-129.96 796.54,-93.2 796.54,-93.2 796.54,-93.2 1021.21,-83.66 1166.29,-77.5"/>
+<polygon fill="#175b99" stroke="#175b99" points="1166.03,-79.97 1172.92,-77.22 1165.82,-75.07 1166.03,-79.97"/>
+<text xml:space="preserve" text-anchor="middle" x="909.3" y="-112.7" font-family="Arial" font-size="13.00" fill="#334155">ACK / rejeição</text>
+<text xml:space="preserve" text-anchor="middle" x="909.3" y="-97.1" font-family="Arial" font-size="13.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- worker_consumer&#45;&gt;worker_train -->
+<g id="edge3" class="edge">
+<title>worker_consumer&#45;&gt;worker_train</title>
+<path fill="none" stroke="#175b99" d="M628.61,-255.26C678.53,-276.52 737.38,-301.59 788.18,-323.23"/>
+<polygon fill="#175b99" stroke="#175b99" points="787.15,-325.45 794.55,-325.94 789.07,-320.95 787.15,-325.45"/>
+<text xml:space="preserve" text-anchor="middle" x="712.28" y="-335.12" font-family="Arial" font-size="13.00" fill="#334155">Treina</text>
+<text xml:space="preserve" text-anchor="middle" x="712.28" y="-319.52" font-family="Arial" font-size="13.00" fill="#334155">[Python / chamadas]</text>
+</g>
+<!-- worker_consumer&#45;&gt;worker_events -->
+<g id="edge4" class="edge">
+<title>worker_consumer&#45;&gt;worker_events</title>
+<path fill="none" stroke="#175b99" d="M628.61,-207.4C678.33,-207.4 736.9,-207.4 787.56,-207.4"/>
+<polygon fill="#175b99" stroke="#175b99" points="787.43,-209.85 794.43,-207.4 787.43,-204.95 787.43,-209.85"/>
+<text xml:space="preserve" text-anchor="middle" x="712.28" y="-226.9" font-family="Arial" font-size="13.00" fill="#334155">Emite estado</text>
+<text xml:space="preserve" text-anchor="middle" x="712.28" y="-211.3" font-family="Arial" font-size="13.00" fill="#334155">[Python / chamadas]</text>
+</g>
+<!-- worker_train&#45;&gt;models -->
+<g id="edge7" class="edge">
+<title>worker_train&#45;&gt;models</title>
+<path fill="none" stroke="#175b99" d="M1022.42,-374.4C1067.67,-374.4 1119.98,-374.4 1166.05,-374.4"/>
+<polygon fill="#175b99" stroke="#175b99" points="1165.76,-376.85 1172.76,-374.4 1165.76,-371.95 1165.76,-376.85"/>
+<text xml:space="preserve" text-anchor="middle" x="1099.92" y="-393.9" font-family="Arial" font-size="13.00" fill="#334155">Publica versão</text>
+<text xml:space="preserve" text-anchor="middle" x="1099.92" y="-378.3" font-family="Arial" font-size="13.00" fill="#334155">[SQLite / joblib]</text>
+</g>
+<!-- worker_events&#45;&gt;broker -->
+<g id="edge5" class="edge">
+<title>worker_events&#45;&gt;broker</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M1022.42,-167.17C1067.77,-150.9 1120.2,-132.09 1166.34,-115.53"/>
+<polygon fill="#175b99" stroke="#175b99" points="1167.09,-117.86 1172.85,-113.19 1165.44,-113.25 1167.09,-117.86"/>
+<text xml:space="preserve" text-anchor="middle" x="1099.92" y="-175.46" font-family="Arial" font-size="13.00" fill="#334155">Publica resultado</text>
+<text xml:space="preserve" text-anchor="middle" x="1099.92" y="-159.86" font-family="Arial" font-size="13.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- broker -->
+<g id="node1" class="node">
+<title>broker</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1388.3,-144.8C1388.3,-144.8 1186.78,-144.8 1186.78,-144.8 1180.78,-144.8 1174.78,-138.8 1174.78,-132.8 1174.78,-132.8 1174.78,-12 1174.78,-12 1174.78,-6 1180.78,0 1186.78,0 1186.78,0 1388.3,0 1388.3,0 1394.3,0 1400.3,-6 1400.3,-12 1400.3,-12 1400.3,-132.8 1400.3,-132.8 1400.3,-138.8 1394.3,-144.8 1388.3,-144.8"/>
+<text xml:space="preserve" text-anchor="start" x="1242.69" y="-118.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">RabbitMQ</text>
+<text xml:space="preserve" text-anchor="start" x="1258.19" y="-87.4" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1269.88" y="-61" font-family="Arial" font-size="12.00" fill="#334155">AMQP</text>
+<text xml:space="preserve" text-anchor="start" x="1216.67" y="-31.6" font-family="Arial" font-size="15.00" fill="#334155">Transporta pedidos e</text>
+<text xml:space="preserve" text-anchor="start" x="1250.86" y="-13.6" font-family="Arial" font-size="15.00" fill="#334155">resultados.</text>
+</g>
+<!-- worker_transport -->
+<g id="node2" class="node">
+<title>worker_transport</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M241.52,-270.8C241.52,-270.8 40,-270.8 40,-270.8 34,-270.8 28,-264.8 28,-258.8 28,-258.8 28,-156 28,-156 28,-150 34,-144 40,-144 40,-144 241.52,-144 241.52,-144 247.52,-144 253.52,-150 253.52,-156 253.52,-156 253.52,-258.8 253.52,-258.8 253.52,-264.8 247.52,-270.8 241.52,-270.8"/>
+<text xml:space="preserve" text-anchor="start" x="61.59" y="-244.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Integração AMQP</text>
+<text xml:space="preserve" text-anchor="start" x="103.07" y="-213.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="122.08" y="-187" font-family="Arial" font-size="12.00" fill="#334155">Python</text>
+<text xml:space="preserve" text-anchor="start" x="52.38" y="-157.6" font-family="Arial" font-size="15.00" fill="#334155">Conecta e declara as filas.</text>
+</g>
+<!-- worker_consumer -->
+<g id="node3" class="node">
+<title>worker_consumer</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M616.03,-270.8C616.03,-270.8 414.51,-270.8 414.51,-270.8 408.51,-270.8 402.51,-264.8 402.51,-258.8 402.51,-258.8 402.51,-156 402.51,-156 402.51,-150 408.51,-144 414.51,-144 414.51,-144 616.03,-144 616.03,-144 622.03,-144 628.03,-150 628.03,-156 628.03,-156 628.03,-258.8 628.03,-258.8 628.03,-264.8 622.03,-270.8 616.03,-270.8"/>
+<text xml:space="preserve" text-anchor="start" x="416.55" y="-244.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Consumo e tentativas</text>
+<text xml:space="preserve" text-anchor="start" x="477.57" y="-213.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="496.59" y="-187" font-family="Arial" font-size="12.00" fill="#334155">Python</text>
+<text xml:space="preserve" text-anchor="start" x="435.64" y="-157.6" font-family="Arial" font-size="15.00" fill="#334155">Coordena treino e ACK.</text>
+</g>
+<!-- worker_train -->
+<g id="node4" class="node">
+<title>worker_train</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1010.06,-437.8C1010.06,-437.8 808.54,-437.8 808.54,-437.8 802.54,-437.8 796.54,-431.8 796.54,-425.8 796.54,-425.8 796.54,-323 796.54,-323 796.54,-317 802.54,-311 808.54,-311 808.54,-311 1010.06,-311 1010.06,-311 1016.06,-311 1022.06,-317 1022.06,-323 1022.06,-323 1022.06,-425.8 1022.06,-425.8 1022.06,-431.8 1016.06,-437.8 1010.06,-437.8"/>
+<text xml:space="preserve" text-anchor="start" x="834.31" y="-411.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Treino e versões</text>
+<text xml:space="preserve" text-anchor="start" x="871.61" y="-380.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="880.62" y="-354" font-family="Arial" font-size="12.00" fill="#334155">scikit&#45;learn</text>
+<text xml:space="preserve" text-anchor="start" x="820.91" y="-324.6" font-family="Arial" font-size="15.00" fill="#334155">Treina e publica o modelo.</text>
+</g>
+<!-- worker_events -->
+<g id="node5" class="node">
+<title>worker_events</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1010.06,-270.8C1010.06,-270.8 808.54,-270.8 808.54,-270.8 802.54,-270.8 796.54,-264.8 796.54,-258.8 796.54,-258.8 796.54,-156 796.54,-156 796.54,-150 802.54,-144 808.54,-144 808.54,-144 1010.06,-144 1010.06,-144 1016.06,-144 1022.06,-150 1022.06,-156 1022.06,-156 1022.06,-258.8 1022.06,-258.8 1022.06,-264.8 1016.06,-270.8 1010.06,-270.8"/>
+<text xml:space="preserve" text-anchor="start" x="858.09" y="-244.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Resultados</text>
+<text xml:space="preserve" text-anchor="start" x="871.61" y="-213.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="890.62" y="-187" font-family="Arial" font-size="12.00" fill="#334155">Python</text>
+<text xml:space="preserve" text-anchor="start" x="811.33" y="-157.6" font-family="Arial" font-size="15.00" fill="#334155">Publica eventos confirmados.</text>
+</g>
+<!-- models -->
+<g id="node6" class="node">
+<title>models</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1400.3,-445.72C1400.3,-454.47 1349.76,-461.57 1287.54,-461.57 1225.32,-461.57 1174.78,-454.47 1174.78,-445.72 1174.78,-445.72 1174.78,-303.07 1174.78,-303.07 1174.78,-294.33 1225.32,-287.22 1287.54,-287.22 1349.76,-287.22 1400.3,-294.33 1400.3,-303.07 1400.3,-303.07 1400.3,-445.72 1400.3,-445.72"/>
+<path fill="none" stroke="#98a2b3" stroke-width="1.2" d="M1400.3,-445.72C1400.3,-436.98 1349.76,-429.87 1287.54,-429.87 1225.32,-429.87 1174.78,-436.98 1174.78,-445.72"/>
+<text xml:space="preserve" text-anchor="start" x="1219.45" y="-411.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Registry de ML</text>
+<text xml:space="preserve" text-anchor="start" x="1231.84" y="-380.4" font-family="Arial" font-size="12.00" fill="#334155">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="1269.2" y="-354" font-family="Arial" font-size="12.00" fill="#334155">SQLite</text>
+<text xml:space="preserve" text-anchor="start" x="1206.25" y="-324.6" font-family="Arial" font-size="15.00" fill="#334155">Versão ativa e artefatos.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1439" y1="669" y2="669" stroke="#D8E0E8"/><text x="30" y="692">O worker confirma resultados antes do ACK e reutiliza treinos já concluídos na reentrega.</text><text x="30" y="714">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

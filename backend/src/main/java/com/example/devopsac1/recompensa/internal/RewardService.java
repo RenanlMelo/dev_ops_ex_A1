@@ -12,6 +12,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Gamification owns the redemption and coin debit in the same local transaction. */
 @Service
 public class RewardService implements RewardCommand, RewardQuery {
     private final RedemptionRepository repository;

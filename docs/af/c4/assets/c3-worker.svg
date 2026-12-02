@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1232" viewBox="0 0 1000 1232" role="img" aria-labelledby="title desc">
+<title id="title">Componentes — Training Worker</title><desc id="desc">Escopo: Training Worker. Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados. Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#17324D"><text x="26" y="25" font-size="11" letter-spacing="2">FORMA / ARQUITETURA DE SOFTWARE</text><text x="26" y="58" font-size="24" font-weight="bold">Componentes — Training Worker</text><text x="26" y="85" font-size="13">Escopo: Training Worker · Implementado · revisão 2026-12-01 · v1.2</text></g>
+<g transform="translate(94,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 995.65)">
+<title>c3_worker</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-995.65 794.14,-995.65 794.14,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#8591a0" stroke-dasharray="5,2" d="M20,-277.33C20,-277.33 530,-277.33 530,-277.33 536,-277.33 542,-283.33 542,-289.33 542,-289.33 542,-957.65 542,-957.65 542,-963.65 536,-969.65 530,-969.65 530,-969.65 20,-969.65 20,-969.65 14,-969.65 8,-963.65 8,-957.65 8,-957.65 8,-289.33 8,-289.33 8,-283.33 14,-277.33 20,-277.33"/>
+<text xml:space="preserve" text-anchor="middle" x="116.48" y="-951.25" font-family="Arial" font-size="16.00" fill="#364152">Training Worker · Container</text>
+</g>
+<!-- worker_transport&#45;&gt;broker -->
+<g id="edge1" class="edge">
+<title>worker_transport&#45;&gt;broker</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" stroke-dasharray="5,2" d="M482.61,-769.47C498.78,-754.4 511,-743.01 511,-743.01 511,-743.01 680,-449.77 680,-449.77 680,-449.77 680,-277.33 680,-277.33 680,-277.33 652.55,-228.83 626.57,-182.89"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="628.81,-181.89 623.23,-177 624.55,-184.3 628.81,-181.89"/>
+<text xml:space="preserve" text-anchor="middle" x="719.89" y="-506.47" font-family="Arial" font-size="11.00" fill="#334155">Declara filas e mantém</text>
+<text xml:space="preserve" text-anchor="middle" x="719.89" y="-493.27" font-family="Arial" font-size="11.00" fill="#334155">consumo</text>
+<text xml:space="preserve" text-anchor="middle" x="719.89" y="-480.07" font-family="Arial" font-size="11.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- worker_transport&#45;&gt;worker_consumer -->
+<g id="edge2" class="edge">
+<title>worker_transport&#45;&gt;worker_consumer</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M404,-769.69C404,-742.86 404,-712.47 404,-685.51"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="406.45,-685.55 404,-678.55 401.55,-685.55 406.45,-685.55"/>
+<text xml:space="preserve" text-anchor="middle" x="453.52" y="-733.11" font-family="Arial" font-size="11.00" fill="#334155">Registra callback de</text>
+<text xml:space="preserve" text-anchor="middle" x="453.52" y="-719.91" font-family="Arial" font-size="11.00" fill="#334155">entrega</text>
+<text xml:space="preserve" text-anchor="middle" x="453.52" y="-706.71" font-family="Arial" font-size="11.00" fill="#334155">[Python / pika]</text>
+</g>
+<!-- worker_consumer&#45;&gt;broker -->
+<g id="edge6" class="edge">
+<title>worker_consumer&#45;&gt;broker</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" stroke-dasharray="5,2" d="M483.19,-542.88C501.13,-527.93 515,-516.37 515,-516.37 515,-516.37 533,-449.77 533,-449.77 533,-449.77 560,-269.33 560,-269.33 560,-269.33 565.4,-226.38 570.73,-184.04"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="573.14,-184.5 571.58,-177.25 568.28,-183.89 573.14,-184.5"/>
+<text xml:space="preserve" text-anchor="middle" x="615.25" y="-385.95" font-family="Arial" font-size="11.00" fill="#334155">Reconhece ou rejeita o</text>
+<text xml:space="preserve" text-anchor="middle" x="615.25" y="-372.75" font-family="Arial" font-size="11.00" fill="#334155">pedido</text>
+<text xml:space="preserve" text-anchor="middle" x="615.25" y="-359.55" font-family="Arial" font-size="11.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- worker_consumer&#45;&gt;worker_train -->
+<g id="edge3" class="edge">
+<title>worker_consumer&#45;&gt;worker_train</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M302.75,-542.88C279.82,-527.93 262.08,-516.37 262.08,-516.37 262.08,-516.37 238.15,-487.64 212.01,-456.27"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="214.19,-455.06 207.83,-451.25 210.43,-458.2 214.19,-455.06"/>
+<text xml:space="preserve" text-anchor="middle" x="329.04" y="-499.87" font-family="Arial" font-size="11.00" fill="#334155">Executa treino idempotente</text>
+<text xml:space="preserve" text-anchor="middle" x="329.04" y="-486.67" font-family="Arial" font-size="11.00" fill="#334155">[Python / chamadas]</text>
+</g>
+<!-- worker_consumer&#45;&gt;worker_events -->
+<g id="edge4" class="edge">
+<title>worker_consumer&#45;&gt;worker_events</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M404,-543.07C404,-516.75 404,-486.15 404,-458.45"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="406.45,-458.62 404,-451.62 401.55,-458.62 406.45,-458.62"/>
+<text xml:space="preserve" text-anchor="middle" x="455.37" y="-506.47" font-family="Arial" font-size="11.00" fill="#334155">Solicita andamento e</text>
+<text xml:space="preserve" text-anchor="middle" x="455.37" y="-493.27" font-family="Arial" font-size="11.00" fill="#334155">resultado</text>
+<text xml:space="preserve" text-anchor="middle" x="455.37" y="-480.07" font-family="Arial" font-size="11.00" fill="#334155">[Python / chamadas]</text>
+</g>
+<!-- worker_train&#45;&gt;models -->
+<g id="edge7" class="edge">
+<title>worker_train&#45;&gt;models</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M146,-301.98C146,-274.22 146,-241.96 146,-211.58"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="148.45,-211.73 146,-204.73 143.55,-211.73 148.45,-211.73"/>
+<text xml:space="preserve" text-anchor="middle" x="190.63" y="-259.43" font-family="Arial" font-size="11.00" fill="#334155">Persiste artefato e</text>
+<text xml:space="preserve" text-anchor="middle" x="190.63" y="-246.23" font-family="Arial" font-size="11.00" fill="#334155">promove versão</text>
+<text xml:space="preserve" text-anchor="middle" x="190.63" y="-233.03" font-family="Arial" font-size="11.00" fill="#334155">[SQLite / joblib]</text>
+</g>
+<!-- worker_events&#45;&gt;broker -->
+<g id="edge5" class="edge">
+<title>worker_events&#45;&gt;broker</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" stroke-dasharray="5,2" d="M415.56,-301.96C421.28,-265.78 426.98,-229.73 426.98,-229.73 426.98,-229.73 454.53,-206.94 486.33,-180.65"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="487.63,-182.76 491.46,-176.41 484.5,-178.98 487.63,-182.76"/>
+<text xml:space="preserve" text-anchor="middle" x="491.49" y="-259.43" font-family="Arial" font-size="11.00" fill="#334155">Publica evento persistente</text>
+<text xml:space="preserve" text-anchor="middle" x="491.49" y="-246.23" font-family="Arial" font-size="11.00" fill="#334155">confirmado</text>
+<text xml:space="preserve" text-anchor="middle" x="491.49" y="-233.03" font-family="Arial" font-size="11.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- broker -->
+<g id="node1" class="node">
+<title>broker</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="693.76,-175.09 468.24,-175.09 468.24,-27.65 693.76,-27.65 693.76,-175.09"/>
+<text xml:space="preserve" text-anchor="start" x="495.64" y="-150.37" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Broker de treinamento</text>
+<text xml:space="preserve" text-anchor="start" x="554.1" y="-121.56" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="556.24" y="-96.37" font-family="Arial" font-size="11.00" fill="#17324d">RabbitMQ</text>
+<text xml:space="preserve" text-anchor="start" x="495.61" y="-70.17" font-family="Arial" font-size="12.00" fill="#17324d">Mensageria durável de pedidos,</text>
+<text xml:space="preserve" text-anchor="start" x="513.96" y="-55.77" font-family="Arial" font-size="12.00" fill="#17324d">resultados, retentativas e</text>
+<text xml:space="preserve" text-anchor="start" x="563.32" y="-41.37" font-family="Arial" font-size="12.00" fill="#17324d">falhas.</text>
+</g>
+<!-- worker_transport -->
+<g id="node2" class="node">
+<title>worker_transport</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="516.76,-917.45 291.24,-917.45 291.24,-770.01 516.76,-770.01 516.76,-917.45"/>
+<text xml:space="preserve" text-anchor="start" x="337.33" y="-892.73" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Integração AMQP</text>
+<text xml:space="preserve" text-anchor="start" x="369.45" y="-863.93" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="332.47" y="-838.73" font-family="Arial" font-size="11.00" fill="#17324d">pika / worker.main e topology</text>
+<text xml:space="preserve" text-anchor="start" x="317.63" y="-812.53" font-family="Arial" font-size="12.00" fill="#17324d">Mantém conexão, declara filas e</text>
+<text xml:space="preserve" text-anchor="start" x="339.63" y="-798.13" font-family="Arial" font-size="12.00" fill="#17324d">configura confirmação e</text>
+<text xml:space="preserve" text-anchor="start" x="380.65" y="-783.73" font-family="Arial" font-size="12.00" fill="#17324d">prefetch.</text>
+</g>
+<!-- worker_consumer -->
+<g id="node3" class="node">
+<title>worker_consumer</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="516.76,-676.41 291.24,-676.41 291.24,-543.37 516.76,-543.37 516.76,-676.41"/>
+<text xml:space="preserve" text-anchor="start" x="320.87" y="-651.69" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Consumo e tentativas</text>
+<text xml:space="preserve" text-anchor="start" x="369.45" y="-622.89" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="341.95" y="-597.69" font-family="Arial" font-size="11.00" fill="#17324d">Python / worker.consume</text>
+<text xml:space="preserve" text-anchor="start" x="317.28" y="-571.49" font-family="Arial" font-size="12.00" fill="#17324d">Valida pedidos e coordena ACK,</text>
+<text xml:space="preserve" text-anchor="start" x="348.31" y="-557.09" font-family="Arial" font-size="12.00" fill="#17324d">treino, retries e DLQ.</text>
+</g>
+<!-- worker_train -->
+<g id="node4" class="node">
+<title>worker_train</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="258.76,-449.77 33.24,-449.77 33.24,-302.33 258.76,-302.33 258.76,-449.77"/>
+<text xml:space="preserve" text-anchor="start" x="55.75" y="-425.05" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Treino e versionamento</text>
+<text xml:space="preserve" text-anchor="start" x="111.45" y="-396.25" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="86.39" y="-371.05" font-family="Arial" font-size="11.00" fill="#17324d">scikit&#45;learn / engine.train</text>
+<text xml:space="preserve" text-anchor="start" x="63.61" y="-344.85" font-family="Arial" font-size="12.00" fill="#17324d">Treina, mede holdout e publica</text>
+<text xml:space="preserve" text-anchor="start" x="88.31" y="-330.45" font-family="Arial" font-size="12.00" fill="#17324d">artefatos com registry</text>
+<text xml:space="preserve" text-anchor="start" x="111.31" y="-316.05" font-family="Arial" font-size="12.00" fill="#17324d">idempotente.</text>
+</g>
+<!-- worker_events -->
+<g id="node5" class="node">
+<title>worker_events</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="516.76,-449.77 291.24,-449.77 291.24,-302.33 516.76,-302.33 516.76,-449.77"/>
+<text xml:space="preserve" text-anchor="start" x="307.53" y="-425.05" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Publicação de resultados</text>
+<text xml:space="preserve" text-anchor="start" x="369.45" y="-396.25" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="334.3" y="-371.05" font-family="Arial" font-size="11.00" fill="#17324d">pika / worker.result e publish</text>
+<text xml:space="preserve" text-anchor="start" x="331.96" y="-344.85" font-family="Arial" font-size="12.00" fill="#17324d">Emite eventos versionados</text>
+<text xml:space="preserve" text-anchor="start" x="315.63" y="-330.45" font-family="Arial" font-size="12.00" fill="#17324d">persistentes com confirmação do</text>
+<text xml:space="preserve" text-anchor="start" x="385.33" y="-316.05" font-family="Arial" font-size="12.00" fill="#17324d">broker.</text>
+</g>
+<!-- models -->
+<g id="node6" class="node">
+<title>models</title>
+<path fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" d="M258.79,-184.3C258.79,-194.47 208.23,-202.73 146,-202.73 83.77,-202.73 33.21,-194.47 33.21,-184.3 33.21,-184.3 33.21,-18.43 33.21,-18.43 33.21,-8.26 83.77,0 146,0 208.23,0 258.79,-8.26 258.79,-18.43 258.79,-18.43 258.79,-184.3 258.79,-184.3"/>
+<path fill="none" stroke="#9aa7b6" stroke-width="1.1" d="M258.79,-184.3C258.79,-174.13 208.23,-165.87 146,-165.87 83.77,-165.87 33.21,-174.13 33.21,-184.3"/>
+<text xml:space="preserve" text-anchor="start" x="45.97" y="-150.37" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Registry e artefatos de ML</text>
+<text xml:space="preserve" text-anchor="start" x="94.94" y="-121.56" font-family="Arial" font-size="11.00" fill="#17324d">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="86.39" y="-96.37" font-family="Arial" font-size="11.00" fill="#17324d">SQLite / joblib / arquivos</text>
+<text xml:space="preserve" text-anchor="start" x="57.29" y="-70.17" font-family="Arial" font-size="12.00" fill="#17324d">Mantém resultados idempotentes</text>
+<text xml:space="preserve" text-anchor="start" x="81.97" y="-55.77" font-family="Arial" font-size="12.00" fill="#17324d">de treino, versão ativa e</text>
+<text xml:space="preserve" text-anchor="start" x="91.3" y="-41.37" font-family="Arial" font-size="12.00" fill="#17324d">artefatos do modelo.</text>
+</g>
+</g>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" fill="#334155"><line x1="26" x2="974" y1="1144" y2="1144" stroke="#D7DEE7"/><text x="26" y="1167">Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados</text><text x="26" y="1190">Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</text><text x="26" y="1213" fill="#526174">c3-worker · Fontes versionadas: tools/model.mjs e source/c4-codigo-*.mmd</text></g></svg>

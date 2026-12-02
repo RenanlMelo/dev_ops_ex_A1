@@ -1,0 +1,9 @@
+POLÍTICA DE CAPACITAÇÃO — EXEMPLO ACADÊMICO SINTÉTICO
+
+Este documento é fictício e serve para demonstrar recomendações com fontes.
+
+Colaboradores com lacunas em Java devem priorizar o curso Java e Orientação a Objetos antes de avançar para Arquitetura de Software.
+Para competências em SQL, recomenda-se Banco de Dados Relacional. A conclusão pode ser seguida por cursos de modelagem e otimização.
+Para melhorar práticas de entrega contínua, recomenda-se Git e Integração Contínua, acompanhado de Testes de Software.
+Arquitetura de Software é indicada após conhecimentos básicos de programação, bancos de dados e testes.
+O colaborador pode selecionar até três cursos por ciclo. O plano deve respeitar sua disponibilidade e ser autorizado pelo próprio colaborador.

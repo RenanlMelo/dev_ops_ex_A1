@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1473" height="910" viewBox="0 0 1473 910" role="img" aria-labelledby="title desc"><title id="title">C3 — RAG, vetores e geração com contexto</title><desc id="desc">Escopo: AI Orchestrator. O filtro público ou proprietário é aplicado antes de enviar o contexto ao modelo. Fontes vêm dos registros recuperados.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">RAG, vetores e geração com contexto</text><text x="30" y="94" font-size="15">Escopo: AI Orchestrator · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 675.8)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-675.8 1418.35,-675.8 1418.35,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-295.4C20,-295.4 1012.25,-295.4 1012.25,-295.4 1018.25,-295.4 1024.25,-301.4 1024.25,-307.4 1024.25,-307.4 1024.25,-641.4 1024.25,-641.4 1024.25,-647.4 1018.25,-653.4 1012.25,-653.4 1012.25,-653.4 20,-653.4 20,-653.4 14,-653.4 8,-647.4 8,-641.4 8,-641.4 8,-307.4 8,-307.4 8,-301.4 14,-295.4 20,-295.4"/>
+<text xml:space="preserve" text-anchor="middle" x="516.12" y="-636.8" font-family="Arial" font-size="14.00" fill="#526174">AI Orchestrator · Container</text>
+</g>
+<!-- ai_rag&#45;&gt;ai_vectors -->
+<g id="edge1" class="edge">
+<title>ai_rag&#45;&gt;ai_vectors</title>
+<path fill="none" stroke="#175b99" d="M253.91,-453.45C297.3,-468.95 347.04,-486.71 391.16,-502.47"/>
+<polygon fill="#175b99" stroke="#175b99" points="390.2,-504.73 397.62,-504.77 391.85,-500.11 390.2,-504.73"/>
+<text xml:space="preserve" text-anchor="middle" x="326.57" y="-499" font-family="Arial" font-size="13.00" fill="#334155">Busca / indexa</text>
+</g>
+<!-- ai_rag&#45;&gt;ai_chat -->
+<g id="edge3" class="edge">
+<title>ai_rag&#45;&gt;ai_chat</title>
+<path fill="none" stroke="#175b99" d="M253.91,-402.78C297.12,-398.69 346.63,-394 390.61,-389.84"/>
+<polygon fill="#175b99" stroke="#175b99" points="390.8,-392.28 397.54,-389.18 390.34,-387.4 390.8,-392.28"/>
+<text xml:space="preserve" text-anchor="middle" x="326.57" y="-403.96" font-family="Arial" font-size="13.00" fill="#334155">Gera com fontes</text>
+</g>
+<!-- ai_vectors&#45;&gt;ai_embeddings -->
+<g id="edge2" class="edge">
+<title>ai_vectors&#45;&gt;ai_embeddings</title>
+<path fill="none" stroke="#175b99" d="M625.5,-520.72C670.97,-510.71 723.58,-499.14 769.88,-488.95"/>
+<polygon fill="#175b99" stroke="#175b99" points="770.36,-491.35 776.67,-487.45 769.3,-486.56 770.36,-491.35"/>
+<text xml:space="preserve" text-anchor="middle" x="701.07" y="-517.68" font-family="Arial" font-size="13.00" fill="#334155">Obtém vetores</text>
+</g>
+<!-- ai_vectors&#45;&gt;vectordb -->
+<g id="edge4" class="edge">
+<title>ai_vectors&#45;&gt;vectordb</title>
+<path fill="none" stroke="#175b99" d="M598.37,-481.52C613.81,-469.91 625.14,-461.4 625.14,-461.4 625.14,-461.4 777,-285.4 777,-285.4 777,-285.4 781.07,-281.93 787.65,-276.3"/>
+<polygon fill="#175b99" stroke="#175b99" points="788.87,-278.48 792.6,-272.07 785.69,-274.76 788.87,-278.48"/>
+<text xml:space="preserve" text-anchor="middle" x="701.07" y="-451.39" font-family="Arial" font-size="13.00" fill="#334155">Grava / recupera</text>
+<text xml:space="preserve" text-anchor="middle" x="701.07" y="-435.79" font-family="Arial" font-size="13.00" fill="#334155">[JDBC / pgvector]</text>
+</g>
+<!-- ai_embeddings&#45;&gt;ollama -->
+<g id="edge5" class="edge">
+<title>ai_embeddings&#45;&gt;ollama</title>
+<path fill="none" stroke="#175b99" d="M955.67,-398.74C1027.71,-326.15 1145.08,-207.88 1219.46,-132.93"/>
+<polygon fill="#175b99" stroke="#175b99" points="1220.93,-134.94 1224.12,-128.24 1217.45,-131.48 1220.93,-134.94"/>
+<text xml:space="preserve" text-anchor="middle" x="1091.12" y="-329.87" font-family="Arial" font-size="13.00" fill="#334155">Embedding</text>
+<text xml:space="preserve" text-anchor="middle" x="1091.12" y="-314.27" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / Ollama API]</text>
+</g>
+<!-- ai_chat&#45;&gt;ollama -->
+<g id="edge6" class="edge">
+<title>ai_chat&#45;&gt;ollama</title>
+<path fill="none" stroke="#175b99" d="M564.52,-314.73C641.18,-219.29 777,-50.2 777,-50.2 777,-50.2 1024.25,-50.2 1024.25,-50.2 1024.25,-50.2 1096.96,-53.83 1166.09,-57.29"/>
+<polygon fill="#175b99" stroke="#175b99" points="1165.87,-59.73 1172.99,-57.63 1166.12,-54.83 1165.87,-59.73"/>
+<text xml:space="preserve" text-anchor="middle" x="891.49" y="-69.7" font-family="Arial" font-size="13.00" fill="#334155">Gera texto</text>
+<text xml:space="preserve" text-anchor="middle" x="891.49" y="-54.1" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / Ollama API]</text>
+</g>
+<!-- ai_rag -->
+<g id="node1" class="node">
+<title>ai_rag</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M241.52,-485.8C241.52,-485.8 40,-485.8 40,-485.8 34,-485.8 28,-479.8 28,-473.8 28,-473.8 28,-353 28,-353 28,-347 34,-341 40,-341 40,-341 241.52,-341 241.52,-341 247.52,-341 253.52,-347 253.52,-353 253.52,-353 253.52,-473.8 253.52,-473.8 253.52,-479.8 247.52,-485.8 241.52,-485.8"/>
+<text xml:space="preserve" text-anchor="start" x="62.63" y="-459.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Indexação e RAG</text>
+<text xml:space="preserve" text-anchor="start" x="103.07" y="-428.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="116.08" y="-402" font-family="Arial" font-size="12.00" fill="#334155">Spring AI</text>
+<text xml:space="preserve" text-anchor="start" x="77.8" y="-372.6" font-family="Arial" font-size="15.00" fill="#334155">Recupera contexto</text>
+<text xml:space="preserve" text-anchor="start" x="103.65" y="-354.6" font-family="Arial" font-size="15.00" fill="#334155">autorizado.</text>
+</g>
+<!-- ai_vectors -->
+<g id="node2" class="node">
+<title>ai_vectors</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M613.14,-608.8C613.14,-608.8 411.62,-608.8 411.62,-608.8 405.62,-608.8 399.62,-602.8 399.62,-596.8 399.62,-596.8 399.62,-494 399.62,-494 399.62,-488 405.62,-482 411.62,-482 411.62,-482 613.14,-482 613.14,-482 619.14,-482 625.14,-488 625.14,-494 625.14,-494 625.14,-596.8 625.14,-596.8 625.14,-602.8 619.14,-608.8 613.14,-608.8"/>
+<text xml:space="preserve" text-anchor="start" x="440.05" y="-582.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Adapter vetorial</text>
+<text xml:space="preserve" text-anchor="start" x="474.69" y="-551.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="473.36" y="-525" font-family="Arial" font-size="12.00" fill="#334155">PgVectorStore</text>
+<text xml:space="preserve" text-anchor="start" x="426.5" y="-495.6" font-family="Arial" font-size="15.00" fill="#334155">Busca e grava os chunks.</text>
+</g>
+<!-- ai_embeddings -->
+<g id="node3" class="node">
+<title>ai_embeddings</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M992.25,-525.8C992.25,-525.8 790.73,-525.8 790.73,-525.8 784.73,-525.8 778.73,-519.8 778.73,-513.8 778.73,-513.8 778.73,-411 778.73,-411 778.73,-405 784.73,-399 790.73,-399 790.73,-399 992.25,-399 992.25,-399 998.25,-399 1004.25,-405 1004.25,-411 1004.25,-411 1004.25,-513.8 1004.25,-513.8 1004.25,-519.8 998.25,-525.8 992.25,-525.8"/>
+<text xml:space="preserve" text-anchor="start" x="834.48" y="-499.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Embeddings</text>
+<text xml:space="preserve" text-anchor="start" x="853.8" y="-468.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="844.79" y="-442" font-family="Arial" font-size="12.00" fill="#334155">EmbeddingModel</text>
+<text xml:space="preserve" text-anchor="start" x="811.45" y="-412.6" font-family="Arial" font-size="15.00" fill="#334155">Obtém vetores de texto.</text>
+</g>
+<!-- ai_chat -->
+<g id="node4" class="node">
+<title>ai_chat</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M613.14,-441.8C613.14,-441.8 411.62,-441.8 411.62,-441.8 405.62,-441.8 399.62,-435.8 399.62,-429.8 399.62,-429.8 399.62,-327 399.62,-327 399.62,-321 405.62,-315 411.62,-315 411.62,-315 613.14,-315 613.14,-315 619.14,-315 625.14,-321 625.14,-327 625.14,-327 625.14,-429.8 625.14,-429.8 625.14,-435.8 619.14,-441.8 613.14,-441.8"/>
+<text xml:space="preserve" text-anchor="start" x="427.91" y="-415.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Cliente de geração</text>
+<text xml:space="preserve" text-anchor="start" x="474.69" y="-384.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="484.36" y="-358" font-family="Arial" font-size="12.00" fill="#334155">ChatClient</text>
+<text xml:space="preserve" text-anchor="start" x="426.5" y="-328.6" font-family="Arial" font-size="15.00" fill="#334155">Solicita texto e propostas.</text>
+</g>
+<!-- vectordb -->
+<g id="node5" class="node">
+<title>vectordb</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1005.97,-259.73C1005.97,-268.47 954.66,-275.57 891.49,-275.57 828.32,-275.57 777,-268.47 777,-259.73 777,-259.73 777,-117.08 777,-117.08 777,-108.33 828.32,-101.23 891.49,-101.23 954.66,-101.23 1005.97,-108.33 1005.97,-117.08 1005.97,-117.08 1005.97,-259.73 1005.97,-259.73"/>
+<path fill="none" stroke="#98a2b3" stroke-width="1.2" d="M1005.97,-259.73C1005.97,-250.98 954.66,-243.88 891.49,-243.88 828.32,-243.88 777,-250.98 777,-259.73"/>
+<text xml:space="preserve" text-anchor="start" x="805.44" y="-225.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Índice documental</text>
+<text xml:space="preserve" text-anchor="start" x="835.78" y="-194.4" font-family="Arial" font-size="12.00" fill="#334155">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="858.8" y="-168" font-family="Arial" font-size="12.00" fill="#334155">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="start" x="789.76" y="-138.6" font-family="Arial" font-size="15.00" fill="#334155">Chunks, vetores e metadados.</text>
+</g>
+<!-- ollama -->
+<g id="node6" class="node">
+<title>ollama</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1391.95,-126.8C1391.95,-126.8 1186.99,-126.8 1186.99,-126.8 1180.99,-126.8 1174.99,-120.8 1174.99,-114.8 1174.99,-114.8 1174.99,-12 1174.99,-12 1174.99,-6 1180.99,0 1186.99,0 1186.99,0 1391.95,0 1391.95,0 1397.95,0 1403.95,-6 1403.95,-12 1403.95,-12 1403.95,-114.8 1403.95,-114.8 1403.95,-120.8 1397.95,-126.8 1391.95,-126.8"/>
+<text xml:space="preserve" text-anchor="start" x="1257.79" y="-100.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="1260.12" y="-69.4" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1270.47" y="-43" font-family="Arial" font-size="12.00" fill="#334155">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="1187.75" y="-13.6" font-family="Arial" font-size="15.00" fill="#334155">Geração e embeddings locais.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1443" y1="840" y2="840" stroke="#D8E0E8"/><text x="30" y="863">O filtro público ou proprietário é aplicado antes de enviar o contexto ao modelo. Fontes vêm dos registros recuperados.</text><text x="30" y="885">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

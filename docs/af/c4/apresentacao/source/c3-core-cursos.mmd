@@ -1,0 +1,19 @@
+---
+title: "Alunos, cursos e conclusão de matrículas"
+---
+flowchart LR
+  web["Entrada web<br/>[Container · Nginx]<br/>Entrega a SPA e encaminha /api."]
+  enrollments["Matrículas<br/>[Componente · Java / JPA]<br/>Inscreve e conclui cursos."]
+  students["Alunos<br/>[Componente · Java / JPA]<br/>Mantém alunos e locks."]
+  courses["Catálogo e cursos<br/>[Componente · Java / JPA]<br/>Fornece cursos e seus IDs."]
+  achievements["Conquistas e progresso<br/>[Componente · Java / JPA]<br/>Calcula prêmios da conclusão."]
+  subgraph scope["Core · Container"]
+    enrollments
+    students
+    courses
+    achievements
+  end
+  web -->|"Encaminha matrículas e conclusões [HTTP / REST]"| enrollments
+  enrollments -->|"Consulta e bloqueia aluno [Java / StudentLookup e StudentLock]"| students
+  enrollments -->|"Consulta curso [Java / CourseLookup]"| courses
+  enrollments -->|"Registra conclusão [Java / CompletionAwardCommand]"| achievements

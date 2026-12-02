@@ -1,0 +1,52 @@
+---
+title: "C4 — Nível 4 | Código — Orientação e proposta de plano"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: AI Orchestrator; componente: Orientação e propostas
+    namespace ai_guide {
+    class GuidanceService {
+        -ChatClient chat
+        -RestClient core
+        +guide(request: Request) : Map
+    }
+    class Request {
+        <<record>>
+        -String authorization
+        -String consentId
+        -String requestId
+        -String question
+        -boolean savePlan
+    }
+    class Plan {
+        <<record>>
+        -List~Long~ courseIds
+        -String description
+    }
+    }
+    class LearnerTools {
+        +assessments() : String
+        +courses() : String
+        +plan(courseIds: List~Long~, description: String) : String
+    }
+    class ChatClient {
+        <<interface Spring AI>>
+        +prompt() : ChatClientRequestSpec
+    }
+    class RestClient {
+        <<interface Spring>>
+        +post() : RequestBodyUriSpec
+    }
+    GuidanceService --> ChatClient : solicita orientação e proposta estruturada
+    GuidanceService --> RestClient : fornece cliente de ferramentas
+    GuidanceService ..> Request : recebe contexto e intenção do usuário
+    GuidanceService ..> Plan : gera proposta estruturada
+    GuidanceService ..> LearnerTools : cria contexto por requisicao
+    LearnerTools --> Request : contexto confiavel
+    style GuidanceService fill:#EFF5FB,stroke:#175B99
+    style Request fill:#EFF5FB,stroke:#175B99
+    style Plan fill:#EFF5FB,stroke:#175B99
+    style LearnerTools fill:#F0F2F5,stroke:#98A2B3
+    style ChatClient fill:#F0F2F5,stroke:#98A2B3
+    style RestClient fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."

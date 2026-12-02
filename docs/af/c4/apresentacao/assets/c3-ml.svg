@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1851" height="641" viewBox="0 0 1851 641" role="img" aria-labelledby="title desc"><title id="title">C3 — Inferência e telemetria do classificador</title><desc id="desc">Escopo: ML API. O modelo ativo é mantido em memória. Treinamento não é executado no processo da API.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Inferência e telemetria do classificador</text><text x="30" y="94" font-size="15">Escopo: ML API · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 406.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-406.4 1796.72,-406.4 1796.72,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M771.47,-8C771.47,-8 1407.02,-8 1407.02,-8 1413.02,-8 1419.02,-14 1419.02,-20 1419.02,-20 1419.02,-372 1419.02,-372 1419.02,-378 1413.02,-384 1407.02,-384 1407.02,-384 771.47,-384 771.47,-384 765.47,-384 759.47,-378 759.47,-372 759.47,-372 759.47,-20 759.47,-20 759.47,-14 765.47,-8 771.47,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-367.4" font-family="Arial" font-size="14.00" fill="#526174">ML API · Container</text>
+</g>
+<!-- core&#45;&gt;ml_api -->
+<g id="edge2" class="edge">
+<title>core&#45;&gt;ml_api</title>
+<path fill="none" stroke="#175b99" d="M624.33,-224C670.37,-224 723.75,-224 770.62,-224"/>
+<polygon fill="#175b99" stroke="#175b99" points="770.47,-226.45 777.47,-224 770.47,-221.55 770.47,-226.45"/>
+<text xml:space="preserve" text-anchor="middle" x="700.18" y="-274.7" font-family="Arial" font-size="13.00" fill="#334155">Envia contrato de</text>
+<text xml:space="preserve" text-anchor="middle" x="700.18" y="-259.1" font-family="Arial" font-size="13.00" fill="#334155">classificação com</text>
+<text xml:space="preserve" text-anchor="middle" x="700.18" y="-243.5" font-family="Arial" font-size="13.00" fill="#334155">chave</text>
+<text xml:space="preserve" text-anchor="middle" x="700.18" y="-227.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / JSON]</text>
+</g>
+<!-- ml_api&#45;&gt;ml_runtime -->
+<g id="edge3" class="edge">
+<title>ml_api&#45;&gt;ml_runtime</title>
+<path fill="none" stroke="#175b99" d="M1005.57,-236.32C1055.29,-241.78 1113.86,-248.2 1164.52,-253.76"/>
+<polygon fill="#175b99" stroke="#175b99" points="1164.17,-256.18 1171.4,-254.51 1164.71,-251.31 1164.17,-256.18"/>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-286.96" font-family="Arial" font-size="13.00" fill="#334155">Inicializa ou</text>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-271.36" font-family="Arial" font-size="13.00" fill="#334155">consulta o modelo</text>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-255.76" font-family="Arial" font-size="13.00" fill="#334155">[Python / chamadas]</text>
+</g>
+<!-- ml_api&#45;&gt;ml_metrics -->
+<g id="edge4" class="edge">
+<title>ml_api&#45;&gt;ml_metrics</title>
+<path fill="none" stroke="#175b99" d="M1005.57,-185.89C1055.5,-168.95 1114.35,-148.98 1165.15,-131.75"/>
+<polygon fill="#175b99" stroke="#175b99" points="1165.63,-134.17 1171.47,-129.6 1164.06,-129.53 1165.63,-134.17"/>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-212.28" font-family="Arial" font-size="13.00" fill="#334155">Registra tempo de</text>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-196.68" font-family="Arial" font-size="13.00" fill="#334155">inferência</text>
+<text xml:space="preserve" text-anchor="middle" x="1089.25" y="-181.08" font-family="Arial" font-size="13.00" fill="#334155">[Python / Histogram]</text>
+</g>
+<!-- ml_runtime&#45;&gt;models -->
+<g id="edge5" class="edge">
+<title>ml_runtime&#45;&gt;models</title>
+<path fill="none" stroke="#175b99" d="M1399.6,-267C1446.23,-267 1500.42,-267 1547.89,-267"/>
+<polygon fill="#175b99" stroke="#175b99" points="1547.85,-269.45 1554.85,-267 1547.85,-264.55 1547.85,-269.45"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.41" y="-317.7" font-family="Arial" font-size="13.00" fill="#334155">Lê registry e</text>
+<text xml:space="preserve" text-anchor="middle" x="1479.41" y="-302.1" font-family="Arial" font-size="13.00" fill="#334155">artefato da versão</text>
+<text xml:space="preserve" text-anchor="middle" x="1479.41" y="-286.5" font-family="Arial" font-size="13.00" fill="#334155">ativa</text>
+<text xml:space="preserve" text-anchor="middle" x="1479.41" y="-270.9" font-family="Arial" font-size="13.00" fill="#334155">[SQLite / joblib]</text>
+</g>
+<!-- prometheus&#45;&gt;core -->
+<g id="edge1" class="edge">
+<title>prometheus&#45;&gt;core</title>
+<path fill="none" stroke="#175b99" d="M226.02,-152.32C277.18,-165.23 337.82,-180.53 389.91,-193.67"/>
+<polygon fill="#175b99" stroke="#175b99" points="389.01,-195.97 396.4,-195.31 390.21,-191.22 389.01,-195.97"/>
+<text xml:space="preserve" text-anchor="middle" x="311.94" y="-223.9" font-family="Arial" font-size="13.00" fill="#334155">Coleta</text>
+<text xml:space="preserve" text-anchor="middle" x="311.94" y="-208.3" font-family="Arial" font-size="13.00" fill="#334155">/actuator/prometheus</text>
+<text xml:space="preserve" text-anchor="middle" x="311.94" y="-192.7" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / scrape]</text>
+</g>
+<!-- prometheus&#45;&gt;ml_metrics -->
+<g id="edge6" class="edge">
+<title>prometheus&#45;&gt;ml_metrics</title>
+<path fill="none" stroke="#175b99" d="M226.09,-120.84C447.28,-114.61 937.47,-100.8 1164.96,-94.39"/>
+<polygon fill="#175b99" stroke="#175b99" points="1164.83,-96.84 1171.76,-94.2 1164.69,-91.95 1164.83,-96.84"/>
+<text xml:space="preserve" text-anchor="middle" x="700.18" y="-128.14" font-family="Arial" font-size="13.00" fill="#334155">Coleta /metrics</text>
+<text xml:space="preserve" text-anchor="middle" x="700.18" y="-112.54" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / scrape]</text>
+</g>
+<!-- core -->
+<g id="node1" class="node">
+<title>core</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M611.89,-296.4C611.89,-296.4 410.37,-296.4 410.37,-296.4 404.37,-296.4 398.37,-290.4 398.37,-284.4 398.37,-284.4 398.37,-163.6 398.37,-163.6 398.37,-157.6 404.37,-151.6 410.37,-151.6 410.37,-151.6 611.89,-151.6 611.89,-151.6 617.89,-151.6 623.89,-157.6 623.89,-163.6 623.89,-163.6 623.89,-284.4 623.89,-284.4 623.89,-290.4 617.89,-296.4 611.89,-296.4"/>
+<text xml:space="preserve" text-anchor="start" x="489.48" y="-269.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Core</text>
+<text xml:space="preserve" text-anchor="start" x="481.78" y="-239" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="479.77" y="-212.6" font-family="Arial" font-size="12.00" fill="#334155">Spring Boot</text>
+<text xml:space="preserve" text-anchor="start" x="440.25" y="-183.2" font-family="Arial" font-size="15.00" fill="#334155">Executa as regras de</text>
+<text xml:space="preserve" text-anchor="start" x="482.77" y="-165.2" font-family="Arial" font-size="15.00" fill="#334155">negócio.</text>
+</g>
+<!-- ml_api -->
+<g id="node2" class="node">
+<title>ml_api</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M992.99,-287.4C992.99,-287.4 791.47,-287.4 791.47,-287.4 785.47,-287.4 779.47,-281.4 779.47,-275.4 779.47,-275.4 779.47,-172.6 779.47,-172.6 779.47,-166.6 785.47,-160.6 791.47,-160.6 791.47,-160.6 992.99,-160.6 992.99,-160.6 998.99,-160.6 1004.99,-166.6 1004.99,-172.6 1004.99,-172.6 1004.99,-275.4 1004.99,-275.4 1004.99,-281.4 998.99,-287.4 992.99,-287.4"/>
+<text xml:space="preserve" text-anchor="start" x="800.89" y="-260.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">API de classificação</text>
+<text xml:space="preserve" text-anchor="start" x="854.54" y="-230" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="870.89" y="-203.6" font-family="Arial" font-size="12.00" fill="#334155">FastAPI</text>
+<text xml:space="preserve" text-anchor="start" x="813.43" y="-174.2" font-family="Arial" font-size="15.00" fill="#334155">Valida entrada e chave.</text>
+</g>
+<!-- ml_runtime -->
+<g id="node3" class="node">
+<title>ml_runtime</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1387.02,-339.4C1387.02,-339.4 1185.5,-339.4 1185.5,-339.4 1179.5,-339.4 1173.5,-333.4 1173.5,-327.4 1173.5,-327.4 1173.5,-206.6 1173.5,-206.6 1173.5,-200.6 1179.5,-194.6 1185.5,-194.6 1185.5,-194.6 1387.02,-194.6 1387.02,-194.6 1393.02,-194.6 1399.02,-200.6 1399.02,-206.6 1399.02,-206.6 1399.02,-327.4 1399.02,-327.4 1399.02,-333.4 1393.02,-339.4 1387.02,-339.4"/>
+<text xml:space="preserve" text-anchor="start" x="1187.02" y="-312.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Runtime de inferência</text>
+<text xml:space="preserve" text-anchor="start" x="1248.57" y="-282" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1267.58" y="-255.6" font-family="Arial" font-size="12.00" fill="#334155">Python</text>
+<text xml:space="preserve" text-anchor="start" x="1207.89" y="-226.2" font-family="Arial" font-size="15.00" fill="#334155">Carrega e usa a versão</text>
+<text xml:space="preserve" text-anchor="start" x="1268.34" y="-208.2" font-family="Arial" font-size="15.00" fill="#334155">ativa.</text>
+</g>
+<!-- ml_metrics -->
+<g id="node4" class="node">
+<title>ml_metrics</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1387.02,-154.4C1387.02,-154.4 1185.5,-154.4 1185.5,-154.4 1179.5,-154.4 1173.5,-148.4 1173.5,-142.4 1173.5,-142.4 1173.5,-39.6 1173.5,-39.6 1173.5,-33.6 1179.5,-27.6 1185.5,-27.6 1185.5,-27.6 1387.02,-27.6 1387.02,-27.6 1393.02,-27.6 1399.02,-33.6 1399.02,-39.6 1399.02,-39.6 1399.02,-142.4 1399.02,-142.4 1399.02,-148.4 1393.02,-154.4 1387.02,-154.4"/>
+<text xml:space="preserve" text-anchor="start" x="1238.74" y="-127.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Telemetria</text>
+<text xml:space="preserve" text-anchor="start" x="1248.57" y="-97" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1238.57" y="-70.6" font-family="Arial" font-size="12.00" fill="#334155">prometheus&#45;client</text>
+<text xml:space="preserve" text-anchor="start" x="1198.31" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">Expõe latência e métricas.</text>
+</g>
+<!-- models -->
+<g id="node5" class="node">
+<title>models</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1782.32,-338.32C1782.32,-347.07 1731.78,-354.18 1669.56,-354.18 1607.34,-354.18 1556.8,-347.07 1556.8,-338.32 1556.8,-338.32 1556.8,-195.68 1556.8,-195.68 1556.8,-186.93 1607.34,-179.82 1669.56,-179.82 1731.78,-179.82 1782.32,-186.93 1782.32,-195.68 1782.32,-195.68 1782.32,-338.32 1782.32,-338.32"/>
+<path fill="none" stroke="#98a2b3" stroke-width="1.2" d="M1782.32,-338.32C1782.32,-329.58 1731.78,-322.47 1669.56,-322.47 1607.34,-322.47 1556.8,-329.58 1556.8,-338.32"/>
+<text xml:space="preserve" text-anchor="start" x="1601.47" y="-303.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Registry de ML</text>
+<text xml:space="preserve" text-anchor="start" x="1613.86" y="-273" font-family="Arial" font-size="12.00" fill="#334155">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="1651.22" y="-246.6" font-family="Arial" font-size="12.00" fill="#334155">SQLite</text>
+<text xml:space="preserve" text-anchor="start" x="1588.27" y="-217.2" font-family="Arial" font-size="15.00" fill="#334155">Versão ativa e artefatos.</text>
+</g>
+<!-- prometheus -->
+<g id="node6" class="node">
+<title>prometheus</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M213.52,-187.4C213.52,-187.4 12,-187.4 12,-187.4 6,-187.4 0,-181.4 0,-175.4 0,-175.4 0,-72.6 0,-72.6 0,-66.6 6,-60.6 12,-60.6 12,-60.6 213.52,-60.6 213.52,-60.6 219.52,-60.6 225.52,-66.6 225.52,-72.6 225.52,-72.6 225.52,-175.4 225.52,-175.4 225.52,-181.4 219.52,-187.4 213.52,-187.4"/>
+<text xml:space="preserve" text-anchor="start" x="57.86" y="-160.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Prometheus</text>
+<text xml:space="preserve" text-anchor="start" x="83.41" y="-130" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="80.41" y="-103.6" font-family="Arial" font-size="12.00" fill="#334155">Prometheus</text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-74.2" font-family="Arial" font-size="15.00" fill="#334155">Coleta indicadores HTTP.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1821" y1="571" y2="571" stroke="#D8E0E8"/><text x="30" y="594">O modelo ativo é mantido em memória. Treinamento não é executado no processo da API.</text><text x="30" y="616">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

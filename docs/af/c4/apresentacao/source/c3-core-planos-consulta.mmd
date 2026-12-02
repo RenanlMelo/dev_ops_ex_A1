@@ -1,0 +1,16 @@
+---
+title: "Consulta dos planos do proprietário"
+---
+flowchart LR
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+  core_plans["Planos de Aprendizagem<br/>[Componente · Java / AfStudyPlanService]<br/>Valida e salva o plano."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  subgraph scope["Core · Container"]
+    core_api
+    core_plans
+    core_store
+  end
+  core_api -->|"Consulta planos próprios [Java / em processo]"| core_plans
+  core_plans -->|"Persiste e consulta planos próprios [Java / em processo]"| core_store
+  core_store -->|"Executa SQL da AF [JDBC / SQL]"| coredb

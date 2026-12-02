@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1228" viewBox="0 0 1180 1228" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Orientação e proposta de plano</title><desc id="desc">Componente: Orientação e propostas · Container: AI Orchestrator. GuidanceService e seus records implementam a orientação. LearnerTools é um tipo Java interno, mas representa o componente Ferramentas separado no C3.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Orientação e proposta de plano</text><text x="30" y="94" font-size="15">Componente: Orientação e propostas · Container: AI Orchestrator · Implementação atual · 2026-12-01</text></g><g transform="translate(146.5,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 908)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-908 869.48,-908 869.48,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-474C20,-474 831.48,-474 831.48,-474 837.48,-474 843.48,-480 843.48,-486 843.48,-486 843.48,-870 843.48,-870 843.48,-876 837.48,-882 831.48,-882 831.48,-882 20,-882 20,-882 14,-882 8,-876 8,-870 8,-870 8,-486 8,-486 8,-480 14,-474 20,-474"/>
+<text xml:space="preserve" text-anchor="middle" x="425.74" y="-863.6" font-family="Arial" font-size="16.00" fill="#175b99">Orientação e propostas</text>
+<text xml:space="preserve" text-anchor="middle" x="425.74" y="-844.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · AI Orchestrator]</text>
+</g>
+<!-- GuidanceService&#45;&gt;Request -->
+<g id="edge3" class="edge">
+<title>GuidanceService&#45;&gt;Request</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.68,-571.03C379.91,-572.51 462.03,-574.29 531.36,-575.79"/>
+<polygon fill="#175b99" stroke="#175b99" points="531.18,-578.24 538.23,-575.94 531.29,-573.34 531.18,-578.24"/>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-596.13" font-family="Arial" font-size="14.00" fill="#334155">recebe contexto e</text>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-579.33" font-family="Arial" font-size="14.00" fill="#334155">intenção do usuário</text>
+</g>
+<!-- GuidanceService&#45;&gt;Plan -->
+<g id="edge4" class="edge">
+<title>GuidanceService&#45;&gt;Plan</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.68,-620.3C380.05,-645.89 462.37,-676.71 531.78,-702.7"/>
+<polygon fill="#175b99" stroke="#175b99" points="530.91,-704.99 538.33,-705.15 532.63,-700.4 530.91,-704.99"/>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-695.32" font-family="Arial" font-size="14.00" fill="#334155">gera proposta estruturada</text>
+</g>
+<!-- GuidanceService&#45;&gt;LearnerTools -->
+<g id="edge5" class="edge">
+<title>GuidanceService&#45;&gt;LearnerTools</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.68,-505.8C377.36,-476.54 455.93,-441.56 523.55,-411.44"/>
+<polygon fill="#175b99" stroke="#175b99" points="524.53,-413.69 529.93,-408.6 522.54,-409.21 524.53,-413.69"/>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-509.45" font-family="Arial" font-size="14.00" fill="#334155">cria contexto por</text>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-492.65" font-family="Arial" font-size="14.00" fill="#334155">requisicao</text>
+</g>
+<!-- GuidanceService&#45;&gt;ChatClient -->
+<g id="edge1" class="edge">
+<title>GuidanceService&#45;&gt;ChatClient</title>
+<path fill="none" stroke="#175b99" d="M235.89,-496.32C283.75,-442.63 341,-378.4 341,-378.4 341,-378.4 531.1,-248 531.1,-248 531.1,-248 546.77,-240.92 567.93,-231.37"/>
+<polygon fill="#175b99" stroke="#175b99" points="568.87,-233.63 574.24,-228.52 566.85,-229.17 568.87,-233.63"/>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-399.4" font-family="Arial" font-size="14.00" fill="#334155">solicita orientação e</text>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-382.6" font-family="Arial" font-size="14.00" fill="#334155">proposta estruturada</text>
+</g>
+<!-- GuidanceService&#45;&gt;RestClient -->
+<g id="edge2" class="edge">
+<title>GuidanceService&#45;&gt;RestClient</title>
+<path fill="none" stroke="#175b99" d="M207.43,-496.39C256.98,-396.22 341,-226.4 341,-226.4 341,-226.4 531.1,-114 531.1,-114 531.1,-114 546.77,-106.92 567.93,-97.37"/>
+<polygon fill="#175b99" stroke="#175b99" points="568.87,-99.63 574.24,-94.52 566.85,-95.17 568.87,-99.63"/>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-247.4" font-family="Arial" font-size="14.00" fill="#334155">fornece cliente de</text>
+<text xml:space="preserve" text-anchor="middle" x="421.55" y="-230.6" font-family="Arial" font-size="14.00" fill="#334155">ferramentas</text>
+</g>
+<!-- LearnerTools&#45;&gt;Request -->
+<g id="edge6" class="edge">
+<title>LearnerTools&#45;&gt;Request</title>
+<path fill="none" stroke="#175b99" d="M680.48,-415.69C680.48,-438.54 680.48,-464 680.48,-487.89"/>
+<polygon fill="#175b99" stroke="#175b99" points="678.03,-487.75 680.48,-494.75 682.93,-487.75 678.03,-487.75"/>
+<text xml:space="preserve" text-anchor="middle" x="669.08" y="-451.8" font-family="Arial" font-size="14.00" fill="#334155">contexto confiavel</text>
+</g>
+<!-- GuidanceService -->
+<g id="node1" class="node">
+<title>GuidanceService</title>
+<polygon fill="#eff5fb" stroke="none" points="30,-496.2 30,-639.8 312,-639.8 312,-496.2 30,-496.2"/>
+<text xml:space="preserve" text-anchor="start" x="97.96" y="-612.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">GuidanceService</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-569.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;ChatClient chat</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-551.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;RestClient core</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-511.2" font-family="Arial" font-size="15.00" fill="#334155">+guide(request: Request) : Map</text>
+<polygon fill="#175b99" stroke="#175b99" points="30,-595.2 30,-595.2 312,-595.2 312,-595.2 30,-595.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="30,-537.2 30,-537.2 312,-537.2 312,-537.2 30,-537.2"/>
+<polygon fill="none" stroke="#175b99" points="30,-496.2 30,-639.8 312,-639.8 312,-496.2 30,-496.2"/>
+</g>
+<!-- Request -->
+<g id="node2" class="node">
+<title>Request</title>
+<polygon fill="#eff5fb" stroke="none" points="539.48,-496 539.48,-662 821.48,-662 821.48,-496 539.48,-496"/>
+<text xml:space="preserve" text-anchor="start" x="644.97" y="-634.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Request</text>
+<text xml:space="preserve" text-anchor="start" x="649.46" y="-622.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-583" font-family="Arial" font-size="15.00" fill="#334155">&#45;String authorization</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-565" font-family="Arial" font-size="15.00" fill="#334155">&#45;String consentId</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-547" font-family="Arial" font-size="15.00" fill="#334155">&#45;String requestId</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-529" font-family="Arial" font-size="15.00" fill="#334155">&#45;String question</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-511" font-family="Arial" font-size="15.00" fill="#334155">&#45;boolean savePlan</text>
+<polygon fill="#175b99" stroke="#175b99" points="539.48,-609 539.48,-609 821.48,-609 821.48,-609 539.48,-609"/>
+<polygon fill="none" stroke="#175b99" points="539.48,-496 539.48,-662 821.48,-662 821.48,-496 539.48,-496"/>
+</g>
+<!-- Plan -->
+<g id="node3" class="node">
+<title>Plan</title>
+<polygon fill="#eff5fb" stroke="none" points="539.48,-702 539.48,-814 821.48,-814 821.48,-702 539.48,-702"/>
+<text xml:space="preserve" text-anchor="start" x="661.47" y="-786.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Plan</text>
+<text xml:space="preserve" text-anchor="start" x="649.46" y="-774.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-735" font-family="Arial" font-size="15.00" fill="#334155">&#45;List&lt;Long&gt; courseIds</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-717" font-family="Arial" font-size="15.00" fill="#334155">&#45;String description</text>
+<polygon fill="#175b99" stroke="#175b99" points="539.48,-761 539.48,-761 821.48,-761 821.48,-761 539.48,-761"/>
+<polygon fill="none" stroke="#175b99" points="539.48,-702 539.48,-814 821.48,-814 821.48,-702 539.48,-702"/>
+</g>
+<!-- LearnerTools -->
+<g id="node4" class="node">
+<title>LearnerTools</title>
+<polygon fill="#f0f2f5" stroke="none" points="531.1,-268 531.1,-416 829.86,-416 829.86,-268 531.1,-268"/>
+<text xml:space="preserve" text-anchor="start" x="623.46" y="-388.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">LearnerTools</text>
+<text xml:space="preserve" text-anchor="start" x="643.78" y="-376.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="543.1" y="-337" font-family="Arial" font-size="15.00" fill="#334155">+assessments() : String</text>
+<text xml:space="preserve" text-anchor="start" x="543.1" y="-319" font-family="Arial" font-size="15.00" fill="#334155">+courses() : String</text>
+<text xml:space="preserve" text-anchor="start" x="543.1" y="-301" font-family="Arial" font-size="15.00" fill="#334155">+plan(courseIds: List&lt;Long&gt;, description:</text>
+<text xml:space="preserve" text-anchor="start" x="543.1" y="-283" font-family="Arial" font-size="15.00" fill="#334155">String) : String</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="531.1,-363 531.1,-363 829.86,-363 829.86,-363 531.1,-363"/>
+<polygon fill="none" stroke="#98a2b3" points="531.1,-268 531.1,-416 829.86,-416 829.86,-268 531.1,-268"/>
+</g>
+<!-- ChatClient -->
+<g id="node5" class="node">
+<title>ChatClient</title>
+<polygon fill="#f0f2f5" stroke="none" points="539.48,-134 539.48,-228 821.48,-228 821.48,-134 539.48,-134"/>
+<text xml:space="preserve" text-anchor="start" x="635.48" y="-200.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">ChatClient</text>
+<text xml:space="preserve" text-anchor="start" x="591.09" y="-188.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;interface Spring AI, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-149" font-family="Arial" font-size="15.00" fill="#334155">+prompt() : ChatClientRequestSpec</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="539.48,-175 539.48,-175 821.48,-175 821.48,-175 539.48,-175"/>
+<polygon fill="none" stroke="#98a2b3" points="539.48,-134 539.48,-228 821.48,-228 821.48,-134 539.48,-134"/>
+</g>
+<!-- RestClient -->
+<g id="node6" class="node">
+<title>RestClient</title>
+<polygon fill="#f0f2f5" stroke="none" points="539.48,0 539.48,-94 821.48,-94 821.48,0 539.48,0"/>
+<text xml:space="preserve" text-anchor="start" x="635.97" y="-66.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">RestClient</text>
+<text xml:space="preserve" text-anchor="start" x="598.42" y="-54.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;interface Spring, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="551.48" y="-15" font-family="Arial" font-size="15.00" fill="#334155">+post() : RequestBodyUriSpec</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="539.48,-41 539.48,-41 821.48,-41 821.48,-41 539.48,-41"/>
+<polygon fill="none" stroke="#98a2b3" points="539.48,0 539.48,-94 821.48,-94 821.48,0 539.48,0"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="1076" y2="1076" stroke="#D8E0E8"/><text x="30" y="1099">GuidanceService e seus records implementam a orientação. LearnerTools é um tipo Java interno, mas representa o componente Ferramentas separado no</text><text x="30" y="1118">C3.</text><text x="30" y="1140">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="1161">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="1182">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="1203">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

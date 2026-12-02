@@ -1,0 +1,58 @@
+---
+title: "Containers da FORMA — visão funcional"
+---
+flowchart TB
+  collaborator(["Colaborador<br/>[Pessoa]<br/>Avalia competências e desenvolve seu plano de capacitação."])
+  spa["Frontend Web<br/>[Container · Vue 3 / JavaScript]<br/>Interface de capacitação, avaliações, fontes, planos e acompanhamento."]
+  web["Web Server<br/>[Container · Nginx]<br/>Entrega os arquivos da SPA e encaminha as chamadas /api ao Core."]
+  core["Core<br/>[Container · Java 21 / Spring Boot 4]<br/>Regras de negócio, identidade, consentimento, documentos e pedidos de treinamento."]
+  ml["ML API<br/>[Container · Python / FastAPI / scikit-learn]<br/>Classifica competências usando a versão ativa do modelo em memória."]
+  ai["AI Orchestrator<br/>[Container · Java 21 / Spring Boot / Spring AI]<br/>Indexa documentos e coordena RAG e orientação por ferramentas autorizadas."]
+  worker["Training Worker<br/>[Container · Python / pika / scikit-learn]<br/>Processa pedidos de treinamento, avalia e publica versões de modelos."]
+  broker["Broker de treinamento<br/>[Container · RabbitMQ]<br/>Mensageria durável de pedidos, resultados, retentativas e falhas."]
+  ollama["Inferência local<br/>[Container · Ollama]<br/>Gera texto com qwen2.5:1.5b e embeddings com all-minilm."]
+  coredb[("Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Persiste cadastros, gamificação, avaliações, documentos, consentimentos, jobs e outbox.")]
+  vectordb[("Índice documental<br/>[Container de dados · PostgreSQL / pgvector / af_ai]<br/>Armazena trechos, metadados de acesso e embeddings dos documentos.")]
+  models[("Registry e artefatos de ML<br/>[Container de dados · SQLite / joblib / arquivos]<br/>Mantém resultados idempotentes de treino, versão ativa e artefatos do modelo.")]
+  subgraph scope["FORMA · Sistema de software"]
+    spa
+    web
+    core
+    ml
+    ai
+    worker
+    broker
+    ollama
+    coredb
+    vectordb
+    models
+  end
+  collaborator -->|"Interage com a interface [Navegador / UI]"| spa
+  spa -->|"Obtém arquivos e chama a API [HTTP]"| web
+  web -->|"Encaminha comandos e consultas [HTTP / REST]"| core
+  core -->|"Persiste negócio, documentos, jobs e outbox [JDBC + JPA / SQL]"| coredb
+  core -->|"Solicita classificação de competências [HTTP / JSON]"| ml
+  core -->|"Solicita indexação, RAG e orientação [HTTP / JSON]"| ai
+  ai -->|"Invoca ferramentas autorizadas [HTTP / REST]"| core
+  ai -->|"Mantém e consulta contexto documental [JDBC / pgvector]"| vectordb
+  ai -->|"Gera respostas e embeddings [HTTP / Ollama API]"| ollama
+  core -.->|"Publica pedidos e consome resultados [AMQP]"| broker
+  worker -.->|"Consome pedidos e publica resultados [AMQP]"| broker
+  worker -->|"Grava artefato e promove versão ativa [joblib / SQLite]"| models
+  ml -->|"Consulta versão e carrega artefato [joblib / SQLite]"| models
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class collaborator person
+  class spa focus
+  class web focus
+  class core focus
+  class ml focus
+  class ai focus
+  class worker focus
+  class broker focus
+  class ollama focus
+  class coredb focus
+  class vectordb focus
+  class models focus

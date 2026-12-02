@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1453" height="689" viewBox="0 0 1453 689" role="img" aria-labelledby="title desc"><title id="title">C3 — Agente e ferramentas autorizadas</title><desc id="desc">Escopo: AI Orchestrator. Leituras usam tool calling; salvar exige savePlan e a autorização de Aprendizagem no Core.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Agente e ferramentas autorizadas</text><text x="30" y="94" font-size="15">Escopo: AI Orchestrator · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 454.8)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-454.8 1398.93,-454.8 1398.93,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-146.4C20,-146.4 1027.34,-146.4 1027.34,-146.4 1033.34,-146.4 1039.34,-152.4 1039.34,-158.4 1039.34,-158.4 1039.34,-420.4 1039.34,-420.4 1039.34,-426.4 1033.34,-432.4 1027.34,-432.4 1027.34,-432.4 20,-432.4 20,-432.4 14,-432.4 8,-426.4 8,-420.4 8,-420.4 8,-158.4 8,-158.4 8,-152.4 14,-146.4 20,-146.4"/>
+<text xml:space="preserve" text-anchor="middle" x="523.67" y="-415.8" font-family="Arial" font-size="14.00" fill="#526174">AI Orchestrator · Container</text>
+</g>
+<!-- ai_guide&#45;&gt;ai_tools -->
+<g id="edge3" class="edge">
+<title>ai_guide&#45;&gt;ai_tools</title>
+<path fill="none" stroke="#175b99" d="M266,-293.88C331.09,-302.95 398.83,-312.4 398.83,-312.4 398.83,-312.4 624.35,-312.4 624.35,-312.4 624.35,-312.4 767.1,-300.4 767.1,-300.4 767.1,-300.4 774.23,-299.22 785.25,-297.38"/>
+<polygon fill="#175b99" stroke="#175b99" points="785.47,-299.83 791.98,-296.27 784.67,-295 785.47,-299.83"/>
+<text xml:space="preserve" text-anchor="middle" x="511.59" y="-316.3" font-family="Arial" font-size="13.00" fill="#334155">Executa workflow</text>
+</g>
+<!-- ai_guide&#45;&gt;ai_chat -->
+<g id="edge2" class="edge">
+<title>ai_guide&#45;&gt;ai_chat</title>
+<path fill="none" stroke="#175b99" d="M266.13,-261.75C305.8,-256.5 350.06,-250.64 389.91,-245.37"/>
+<polygon fill="#175b99" stroke="#175b99" points="390.22,-247.8 396.84,-244.45 389.58,-242.94 390.22,-247.8"/>
+<text xml:space="preserve" text-anchor="middle" x="332.28" y="-261.6" font-family="Arial" font-size="13.00" fill="#334155">Gera proposta</text>
+</g>
+<!-- ai_tools&#45;&gt;core -->
+<g id="edge5" class="edge">
+<title>ai_tools&#45;&gt;core</title>
+<path fill="none" stroke="#175b99" d="M1019.51,-277.4C1060.94,-277.4 1108.06,-277.4 1150.22,-277.4"/>
+<polygon fill="#175b99" stroke="#175b99" points="1150.07,-279.85 1157.07,-277.4 1150.07,-274.95 1150.07,-279.85"/>
+<text xml:space="preserve" text-anchor="middle" x="1090.67" y="-296.9" font-family="Arial" font-size="13.00" fill="#334155">Ferramentas</text>
+<text xml:space="preserve" text-anchor="middle" x="1090.67" y="-281.3" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- ai_chat&#45;&gt;ai_tools -->
+<g id="edge4" class="edge">
+<title>ai_chat&#45;&gt;ai_tools</title>
+<path fill="none" stroke="#175b99" d="M624.94,-243.12C675.01,-249.24 734.06,-256.45 785.05,-262.68"/>
+<polygon fill="#175b99" stroke="#175b99" points="784.74,-265.11 791.98,-263.53 785.33,-260.24 784.74,-265.11"/>
+<text xml:space="preserve" text-anchor="middle" x="708.22" y="-278.61" font-family="Arial" font-size="13.00" fill="#334155">Chama leitura</text>
+<text xml:space="preserve" text-anchor="middle" x="708.22" y="-263.01" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- ai_chat&#45;&gt;ollama -->
+<g id="edge1" class="edge">
+<title>ai_chat&#45;&gt;ollama</title>
+<path fill="none" stroke="#175b99" d="M624.94,-181.94C674.68,-160.93 733.28,-136.18 784.03,-114.74"/>
+<polygon fill="#175b99" stroke="#175b99" points="784.89,-117.04 790.39,-112.06 782.99,-112.52 784.89,-117.04"/>
+<text xml:space="preserve" text-anchor="middle" x="708.22" y="-190.47" font-family="Arial" font-size="13.00" fill="#334155">Gera texto</text>
+<text xml:space="preserve" text-anchor="middle" x="708.22" y="-174.87" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / Ollama API]</text>
+</g>
+<!-- ai_guide -->
+<g id="node1" class="node">
+<title>ai_guide</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M253.73,-349.8C253.73,-349.8 40,-349.8 40,-349.8 34,-349.8 28,-343.8 28,-337.8 28,-337.8 28,-217 28,-217 28,-211 34,-205 40,-205 40,-205 253.73,-205 253.73,-205 259.73,-205 265.73,-211 265.73,-217 265.73,-217 265.73,-337.8 265.73,-337.8 265.73,-343.8 259.73,-349.8 253.73,-349.8"/>
+<text xml:space="preserve" text-anchor="start" x="40.76" y="-323.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Orientação e propostas</text>
+<text xml:space="preserve" text-anchor="start" x="109.17" y="-292.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="122.19" y="-266" font-family="Arial" font-size="12.00" fill="#334155">Spring AI</text>
+<text xml:space="preserve" text-anchor="start" x="65.99" y="-236.6" font-family="Arial" font-size="15.00" fill="#334155">Coordena o workflow do</text>
+<text xml:space="preserve" text-anchor="start" x="121.84" y="-218.6" font-family="Arial" font-size="15.00" fill="#334155">agente.</text>
+</g>
+<!-- ai_tools -->
+<g id="node2" class="node">
+<title>ai_tools</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1007.34,-340.8C1007.34,-340.8 805.82,-340.8 805.82,-340.8 799.82,-340.8 793.82,-334.8 793.82,-328.8 793.82,-328.8 793.82,-226 793.82,-226 793.82,-220 799.82,-214 805.82,-214 805.82,-214 1007.34,-214 1007.34,-214 1013.34,-214 1019.34,-220 1019.34,-226 1019.34,-226 1019.34,-328.8 1019.34,-328.8 1019.34,-334.8 1013.34,-340.8 1007.34,-340.8"/>
+<text xml:space="preserve" text-anchor="start" x="849.55" y="-314.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Ferramentas</text>
+<text xml:space="preserve" text-anchor="start" x="868.89" y="-283.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="867.56" y="-257" font-family="Arial" font-size="12.00" fill="#334155">Spring AI tools</text>
+<text xml:space="preserve" text-anchor="start" x="816.11" y="-227.6" font-family="Arial" font-size="15.00" fill="#334155">Invoca operações no Core.</text>
+</g>
+<!-- ai_chat -->
+<g id="node3" class="node">
+<title>ai_chat</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M612.35,-292.8C612.35,-292.8 410.83,-292.8 410.83,-292.8 404.83,-292.8 398.83,-286.8 398.83,-280.8 398.83,-280.8 398.83,-178 398.83,-178 398.83,-172 404.83,-166 410.83,-166 410.83,-166 612.35,-166 612.35,-166 618.35,-166 624.35,-172 624.35,-178 624.35,-178 624.35,-280.8 624.35,-280.8 624.35,-286.8 618.35,-292.8 612.35,-292.8"/>
+<text xml:space="preserve" text-anchor="start" x="427.13" y="-266.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Cliente de geração</text>
+<text xml:space="preserve" text-anchor="start" x="473.9" y="-235.4" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="483.58" y="-209" font-family="Arial" font-size="12.00" fill="#334155">ChatClient</text>
+<text xml:space="preserve" text-anchor="start" x="425.71" y="-179.6" font-family="Arial" font-size="15.00" fill="#334155">Solicita texto e propostas.</text>
+</g>
+<!-- core -->
+<g id="node4" class="node">
+<title>core</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1372.53,-349.8C1372.53,-349.8 1171.01,-349.8 1171.01,-349.8 1165.01,-349.8 1159.01,-343.8 1159.01,-337.8 1159.01,-337.8 1159.01,-217 1159.01,-217 1159.01,-211 1165.01,-205 1171.01,-205 1171.01,-205 1372.53,-205 1372.53,-205 1378.53,-205 1384.53,-211 1384.53,-217 1384.53,-217 1384.53,-337.8 1384.53,-337.8 1384.53,-343.8 1378.53,-349.8 1372.53,-349.8"/>
+<text xml:space="preserve" text-anchor="start" x="1250.13" y="-323.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Core</text>
+<text xml:space="preserve" text-anchor="start" x="1242.42" y="-292.4" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1240.42" y="-266" font-family="Arial" font-size="12.00" fill="#334155">Spring Boot</text>
+<text xml:space="preserve" text-anchor="start" x="1200.9" y="-236.6" font-family="Arial" font-size="15.00" fill="#334155">Executa as regras de</text>
+<text xml:space="preserve" text-anchor="start" x="1243.42" y="-218.6" font-family="Arial" font-size="15.00" fill="#334155">negócio.</text>
+</g>
+<!-- ollama -->
+<g id="node5" class="node">
+<title>ollama</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1009.06,-126.8C1009.06,-126.8 804.1,-126.8 804.1,-126.8 798.1,-126.8 792.1,-120.8 792.1,-114.8 792.1,-114.8 792.1,-12 792.1,-12 792.1,-6 798.1,0 804.1,0 804.1,0 1009.06,0 1009.06,0 1015.06,0 1021.06,-6 1021.06,-12 1021.06,-12 1021.06,-114.8 1021.06,-114.8 1021.06,-120.8 1015.06,-126.8 1009.06,-126.8"/>
+<text xml:space="preserve" text-anchor="start" x="874.9" y="-100.1" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="877.23" y="-69.4" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="887.57" y="-43" font-family="Arial" font-size="12.00" fill="#334155">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="804.86" y="-13.6" font-family="Arial" font-size="15.00" fill="#334155">Geração e embeddings locais.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1423" y1="619" y2="619" stroke="#D8E0E8"/><text x="30" y="642">Leituras usam tool calling; salvar exige savePlan e a autorização de Aprendizagem no Core.</text><text x="30" y="664">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

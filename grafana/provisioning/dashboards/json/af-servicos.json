@@ -1,0 +1,10 @@
+{
+  "uid":"af-servicos", "title":"AF — Serviços e classificação", "schemaVersion":39, "version":1,
+  "refresh":"10s", "time":{"from":"now-15m","to":"now"}, "tags":["AF","microsserviços"],
+  "panels":[
+    {"id":1,"title":"Serviços coletados (1 = disponível)","type":"timeseries","datasource":"Prometheus","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"up{job=~\"core|ml|ai\"}","legendFormat":"{{job}}","refId":"A"}]},
+    {"id":2,"title":"p95 da classificação HTTP no Core (segundos)","type":"timeseries","datasource":"Prometheus","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri=\"/af/assessments/{id}/classification\"}[5m])))","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"}}},
+    {"id":3,"title":"p95 interno do modelo ML (segundos)","type":"timeseries","datasource":"Prometheus","gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"expr":"histogram_quantile(0.95, sum by (le) (rate(af_ml_classification_seconds_bucket[5m])))","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"}}},
+    {"id":4,"title":"Erros HTTP por serviço / segundo","type":"timeseries","datasource":"Prometheus","gridPos":{"h":8,"w":12,"x":12,"y":8},"targets":[{"expr":"sum by (job) (rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))","legendFormat":"{{job}}","refId":"A"}]}
+  ]
+}

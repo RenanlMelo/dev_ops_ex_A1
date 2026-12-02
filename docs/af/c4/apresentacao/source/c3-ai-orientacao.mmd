@@ -1,0 +1,19 @@
+---
+title: "Agente e ferramentas autorizadas"
+---
+flowchart LR
+  ai_guide["Orientação e propostas<br/>[Componente · Spring AI]<br/>Coordena o workflow do agente."]
+  ai_tools["Ferramentas<br/>[Componente · Spring AI tools]<br/>Invoca operações no Core."]
+  ai_chat["Cliente de geração<br/>[Componente · ChatClient]<br/>Solicita texto e propostas."]
+  core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+  ollama["Ollama<br/>[Container · Ollama]<br/>Geração e embeddings locais."]
+  subgraph scope["AI Orchestrator · Container"]
+    ai_guide
+    ai_tools
+    ai_chat
+  end
+  ai_chat -->|"Solicita geração via qwen2.5:1.5b [HTTP / Ollama API]"| ollama
+  ai_guide -->|"Solicita orientação ou plano estruturado [Java / em processo]"| ai_chat
+  ai_guide -->|"Executa workflow autorizado de salvar [Java / em processo]"| ai_tools
+  ai_chat -->|"Executa callbacks de leitura [Java / Spring AI tools]"| ai_tools
+  ai_tools -->|"Invoca ferramentas com sessão e consentimento [HTTP / REST]"| core

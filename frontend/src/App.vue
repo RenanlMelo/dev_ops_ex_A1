@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from 'vue'
 import { completeEnrollment, getEligibility, getLearningSpace } from './api'
 import GamificationPanel from './GamificationPanel.vue'
 
+defineProps({ embedded: { type: Boolean, default: false } })
+
 const workspace = ref(null)
 const search = ref('')
 const filter = ref('all')
@@ -62,8 +64,8 @@ onMounted(async () => { try { await load() } catch (failure) { error.value = fai
 </script>
 
 <template>
-  <header class="site-header"><div class="header-inner">
-    <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg></span><div><h1>Educação Continuada Gamificada</h1><span>Aprenda. Conquiste. Evolua.</span></div></div>
+  <header v-if="!embedded" class="site-header"><div class="header-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg></span><div><h1>Aprendizado e conquistas</h1><span>Aprenda. Conquiste. Evolua.</span></div></div>
     <div class="user-profile" v-if="workspace" data-cy="user-profile"><span class="avatar" aria-hidden="true">{{ workspace.student.name.charAt(0) }}</span><div><strong>{{ workspace.student.name }}</strong><span>Meu aprendizado</span></div></div>
   </div></header>
   <main class="platform-layout">
@@ -73,8 +75,8 @@ onMounted(async () => { try { await load() } catch (failure) { error.value = fai
       <p v-if="!workspace && !error" role="status" class="muted">Carregando seus cursos…</p>
       <section v-if="active" class="card evaluation-card" aria-label="Avaliação do curso">
         <div class="course-head"><div><span class="course-kicker">{{ active.completed ? 'Seu resultado' : 'Continue de onde parou' }}</span><h2>{{ active.name }}</h2></div><button class="close-button" aria-label="Fechar avaliação" :disabled="submitting" @click="activeId = null">×</button></div>
-        <div v-if="active.completed" class="result-panel"><span class="result-check" aria-hidden="true">✓</span><div><p v-if="feedback" class="feedback">{{ feedback }}</p><p class="result-grade">{{ active.grade.toFixed(1) }} <span>/ 10 · Média final</span></p><p class="muted">Curso concluído. Seu resultado está salvo.</p></div><p class="eligibility-chip">{{ eligible ? 'Elegível para mais 3 cursos' : 'Não elegível para cursos extras' }}</p></div>
-        <div v-else-if="!quizStarted" class="continue-panel"><p class="muted">Sua avaliação final está disponível. Responda à pergunta para concluir este curso.</p><button class="btn-primary" @click="quizStarted = true">Retomar Avaliação final</button></div>
+        <div v-if="active.completed" class="result-panel"><span class="result-check" aria-hidden="true">✓</span><div><p v-if="feedback" class="feedback">{{ feedback }}</p><p class="result-grade">{{ active.grade.toFixed(1) }} <span>/ 10 · Média final</span></p><p class="muted">Curso concluído. Seu resultado está salvo.</p></div><p class="eligibility-chip">{{ eligible ? 'Você pode fazer mais 3 cursos' : 'Cursos extras ainda não disponíveis' }}</p></div>
+        <div v-else-if="!quizStarted" class="continue-panel"><p class="muted">Sua avaliação final está disponível. Responda à pergunta para concluir este curso.</p><button class="btn-primary" @click="quizStarted = true">Continuar avaliação</button></div>
         <div v-else class="quiz-card"><div class="quiz-meta"><span class="course-kicker">Avaliação final</span><span class="muted">Pergunta 1 de 1</span></div><p class="quiz-prompt">Qual média libera o direito a mais 3 cursos extras?</p>
           <div class="quiz-options"><label v-for="(option, index) in options" :key="option" class="quiz-option" :class="{ selected: selectedOption === index }"><input type="radio" name="quiz-option" :value="index" v-model="selectedOption" :disabled="submitting"/><span class="option-letter">{{ ['A', 'B', 'C', 'D'][index] }}</span>{{ option }}</label></div>
           <button class="btn-primary" :disabled="selectedOption === null || submitting" @click="confirmAnswer">{{ submitting ? 'Enviando…' : 'Confirmar resposta' }}</button>

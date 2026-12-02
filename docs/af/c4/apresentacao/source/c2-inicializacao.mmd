@@ -1,0 +1,14 @@
+---
+title: "Preparação dos modelos locais"
+---
+flowchart LR
+  init["Preparação dos modelos<br/>[Job de inicialização · Ollama CLI]<br/>Verifica ou baixa e encerra."]
+  ollama["Ollama<br/>[Container · Ollama]<br/>Geração e embeddings locais."]
+  ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+  subgraph scope["FORMA · Sistema de software"]
+    init
+    ollama
+    ai
+  end
+  ai -->|"Gera respostas e embeddings [HTTP / Ollama API]"| ollama
+  init -->|"Prepara modelos no início [HTTP / CLI]"| ollama

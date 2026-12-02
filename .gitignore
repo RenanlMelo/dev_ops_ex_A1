@@ -39,3 +39,11 @@ build/
 
 ### VS Code ###
 .vscode/
+# Local AF execution artifacts
+**/*.log
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+services/ml/models/
+artifacts/
+docs/af/c4/tools/node_modules/

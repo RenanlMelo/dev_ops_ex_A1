@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1930" height="625" viewBox="0 0 1930 625" role="img" aria-labelledby="title desc"><title id="title">C3 — Um cliente HTTP para as áreas da interface</title><desc id="desc">Escopo: Frontend Web. O cliente propaga a sessão e trata JSON, multipart e erros. A autorização efetiva permanece no backend.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Um cliente HTTP para as áreas da interface</text><text x="30" y="94" font-size="15">Escopo: Frontend Web · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 390.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-390.4 1875.84,-390.4 1875.84,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-8C20,-8 1432.72,-8 1432.72,-8 1438.72,-8 1444.72,-14 1444.72,-20 1444.72,-20 1444.72,-356 1444.72,-356 1444.72,-362 1438.72,-368 1432.72,-368 1432.72,-368 20,-368 20,-368 14,-368 8,-362 8,-356 8,-356 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="726.36" y="-351.4" font-family="Arial" font-size="14.00" fill="#526174">Frontend Web · Container</text>
+</g>
+<!-- ui_af&#45;&gt;ui_courses -->
+<g id="edge1" class="edge">
+<title>ui_af&#45;&gt;ui_courses</title>
+<path fill="none" stroke="#175b99" d="M254.04,-214.42C304.17,-205.22 363.33,-194.38 414.35,-185.03"/>
+<polygon fill="#175b99" stroke="#175b99" points="414.54,-187.48 420.98,-183.81 413.65,-182.66 414.54,-187.48"/>
+<text xml:space="preserve" text-anchor="middle" x="338.12" y="-244.76" font-family="Arial" font-size="13.00" fill="#334155">Renderiza a área</text>
+<text xml:space="preserve" text-anchor="middle" x="338.12" y="-229.16" font-family="Arial" font-size="13.00" fill="#334155">anterior para ADMIN</text>
+<text xml:space="preserve" text-anchor="middle" x="338.12" y="-213.56" font-family="Arial" font-size="13.00" fill="#334155">[Vue / composição]</text>
+</g>
+<!-- ui_af&#45;&gt;ui_http -->
+<g id="edge3" class="edge">
+<title>ui_af&#45;&gt;ui_http</title>
+<path fill="none" stroke="#175b99" d="M254.07,-260.46C268.58,-263.75 278.52,-266 278.52,-266 278.52,-266 810.96,-283 810.96,-283 810.96,-283 1036.48,-283 1036.48,-283 1036.48,-283 1117.05,-268.62 1190.88,-255.44"/>
+<polygon fill="#175b99" stroke="#175b99" points="1190.97,-257.91 1197.43,-254.27 1190.11,-253.09 1190.97,-257.91"/>
+<text xml:space="preserve" text-anchor="middle" x="729.61" y="-317.21" font-family="Arial" font-size="13.00" fill="#334155">Executa operações</text>
+<text xml:space="preserve" text-anchor="middle" x="729.61" y="-301.61" font-family="Arial" font-size="13.00" fill="#334155">autenticadas</text>
+<text xml:space="preserve" text-anchor="middle" x="729.61" y="-286.01" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- ui_courses&#45;&gt;ui_game -->
+<g id="edge2" class="edge">
+<title>ui_courses&#45;&gt;ui_game</title>
+<path fill="none" stroke="#175b99" d="M648.72,-142.08C696.93,-133.09 753.35,-122.57 802.42,-113.43"/>
+<polygon fill="#175b99" stroke="#175b99" points="802.62,-115.88 809.06,-112.19 801.73,-111.06 802.62,-115.88"/>
+<text xml:space="preserve" text-anchor="middle" x="729.61" y="-170.67" font-family="Arial" font-size="13.00" fill="#334155">Renderiza o painel</text>
+<text xml:space="preserve" text-anchor="middle" x="729.61" y="-155.07" font-family="Arial" font-size="13.00" fill="#334155">de progresso</text>
+<text xml:space="preserve" text-anchor="middle" x="729.61" y="-139.47" font-family="Arial" font-size="13.00" fill="#334155">[Vue / composição]</text>
+</g>
+<!-- ui_courses&#45;&gt;ui_http -->
+<g id="edge4" class="edge">
+<title>ui_courses&#45;&gt;ui_http</title>
+<path fill="none" stroke="#175b99" d="M648.8,-186.82C663.31,-189.89 673.25,-192 673.25,-192 673.25,-192 1061.48,-229 1061.48,-229 1061.48,-229 1126.71,-230.31 1190.46,-231.58"/>
+<polygon fill="#175b99" stroke="#175b99" points="1190.07,-234.03 1197.12,-231.72 1190.17,-229.13 1190.07,-234.03"/>
+<text xml:space="preserve" text-anchor="middle" x="923.72" y="-261.69" font-family="Arial" font-size="13.00" fill="#334155">Consulta e conclui</text>
+<text xml:space="preserve" text-anchor="middle" x="923.72" y="-246.09" font-family="Arial" font-size="13.00" fill="#334155">cursos</text>
+<text xml:space="preserve" text-anchor="middle" x="923.72" y="-230.49" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- ui_game&#45;&gt;ui_http -->
+<g id="edge5" class="edge">
+<title>ui_game&#45;&gt;ui_http</title>
+<path fill="none" stroke="#175b99" d="M1037.06,-129.36C1103.27,-151.98 1174.2,-176.2 1174.2,-176.2 1174.2,-176.2 1180.76,-178.97 1191,-183.3"/>
+<polygon fill="#175b99" stroke="#175b99" points="1189.85,-185.48 1197.26,-185.94 1191.76,-180.96 1189.85,-185.48"/>
+<text xml:space="preserve" text-anchor="middle" x="1117.84" y="-211.3" font-family="Arial" font-size="13.00" fill="#334155">Consulta e resgata</text>
+<text xml:space="preserve" text-anchor="middle" x="1117.84" y="-195.7" font-family="Arial" font-size="13.00" fill="#334155">recompensas</text>
+<text xml:space="preserve" text-anchor="middle" x="1117.84" y="-180.1" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- ui_http&#45;&gt;web -->
+<g id="edge6" class="edge">
+<title>ui_http&#45;&gt;web</title>
+<path fill="none" stroke="#175b99" d="M1425.19,-234C1487.07,-234 1563.92,-234 1627.07,-234"/>
+<polygon fill="#175b99" stroke="#175b99" points="1626.98,-236.45 1633.98,-234 1626.98,-231.55 1626.98,-236.45"/>
+<text xml:space="preserve" text-anchor="middle" x="1531.82" y="-269.1" font-family="Arial" font-size="13.00" fill="#334155">Chama /api com</text>
+<text xml:space="preserve" text-anchor="middle" x="1531.82" y="-253.5" font-family="Arial" font-size="13.00" fill="#334155">Bearer</text>
+<text xml:space="preserve" text-anchor="middle" x="1531.82" y="-237.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / JSON ou multipart]</text>
+</g>
+<!-- ui_af -->
+<g id="node1" class="node">
+<title>ui_af</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M241.52,-298.4C241.52,-298.4 40,-298.4 40,-298.4 34,-298.4 28,-292.4 28,-286.4 28,-286.4 28,-183.6 28,-183.6 28,-177.6 34,-171.6 40,-171.6 40,-171.6 241.52,-171.6 241.52,-171.6 247.52,-171.6 253.52,-177.6 253.52,-183.6 253.52,-183.6 253.52,-286.4 253.52,-286.4 253.52,-292.4 247.52,-298.4 241.52,-298.4"/>
+<text xml:space="preserve" text-anchor="start" x="92.19" y="-271.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Área da AF</text>
+<text xml:space="preserve" text-anchor="start" x="103.07" y="-241" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="130.08" y="-214.6" font-family="Arial" font-size="12.00" fill="#334155">Vue</text>
+<text xml:space="preserve" text-anchor="start" x="50.71" y="-185.2" font-family="Arial" font-size="15.00" fill="#334155">Apresenta os fluxos da AF.</text>
+</g>
+<!-- ui_courses -->
+<g id="node2" class="node">
+<title>ui_courses</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M636.25,-235.4C636.25,-235.4 434.73,-235.4 434.73,-235.4 428.73,-235.4 422.73,-229.4 422.73,-223.4 422.73,-223.4 422.73,-102.6 422.73,-102.6 422.73,-96.6 428.73,-90.6 434.73,-90.6 434.73,-90.6 636.25,-90.6 636.25,-90.6 642.25,-90.6 648.25,-96.6 648.25,-102.6 648.25,-102.6 648.25,-223.4 648.25,-223.4 648.25,-229.4 642.25,-235.4 636.25,-235.4"/>
+<text xml:space="preserve" text-anchor="start" x="468.43" y="-208.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Área de cursos</text>
+<text xml:space="preserve" text-anchor="start" x="497.8" y="-178" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="524.81" y="-151.6" font-family="Arial" font-size="12.00" fill="#334155">Vue</text>
+<text xml:space="preserve" text-anchor="start" x="454.6" y="-122.2" font-family="Arial" font-size="15.00" fill="#334155">Busca e andamento dos</text>
+<text xml:space="preserve" text-anchor="start" x="511.32" y="-104.2" font-family="Arial" font-size="15.00" fill="#334155">cursos.</text>
+</g>
+<!-- ui_game -->
+<g id="node3" class="node">
+<title>ui_game</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1024.48,-154.4C1024.48,-154.4 822.96,-154.4 822.96,-154.4 816.96,-154.4 810.96,-148.4 810.96,-142.4 810.96,-142.4 810.96,-39.6 810.96,-39.6 810.96,-33.6 816.96,-27.6 822.96,-27.6 822.96,-27.6 1024.48,-27.6 1024.48,-27.6 1030.48,-27.6 1036.48,-33.6 1036.48,-39.6 1036.48,-39.6 1036.48,-142.4 1036.48,-142.4 1036.48,-148.4 1030.48,-154.4 1024.48,-154.4"/>
+<text xml:space="preserve" text-anchor="start" x="824.47" y="-127.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Painel de gamificação</text>
+<text xml:space="preserve" text-anchor="start" x="886.03" y="-97" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="913.05" y="-70.6" font-family="Arial" font-size="12.00" fill="#334155">Vue</text>
+<text xml:space="preserve" text-anchor="start" x="826.17" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">Ranking, moedas e resgates.</text>
+</g>
+<!-- ui_http -->
+<g id="node4" class="node">
+<title>ui_http</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1412.72,-306.4C1412.72,-306.4 1211.2,-306.4 1211.2,-306.4 1205.2,-306.4 1199.2,-300.4 1199.2,-294.4 1199.2,-294.4 1199.2,-173.6 1199.2,-173.6 1199.2,-167.6 1205.2,-161.6 1211.2,-161.6 1211.2,-161.6 1412.72,-161.6 1412.72,-161.6 1418.72,-161.6 1424.72,-167.6 1424.72,-173.6 1424.72,-173.6 1424.72,-294.4 1424.72,-294.4 1424.72,-300.4 1418.72,-306.4 1412.72,-306.4"/>
+<text xml:space="preserve" text-anchor="start" x="1252.84" y="-279.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Cliente HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="1274.27" y="-249" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1283.95" y="-222.6" font-family="Arial" font-size="12.00" fill="#334155">JavaScript</text>
+<text xml:space="preserve" text-anchor="start" x="1235.66" y="-193.2" font-family="Arial" font-size="15.00" fill="#334155">Propaga Bearer e trata</text>
+<text xml:space="preserve" text-anchor="start" x="1292.79" y="-175.2" font-family="Arial" font-size="15.00" fill="#334155">erros.</text>
+</g>
+<!-- web -->
+<g id="node5" class="node">
+<title>web</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M1849.44,-306.4C1849.44,-306.4 1647.92,-306.4 1647.92,-306.4 1641.92,-306.4 1635.92,-300.4 1635.92,-294.4 1635.92,-294.4 1635.92,-173.6 1635.92,-173.6 1635.92,-167.6 1641.92,-161.6 1647.92,-161.6 1647.92,-161.6 1849.44,-161.6 1849.44,-161.6 1855.44,-161.6 1861.44,-167.6 1861.44,-173.6 1861.44,-173.6 1861.44,-294.4 1861.44,-294.4 1861.44,-300.4 1855.44,-306.4 1849.44,-306.4"/>
+<text xml:space="preserve" text-anchor="start" x="1692.2" y="-279.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Entrada web</text>
+<text xml:space="preserve" text-anchor="start" x="1719.33" y="-249" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1733.34" y="-222.6" font-family="Arial" font-size="12.00" fill="#334155">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="1654.04" y="-193.2" font-family="Arial" font-size="15.00" fill="#334155">Entrega a SPA e encaminha</text>
+<text xml:space="preserve" text-anchor="start" x="1734.51" y="-175.2" font-family="Arial" font-size="15.00" fill="#334155">/api.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1900" y1="555" y2="555" stroke="#D8E0E8"/><text x="30" y="578">O cliente propaga a sessão e trata JSON, multipart e erros. A autorização efetiva permanece no backend.</text><text x="30" y="600">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="808" viewBox="0 0 1180 808" role="img" aria-labelledby="title desc"><title id="title">C3 — Alunos, cursos e conclusão de matrículas</title><desc id="desc">Escopo: Core. As chamadas entre módulos são contratos Java em processo; ainda não são eventos entre serviços extraídos.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Alunos, cursos e conclusão de matrículas</text><text x="30" y="94" font-size="15">Escopo: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(62.5,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 573.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-573.4 1041.04,-573.4 1041.04,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M357.19,-8C357.19,-8 1006.64,-8 1006.64,-8 1012.64,-8 1018.64,-14 1018.64,-20 1018.64,-20 1018.64,-539 1018.64,-539 1018.64,-545 1012.64,-551 1006.64,-551 1006.64,-551 357.19,-551 357.19,-551 351.19,-551 345.19,-545 345.19,-539 345.19,-539 345.19,-20 345.19,-20 345.19,-14 351.19,-8 357.19,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="681.91" y="-534.4" font-family="Arial" font-size="14.00" fill="#526174">Core · Container</text>
+</g>
+<!-- web&#45;&gt;enrollments -->
+<g id="edge1" class="edge">
+<title>web&#45;&gt;enrollments</title>
+<path fill="none" stroke="#175b99" d="M225.69,-258C267.12,-258 314.24,-258 356.4,-258"/>
+<polygon fill="#175b99" stroke="#175b99" points="356.25,-260.45 363.25,-258 356.25,-255.55 356.25,-260.45"/>
+<text xml:space="preserve" text-anchor="middle" x="293.86" y="-308.7" font-family="Arial" font-size="13.00" fill="#334155">Encaminha</text>
+<text xml:space="preserve" text-anchor="middle" x="293.86" y="-293.1" font-family="Arial" font-size="13.00" fill="#334155">matrículas e</text>
+<text xml:space="preserve" text-anchor="middle" x="293.86" y="-277.5" font-family="Arial" font-size="13.00" fill="#334155">conclusões</text>
+<text xml:space="preserve" text-anchor="middle" x="293.86" y="-261.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- enrollments&#45;&gt;students -->
+<g id="edge2" class="edge">
+<title>enrollments&#45;&gt;students</title>
+<path fill="none" stroke="#175b99" d="M591.17,-210.81C642.67,-189.16 703.78,-163.47 756.18,-141.44"/>
+<polygon fill="#175b99" stroke="#175b99" points="756.94,-143.77 762.45,-138.8 755.04,-139.26 756.94,-143.77"/>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-234.32" font-family="Arial" font-size="13.00" fill="#334155">Consulta e bloqueia</text>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-218.72" font-family="Arial" font-size="13.00" fill="#334155">aluno</text>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-203.12" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- enrollments&#45;&gt;courses -->
+<g id="edge3" class="edge">
+<title>enrollments&#45;&gt;courses</title>
+<path fill="none" stroke="#175b99" d="M591.17,-258C642.45,-258 703.28,-258 755.53,-258"/>
+<polygon fill="#175b99" stroke="#175b99" points="755.33,-260.45 762.33,-258 755.33,-255.55 755.33,-260.45"/>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-277.5" font-family="Arial" font-size="13.00" fill="#334155">Consulta curso</text>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-261.9" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- enrollments&#45;&gt;achievements -->
+<g id="edge4" class="edge">
+<title>enrollments&#45;&gt;achievements</title>
+<path fill="none" stroke="#175b99" d="M591.17,-307.73C639.83,-329.29 697.08,-354.66 747.45,-376.98"/>
+<polygon fill="#175b99" stroke="#175b99" points="746.38,-379.18 753.77,-379.78 748.36,-374.7 746.38,-379.18"/>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-386.44" font-family="Arial" font-size="13.00" fill="#334155">Registra conclusão</text>
+<text xml:space="preserve" text-anchor="middle" x="673.17" y="-370.84" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- web -->
+<g id="node1" class="node">
+<title>web</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M213.52,-330.4C213.52,-330.4 12,-330.4 12,-330.4 6,-330.4 0,-324.4 0,-318.4 0,-318.4 0,-197.6 0,-197.6 0,-191.6 6,-185.6 12,-185.6 12,-185.6 213.52,-185.6 213.52,-185.6 219.52,-185.6 225.52,-191.6 225.52,-197.6 225.52,-197.6 225.52,-318.4 225.52,-318.4 225.52,-324.4 219.52,-330.4 213.52,-330.4"/>
+<text xml:space="preserve" text-anchor="start" x="56.27" y="-303.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Entrada web</text>
+<text xml:space="preserve" text-anchor="start" x="83.41" y="-273" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="97.42" y="-246.6" font-family="Arial" font-size="12.00" fill="#334155">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="18.12" y="-217.2" font-family="Arial" font-size="15.00" fill="#334155">Entrega a SPA e encaminha</text>
+<text xml:space="preserve" text-anchor="start" x="98.58" y="-199.2" font-family="Arial" font-size="15.00" fill="#334155">/api.</text>
+</g>
+<!-- enrollments -->
+<g id="node2" class="node">
+<title>enrollments</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M578.71,-321.4C578.71,-321.4 377.19,-321.4 377.19,-321.4 371.19,-321.4 365.19,-315.4 365.19,-309.4 365.19,-309.4 365.19,-206.6 365.19,-206.6 365.19,-200.6 371.19,-194.6 377.19,-194.6 377.19,-194.6 578.71,-194.6 578.71,-194.6 584.71,-194.6 590.71,-200.6 590.71,-206.6 590.71,-206.6 590.71,-309.4 590.71,-309.4 590.71,-315.4 584.71,-321.4 578.71,-321.4"/>
+<text xml:space="preserve" text-anchor="start" x="428.32" y="-294.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Matrículas</text>
+<text xml:space="preserve" text-anchor="start" x="440.26" y="-264" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="465.28" y="-237.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="391.66" y="-208.2" font-family="Arial" font-size="15.00" fill="#334155">Inscreve e conclui cursos.</text>
+</g>
+<!-- students -->
+<g id="node3" class="node">
+<title>students</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M977.89,-154.4C977.89,-154.4 776.37,-154.4 776.37,-154.4 770.37,-154.4 764.37,-148.4 764.37,-142.4 764.37,-142.4 764.37,-39.6 764.37,-39.6 764.37,-33.6 770.37,-27.6 776.37,-27.6 776.37,-27.6 977.89,-27.6 977.89,-27.6 983.89,-27.6 989.89,-33.6 989.89,-39.6 989.89,-39.6 989.89,-142.4 989.89,-142.4 989.89,-148.4 983.89,-154.4 977.89,-154.4"/>
+<text xml:space="preserve" text-anchor="start" x="844.94" y="-127.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Alunos</text>
+<text xml:space="preserve" text-anchor="start" x="839.44" y="-97" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="864.46" y="-70.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="798.35" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">Mantém alunos e locks.</text>
+</g>
+<!-- courses -->
+<g id="node4" class="node">
+<title>courses</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M977.89,-321.4C977.89,-321.4 776.37,-321.4 776.37,-321.4 770.37,-321.4 764.37,-315.4 764.37,-309.4 764.37,-309.4 764.37,-206.6 764.37,-206.6 764.37,-200.6 770.37,-194.6 776.37,-194.6 776.37,-194.6 977.89,-194.6 977.89,-194.6 983.89,-194.6 989.89,-200.6 989.89,-206.6 989.89,-206.6 989.89,-309.4 989.89,-309.4 989.89,-315.4 983.89,-321.4 977.89,-321.4"/>
+<text xml:space="preserve" text-anchor="start" x="794.78" y="-294.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Catálogo e cursos</text>
+<text xml:space="preserve" text-anchor="start" x="839.44" y="-264" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="864.46" y="-237.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="785.85" y="-208.2" font-family="Arial" font-size="15.00" fill="#334155">Fornece cursos e seus IDs.</text>
+</g>
+<!-- achievements -->
+<g id="node5" class="node">
+<title>achievements</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M986.64,-506.4C986.64,-506.4 767.63,-506.4 767.63,-506.4 761.63,-506.4 755.63,-500.4 755.63,-494.4 755.63,-494.4 755.63,-373.6 755.63,-373.6 755.63,-367.6 761.63,-361.6 767.63,-361.6 767.63,-361.6 986.64,-361.6 986.64,-361.6 992.64,-361.6 998.64,-367.6 998.64,-373.6 998.64,-373.6 998.64,-494.4 998.64,-494.4 998.64,-500.4 992.64,-506.4 986.64,-506.4"/>
+<text xml:space="preserve" text-anchor="start" x="768.39" y="-479.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Conquistas e progresso</text>
+<text xml:space="preserve" text-anchor="start" x="839.44" y="-449" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="864.46" y="-422.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="812.94" y="-393.2" font-family="Arial" font-size="15.00" fill="#334155">Calcula prêmios da</text>
+<text xml:space="preserve" text-anchor="start" x="841.28" y="-375.2" font-family="Arial" font-size="15.00" fill="#334155">conclusão.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="738" y2="738" stroke="#D8E0E8"/><text x="30" y="761">As chamadas entre módulos são contratos Java em processo; ainda não são eventos entre serviços extraídos.</text><text x="30" y="783">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

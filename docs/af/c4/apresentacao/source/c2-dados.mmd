@@ -1,0 +1,25 @@
+---
+title: "Persistência e ferramentas entre aplicações"
+---
+flowchart TB
+  core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+  ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+  ml["ML API<br/>[Container · FastAPI / scikit-learn]<br/>Classifica competências."]
+  worker["Training Worker<br/>[Container · Python / pika]<br/>Executa o treinamento."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  vectordb["Índice documental<br/>[Container de dados · PostgreSQL / pgvector]<br/>Chunks, vetores e metadados."]
+  models["Registry de ML<br/>[Container de dados · SQLite / joblib]<br/>Versão ativa e artefatos."]
+  subgraph scope["FORMA · Sistema de software"]
+    core
+    ai
+    ml
+    worker
+    coredb
+    vectordb
+    models
+  end
+  core -->|"Persiste negócio, documentos, jobs e outbox [JDBC + JPA / SQL]"| coredb
+  ai -->|"Invoca ferramentas autorizadas [HTTP / REST]"| core
+  ai -->|"Mantém e consulta contexto documental [JDBC / pgvector]"| vectordb
+  worker -->|"Grava artefato e promove versão ativa [joblib / SQLite]"| models
+  ml -->|"Consulta versão e carrega artefato [joblib / SQLite]"| models

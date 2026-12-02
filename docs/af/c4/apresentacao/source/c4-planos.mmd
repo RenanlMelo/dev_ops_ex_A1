@@ -1,0 +1,37 @@
+---
+title: "C4 — Nível 4 | Código — Planos de aprendizagem"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: Core; componente: Planos de Aprendizagem
+    namespace core_plans {
+    class AfStudyPlanService {
+        -AfStore store
+        -CourseCatalog courses
+        -AfLearningConsentService consents
+        ~create(user: AfIdentity.User, consent: String, requestId: String, args: Map) : Map
+        -persist(user: AfIdentity.User, requestId: String, args: Map) : Map
+        ~list(user: AfIdentity.User) : List
+    }
+    }
+    class AfLearningConsentService {
+        ~execute(user: AfIdentity.User, consent: String, requestId: String, tool: String, action: Supplier~T~) : T
+    }
+    class AfStore {
+        +jdbc() : JdbcTemplate
+        +one(sql: String, args: Object...) : Map
+        +list(sql: String, args: Object...) : List
+        +encode(value: Object) : String
+    }
+    class CourseCatalog {
+        <<interface>>
+        +list(limit: int) : List~CourseView~
+    }
+    AfStudyPlanService --> AfLearningConsentService : solicita autorização de gravação
+    AfStudyPlanService --> CourseCatalog : consulta cursos válidos
+    AfStudyPlanService --> AfStore : persiste e consulta planos próprios
+    style AfLearningConsentService fill:#F0F2F5,stroke:#98A2B3
+    style AfStudyPlanService fill:#EFF5FB,stroke:#175B99
+    style AfStore fill:#F0F2F5,stroke:#98A2B3
+    style CourseCatalog fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."

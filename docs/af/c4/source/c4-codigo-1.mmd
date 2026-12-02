@@ -1,0 +1,63 @@
+classDiagram
+    direction TB
+    class User {
+        <<record>>
+        -String id
+        -String role
+    }
+    class AfLearningService {
+        ~assessments(user: AfIdentity.User) List
+        ~courses() List~CourseView~
+        ~delegatedRead(user: AfIdentity.User, consent: String, requestId: String, tool: String) Object
+    }
+    class AfAgentService {
+        -AfLearningService learning
+        -AfStudyPlanService plans
+        -AfLearningConsentService consents
+        -AfGateways gateways
+        ~guidance(user: AfIdentity.User, authorization: String, consent: String, question: String, savePlan: boolean) Map
+        ~tool(user: AfIdentity.User, key: String, consent: String, requestId: String, tool: String, args: Map) Object
+    }
+    class AfLearningConsentService {
+        -AfStore store
+        ~grant(user: AfIdentity.User, scopes: List~String~) Map
+        ~revoke(user: AfIdentity.User, id: String) void
+        ~require(user: AfIdentity.User, id: String, tool: String) void
+        ~execute(user: AfIdentity.User, consent: String, requestId: String, tool: String, action: Supplier~T~) T
+        ~audit(user: AfIdentity.User) List
+    }
+    class AfStudyPlanService {
+        -AfStore store
+        -CourseCatalog courses
+        -AfLearningConsentService consents
+        ~create(user: AfIdentity.User, consent: String, requestId: String, args: Map) Map
+        -persist(user: AfIdentity.User, requestId: String, args: Map) Map
+        ~list(user: AfIdentity.User) List
+    }
+    class AfGateways {
+        -RestClient ai
+        ~ai(path: String, payload: Object) Map
+    }
+    class AfStore {
+        -JdbcTemplate jdbc
+        -ObjectMapper json
+        +jdbc() JdbcTemplate
+        +one(sql: String, args: Object...) Map
+        +list(sql: String, args: Object...) List
+        +encode(value: Object) String
+        +decode(value: String) Map
+    }
+    class CourseCatalog {
+        <<interface>>
+        +list(limit: int) List~CourseView~
+    }
+    AfAgentService --> AfLearningService : solicita leitura delegada
+    AfAgentService --> AfStudyPlanService : solicita criação de plano
+    AfAgentService --> AfLearningConsentService : solicita validação de consentimento
+    AfAgentService --> AfGateways : solicita orientação autenticada
+    AfLearningService --> AfLearningConsentService : solicita autorização de leitura
+    AfStudyPlanService --> AfLearningConsentService : solicita autorização de gravação
+    AfStudyPlanService --> CourseCatalog : consulta cursos válidos
+    AfStudyPlanService --> AfStore : persiste e consulta planos próprios
+    AfLearningConsentService --> AfStore : persiste consentimentos e auditoria
+    AfLearningConsentService ..> User : confere proprietário

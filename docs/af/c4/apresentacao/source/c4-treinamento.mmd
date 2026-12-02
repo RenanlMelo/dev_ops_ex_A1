@@ -1,0 +1,47 @@
+---
+title: "C4 — Nível 4 | Código — Publicação da outbox e consumo de resultados"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: Core; componente: Mensageria de treinamento
+    namespace core_messaging {
+    class AfMessaging {
+        -AfStore store
+        -RabbitTemplate rabbit
+        -AfTrainingService training
+        ~afQueues() : Declarables
+        +publish() : void
+        +result(message: Message) : void
+    }
+    }
+    class AfTrainingService {
+        +create(user: AfIdentity.User) : Map
+        ~jobs(user: AfIdentity.User) : List
+        ~job(user: AfIdentity.User, id: String) : Map
+        +result(event: Map) : void
+    }
+    class AfStore {
+        +jdbc() : JdbcTemplate
+        +list(sql, args) : List
+        +encode(value) : String
+        +decode(value) : Map
+    }
+    class RabbitTemplate {
+        <<biblioteca>>
+        +send(exchange, routingKey, message, correlation) : void
+    }
+    class CorrelationData {
+        <<biblioteca>>
+        +getFuture() : CompletableFuture
+        +getReturned() : ReturnedMessage
+    }
+    AfMessaging --> AfStore : consulta pendentes e marca entrega
+    AfMessaging --> RabbitTemplate : publica pedido
+    AfMessaging ..> CorrelationData : aguarda confirmacao e verifica retorno
+    AfMessaging --> AfTrainingService : encaminha evento de resultado
+    style AfTrainingService fill:#F0F2F5,stroke:#98A2B3
+    style AfMessaging fill:#EFF5FB,stroke:#175B99
+    style AfStore fill:#F0F2F5,stroke:#98A2B3
+    style RabbitTemplate fill:#F0F2F5,stroke:#98A2B3
+    style CorrelationData fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."

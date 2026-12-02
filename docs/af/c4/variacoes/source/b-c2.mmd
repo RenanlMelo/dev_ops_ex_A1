@@ -1,0 +1,29 @@
+---
+title: "Aplicações organizadas por dependência"
+---
+flowchart TB
+    spa["Frontend Web<br/>[Container · Vue 3]<br/>Interface de capacitação."]
+    web["Entrada web<br/>[Container · Nginx]<br/>Entrega a SPA e encaminha /api."]
+    core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+    ml["ML API<br/>[Container · FastAPI / scikit-learn]<br/>Classifica competências."]
+    ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+    broker["RabbitMQ<br/>[Container · AMQP]<br/>Transporta pedidos e resultados."]
+    ollama["Ollama<br/>[Container · Ollama]<br/>Geração e embeddings locais."]
+    worker["Training Worker<br/>[Container · Python / pika]<br/>Executa o treinamento."]
+    subgraph scope["Sistema FORMA · containers"]
+        spa
+        web
+        core
+        ml
+        ai
+        broker
+        ollama
+        worker
+    end
+    spa -->|"Acessa [HTTP]"| web
+    web -->|"Encaminha [REST]"| core
+    core -->|"Classifica [REST]"| ml
+    core -->|"Consulta IA [REST]"| ai
+    core -.->|"Publica / consome [AMQP]"| broker
+    ai -->|"Gera [HTTP]"| ollama
+    worker -.->|"Consome / publica [AMQP]"| broker

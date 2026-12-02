@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1586" height="808" viewBox="0 0 1586 808" role="img" aria-labelledby="title desc"><title id="title">C2 — Monitoramento dos serviços</title><desc id="desc">Escopo: FORMA. Operador é uma atividade técnica. Não é um terceiro perfil de login da aplicação.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C2</text><text x="30" y="67" font-size="27" font-weight="bold">Monitoramento dos serviços</text><text x="30" y="94" font-size="15">Escopo: FORMA · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 573.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-573.4 1531.41,-573.4 1531.41,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M481.2,-8C481.2,-8 1497.01,-8 1497.01,-8 1503.01,-8 1509.01,-14 1509.01,-20 1509.01,-20 1509.01,-539 1509.01,-539 1509.01,-545 1503.01,-551 1497.01,-551 1497.01,-551 481.2,-551 481.2,-551 475.2,-551 469.2,-545 469.2,-539 469.2,-539 469.2,-20 469.2,-20 469.2,-14 475.2,-8 481.2,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="989.11" y="-534.4" font-family="Arial" font-size="14.00" fill="#526174">FORMA · Sistema de software</text>
+</g>
+<!-- operator&#45;&gt;grafana -->
+<g id="edge1" class="edge">
+<title>operator&#45;&gt;grafana</title>
+<path fill="none" stroke="#175b99" d="M305.68,-272.23C362.37,-287.35 426.79,-304.54 480.96,-318.99"/>
+<polygon fill="#175b99" stroke="#175b99" points="480.02,-321.27 487.42,-320.71 481.28,-316.54 480.02,-321.27"/>
+<text xml:space="preserve" text-anchor="middle" x="404.48" y="-332.66" font-family="Arial" font-size="13.00" fill="#334155">Consulta os painéis</text>
+<text xml:space="preserve" text-anchor="middle" x="404.48" y="-317.06" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / UI]</text>
+</g>
+<!-- operator&#45;&gt;prometheus -->
+<g id="edge2" class="edge">
+<title>operator&#45;&gt;prometheus</title>
+<path fill="none" stroke="#175b99" d="M322.53,-227.32C396.93,-224.22 469.2,-221.2 469.2,-221.2 469.2,-221.2 714.72,-221.2 714.72,-221.2 714.72,-221.2 787.68,-236.45 856.62,-250.86"/>
+<polygon fill="#175b99" stroke="#175b99" points="855.73,-253.18 863.08,-252.21 856.73,-248.38 855.73,-253.18"/>
+<text xml:space="preserve" text-anchor="middle" x="601.96" y="-256.3" font-family="Arial" font-size="13.00" fill="#334155">Inspeciona targets</text>
+<text xml:space="preserve" text-anchor="middle" x="601.96" y="-240.7" font-family="Arial" font-size="13.00" fill="#334155">e séries</text>
+<text xml:space="preserve" text-anchor="middle" x="601.96" y="-225.1" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / UI]</text>
+</g>
+<!-- grafana&#45;&gt;prometheus -->
+<g id="edge3" class="edge">
+<title>grafana&#45;&gt;prometheus</title>
+<path fill="none" stroke="#175b99" d="M715.15,-328.5C759.8,-319.54 811.25,-309.22 856.66,-300.11"/>
+<polygon fill="#175b99" stroke="#175b99" points="856.91,-302.56 863.29,-298.78 855.95,-297.76 856.91,-302.56"/>
+<text xml:space="preserve" text-anchor="middle" x="789.92" y="-357.52" font-family="Arial" font-size="13.00" fill="#334155">Consulta séries</text>
+<text xml:space="preserve" text-anchor="middle" x="789.92" y="-341.92" font-family="Arial" font-size="13.00" fill="#334155">temporais</text>
+<text xml:space="preserve" text-anchor="middle" x="789.92" y="-326.32" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / PromQL]</text>
+</g>
+<!-- prometheus&#45;&gt;core -->
+<g id="edge4" class="edge">
+<title>prometheus&#45;&gt;core</title>
+<path fill="none" stroke="#175b99" d="M1091.14,-226.15C1142.41,-203.39 1203.2,-176.4 1255.36,-153.24"/>
+<polygon fill="#175b99" stroke="#175b99" points="1256.2,-155.54 1261.61,-150.46 1254.22,-151.06 1256.2,-155.54"/>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-249.15" font-family="Arial" font-size="13.00" fill="#334155">Coleta</text>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-233.55" font-family="Arial" font-size="13.00" fill="#334155">/actuator/prometheus</text>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-217.95" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / scrape]</text>
+</g>
+<!-- prometheus&#45;&gt;ai -->
+<g id="edge5" class="edge">
+<title>prometheus&#45;&gt;ai</title>
+<path fill="none" stroke="#175b99" d="M1091.14,-276C1142.2,-276 1202.7,-276 1254.72,-276"/>
+<polygon fill="#175b99" stroke="#175b99" points="1254.48,-278.45 1261.48,-276 1254.48,-273.55 1254.48,-278.45"/>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-311.1" font-family="Arial" font-size="13.00" fill="#334155">Coleta</text>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-295.5" font-family="Arial" font-size="13.00" fill="#334155">/actuator/prometheus</text>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-279.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / scrape]</text>
+</g>
+<!-- prometheus&#45;&gt;ml -->
+<g id="edge6" class="edge">
+<title>prometheus&#45;&gt;ml</title>
+<path fill="none" stroke="#175b99" d="M1091.14,-323.3C1142.41,-344.9 1203.2,-370.51 1255.36,-392.49"/>
+<polygon fill="#175b99" stroke="#175b99" points="1254.19,-394.65 1261.6,-395.11 1256.1,-390.14 1254.19,-394.65"/>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-403.72" font-family="Arial" font-size="13.00" fill="#334155">Coleta /metrics</text>
+<text xml:space="preserve" text-anchor="middle" x="1177.07" y="-388.12" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / scrape]</text>
+</g>
+<!-- operator -->
+<g id="node1" class="node">
+<title>operator</title>
+<ellipse fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" cx="161.38" cy="-234" rx="161.38" ry="83.72"/>
+<text xml:space="preserve" text-anchor="start" x="60.03" y="-266.5" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Operador do ambiente</text>
+<text xml:space="preserve" text-anchor="start" x="138.03" y="-235.8" font-family="Arial" font-size="12.00" fill="#334155">[Pessoa]</text>
+<text xml:space="preserve" text-anchor="start" x="63.39" y="-206.4" font-family="Arial" font-size="15.00" fill="#334155">Acompanha disponibilidade e</text>
+<text xml:space="preserve" text-anchor="start" x="75.91" y="-188.4" font-family="Arial" font-size="15.00" fill="#334155">indicadores de execução.</text>
+</g>
+<!-- grafana -->
+<g id="node2" class="node">
+<title>grafana</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M702.72,-414.4C702.72,-414.4 501.2,-414.4 501.2,-414.4 495.2,-414.4 489.2,-408.4 489.2,-402.4 489.2,-402.4 489.2,-299.6 489.2,-299.6 489.2,-293.6 495.2,-287.6 501.2,-287.6 501.2,-287.6 702.72,-287.6 702.72,-287.6 708.72,-287.6 714.72,-293.6 714.72,-299.6 714.72,-299.6 714.72,-402.4 714.72,-402.4 714.72,-408.4 708.72,-414.4 702.72,-414.4"/>
+<text xml:space="preserve" text-anchor="start" x="566.06" y="-387.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Grafana</text>
+<text xml:space="preserve" text-anchor="start" x="572.61" y="-357" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="580.28" y="-330.6" font-family="Arial" font-size="12.00" fill="#334155">Grafana</text>
+<text xml:space="preserve" text-anchor="start" x="514.41" y="-301.2" font-family="Arial" font-size="15.00" fill="#334155">Apresenta os dashboards.</text>
+</g>
+<!-- prometheus -->
+<g id="node3" class="node">
+<title>prometheus</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1078.65,-339.4C1078.65,-339.4 877.13,-339.4 877.13,-339.4 871.13,-339.4 865.13,-333.4 865.13,-327.4 865.13,-327.4 865.13,-224.6 865.13,-224.6 865.13,-218.6 871.13,-212.6 877.13,-212.6 877.13,-212.6 1078.65,-212.6 1078.65,-212.6 1084.65,-212.6 1090.65,-218.6 1090.65,-224.6 1090.65,-224.6 1090.65,-327.4 1090.65,-327.4 1090.65,-333.4 1084.65,-339.4 1078.65,-339.4"/>
+<text xml:space="preserve" text-anchor="start" x="922.98" y="-312.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Prometheus</text>
+<text xml:space="preserve" text-anchor="start" x="948.54" y="-282" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="945.54" y="-255.6" font-family="Arial" font-size="12.00" fill="#334155">Prometheus</text>
+<text xml:space="preserve" text-anchor="start" x="892.02" y="-226.2" font-family="Arial" font-size="15.00" fill="#334155">Coleta indicadores HTTP.</text>
+</g>
+<!-- core -->
+<g id="node4" class="node">
+<title>core</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1477.01,-172.4C1477.01,-172.4 1275.49,-172.4 1275.49,-172.4 1269.49,-172.4 1263.49,-166.4 1263.49,-160.4 1263.49,-160.4 1263.49,-39.6 1263.49,-39.6 1263.49,-33.6 1269.49,-27.6 1275.49,-27.6 1275.49,-27.6 1477.01,-27.6 1477.01,-27.6 1483.01,-27.6 1489.01,-33.6 1489.01,-39.6 1489.01,-39.6 1489.01,-160.4 1489.01,-160.4 1489.01,-166.4 1483.01,-172.4 1477.01,-172.4"/>
+<text xml:space="preserve" text-anchor="start" x="1354.61" y="-145.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Core</text>
+<text xml:space="preserve" text-anchor="start" x="1346.9" y="-115" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1344.9" y="-88.6" font-family="Arial" font-size="12.00" fill="#334155">Spring Boot</text>
+<text xml:space="preserve" text-anchor="start" x="1305.38" y="-59.2" font-family="Arial" font-size="15.00" fill="#334155">Executa as regras de</text>
+<text xml:space="preserve" text-anchor="start" x="1347.9" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">negócio.</text>
+</g>
+<!-- ai -->
+<g id="node5" class="node">
+<title>ai</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1477.01,-339.4C1477.01,-339.4 1275.49,-339.4 1275.49,-339.4 1269.49,-339.4 1263.49,-333.4 1263.49,-327.4 1263.49,-327.4 1263.49,-224.6 1263.49,-224.6 1263.49,-218.6 1269.49,-212.6 1275.49,-212.6 1275.49,-212.6 1477.01,-212.6 1477.01,-212.6 1483.01,-212.6 1489.01,-218.6 1489.01,-224.6 1489.01,-224.6 1489.01,-327.4 1489.01,-327.4 1489.01,-333.4 1483.01,-339.4 1477.01,-339.4"/>
+<text xml:space="preserve" text-anchor="start" x="1306.56" y="-312.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">AI Orchestrator</text>
+<text xml:space="preserve" text-anchor="start" x="1346.9" y="-282" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1333.9" y="-255.6" font-family="Arial" font-size="12.00" fill="#334155">Spring AI / Java</text>
+<text xml:space="preserve" text-anchor="start" x="1289.53" y="-226.2" font-family="Arial" font-size="15.00" fill="#334155">RAG e agente autorizado.</text>
+</g>
+<!-- ml -->
+<g id="node6" class="node">
+<title>ml</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1477.01,-506.4C1477.01,-506.4 1275.49,-506.4 1275.49,-506.4 1269.49,-506.4 1263.49,-500.4 1263.49,-494.4 1263.49,-494.4 1263.49,-391.6 1263.49,-391.6 1263.49,-385.6 1269.49,-379.6 1275.49,-379.6 1275.49,-379.6 1477.01,-379.6 1477.01,-379.6 1483.01,-379.6 1489.01,-385.6 1489.01,-391.6 1489.01,-391.6 1489.01,-494.4 1489.01,-494.4 1489.01,-500.4 1483.01,-506.4 1477.01,-506.4"/>
+<text xml:space="preserve" text-anchor="start" x="1344.06" y="-479.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">ML API</text>
+<text xml:space="preserve" text-anchor="start" x="1346.9" y="-449" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1321.24" y="-422.6" font-family="Arial" font-size="12.00" fill="#334155">FastAPI / scikit&#45;learn</text>
+<text xml:space="preserve" text-anchor="start" x="1293.72" y="-393.2" font-family="Arial" font-size="15.00" fill="#334155">Classifica competências.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1556" y1="738" y2="738" stroke="#D8E0E8"/><text x="30" y="761">Operador é uma atividade técnica. Não é um terceiro perfil de login da aplicação.</text><text x="30" y="783">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

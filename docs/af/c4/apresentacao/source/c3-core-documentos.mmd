@@ -1,0 +1,21 @@
+---
+title: "Conteúdo documental e indexação"
+---
+flowchart LR
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+  core_docs["Gestão documental<br/>[Componente · Java / PDFBox]<br/>Valida e extrai TXT/PDF."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+  core_gateways["Cliente de ML<br/>[Componente · RestClient / AfGateways]<br/>Encaminha os scores."]
+  ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  subgraph scope["Core · Container"]
+    core_api
+    core_docs
+    core_store
+    core_gateways
+  end
+  core_store -->|"Executa SQL da AF [JDBC / SQL]"| coredb
+  core_gateways -->|"Envia contexto autorizado [HTTP / JSON]"| ai
+  core_api -->|"Recebe documento ou reindexação [Java / em processo]"| core_docs
+  core_docs -->|"Grava texto, metadados e status [Java / em processo]"| core_store
+  core_docs -->|"Solicita indexação do texto [Java / em processo]"| core_gateways

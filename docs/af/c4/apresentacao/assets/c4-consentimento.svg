@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1418" height="732" viewBox="0 0 1418 732" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Consentimento e auditoria</title><desc id="desc">Componente: Autorização de Aprendizagem · Container: Core. AfLearningConsentService confere proprietário, validade e escopos e registra a execução. User é o record AfIdentity.User, usado como contexto de identidade.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Consentimento e auditoria</text><text x="30" y="94" font-size="15">Componente: Autorização de Aprendizagem · Container: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 412)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-412 1359.89,-412 1359.89,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M528.73,-8C528.73,-8 848.25,-8 848.25,-8 854.25,-8 860.25,-14 860.25,-20 860.25,-20 860.25,-374 860.25,-374 860.25,-380 854.25,-386 848.25,-386 848.25,-386 528.73,-386 528.73,-386 522.73,-386 516.73,-380 516.73,-374 516.73,-374 516.73,-20 516.73,-20 516.73,-14 522.73,-8 528.73,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="688.49" y="-367.6" font-family="Arial" font-size="16.00" fill="#175b99">Autorização de Aprendizagem</text>
+<text xml:space="preserve" text-anchor="middle" x="688.49" y="-348.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · Core]</text>
+</g>
+<!-- AfLearningService&#45;&gt;AfLearningConsentService -->
+<g id="edge1" class="edge">
+<title>AfLearningService&#45;&gt;AfLearningConsentService</title>
+<path fill="none" stroke="#175b99" d="M340.27,-174C401.49,-174 470.35,-174 530.49,-174"/>
+<polygon fill="#175b99" stroke="#175b99" points="530.41,-176.45 537.41,-174 530.41,-171.55 530.41,-176.45"/>
+<text xml:space="preserve" text-anchor="middle" x="439.08" y="-195" font-family="Arial" font-size="14.00" fill="#334155">solicita autorização de</text>
+<text xml:space="preserve" text-anchor="middle" x="439.08" y="-178.2" font-family="Arial" font-size="14.00" fill="#334155">leitura</text>
+</g>
+<!-- AfLearningConsentService&#45;&gt;User -->
+<g id="edge3" class="edge">
+<title>AfLearningConsentService&#45;&gt;User</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M838.15,-195.84C905.46,-205.73 984.81,-217.39 1052.02,-227.27"/>
+<polygon fill="#175b99" stroke="#175b99" points="1051.38,-229.65 1058.66,-228.25 1052.09,-224.8 1051.38,-229.65"/>
+<text xml:space="preserve" text-anchor="middle" x="949.57" y="-227.88" font-family="Arial" font-size="14.00" fill="#334155">confere proprietário</text>
+</g>
+<!-- AfLearningConsentService&#45;&gt;AfStore -->
+<g id="edge2" class="edge">
+<title>AfLearningConsentService&#45;&gt;AfStore</title>
+<path fill="none" stroke="#175b99" d="M838.15,-152.16C905.46,-142.27 984.81,-130.61 1052.02,-120.73"/>
+<polygon fill="#175b99" stroke="#175b99" points="1052.09,-123.2 1058.66,-119.75 1051.38,-118.35 1052.09,-123.2"/>
+<text xml:space="preserve" text-anchor="middle" x="949.57" y="-168.6" font-family="Arial" font-size="14.00" fill="#334155">persiste consentimentos e</text>
+<text xml:space="preserve" text-anchor="middle" x="949.57" y="-151.8" font-family="Arial" font-size="14.00" fill="#334155">auditoria</text>
+</g>
+<!-- User -->
+<g id="node1" class="node">
+<title>User</title>
+<polygon fill="#f0f2f5" stroke="none" points="1059.89,-222 1059.89,-276 1341.89,-276 1341.89,-222 1059.89,-222"/>
+<text xml:space="preserve" text-anchor="start" x="1180.88" y="-248.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">User</text>
+<text xml:space="preserve" text-anchor="start" x="1143.86" y="-236.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record, contexto&gt;&gt;</text>
+<polygon fill="none" stroke="#98a2b3" points="1059.89,-222 1059.89,-276 1341.89,-276 1341.89,-222 1059.89,-222"/>
+</g>
+<!-- AfLearningService -->
+<g id="node2" class="node">
+<title>AfLearningService</title>
+<polygon fill="#f0f2f5" stroke="none" points="0,-91 0,-257 340.44,-257 340.44,-91 0,-91"/>
+<text xml:space="preserve" text-anchor="start" x="90.69" y="-229.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfLearningService</text>
+<text xml:space="preserve" text-anchor="start" x="133.52" y="-217.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-178" font-family="Arial" font-size="15.00" fill="#334155">~assessments(user: AfIdentity.User) : List</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-160" font-family="Arial" font-size="15.00" fill="#334155">~courses() : List&lt;CourseView&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-142" font-family="Arial" font-size="15.00" fill="#334155">~delegatedRead(user: AfIdentity.User, consent:</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-124" font-family="Arial" font-size="15.00" fill="#334155">String, requestId: String, tool: String) :</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-106" font-family="Arial" font-size="15.00" fill="#334155">Object</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="0,-204 0,-204 340.44,-204 340.44,-204 0,-204"/>
+<polygon fill="none" stroke="#98a2b3" points="0,-91 0,-257 340.44,-257 340.44,-91 0,-91"/>
+</g>
+<!-- AfLearningConsentService -->
+<g id="node3" class="node">
+<title>AfLearningConsentService</title>
+<polygon fill="#eff5fb" stroke="none" points="538.73,-30.2 538.73,-317.8 838.25,-317.8 838.25,-30.2 538.73,-30.2"/>
+<text xml:space="preserve" text-anchor="start" x="572.96" y="-290.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfLearningConsentService</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-247.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;AfStore store</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-207.2" font-family="Arial" font-size="15.00" fill="#334155">~grant(user: AfIdentity.User, scopes:</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-189.2" font-family="Arial" font-size="15.00" fill="#334155">List&lt;String&gt;) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-171.2" font-family="Arial" font-size="15.00" fill="#334155">~revoke(user: AfIdentity.User, id: String) :</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-153.2" font-family="Arial" font-size="15.00" fill="#334155">void</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-135.2" font-family="Arial" font-size="15.00" fill="#334155">~require(user: AfIdentity.User, id: String,</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-117.2" font-family="Arial" font-size="15.00" fill="#334155">tool: String) : void</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-99.2" font-family="Arial" font-size="15.00" fill="#334155">~execute(user: AfIdentity.User, consent:</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-81.2" font-family="Arial" font-size="15.00" fill="#334155">String, requestId: String, tool: String,</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-63.2" font-family="Arial" font-size="15.00" fill="#334155">action: Supplier&lt;T&gt;) : T</text>
+<text xml:space="preserve" text-anchor="start" x="550.73" y="-45.2" font-family="Arial" font-size="15.00" fill="#334155">~audit(user: AfIdentity.User) : List</text>
+<polygon fill="#175b99" stroke="#175b99" points="538.73,-273.2 538.73,-273.2 838.25,-273.2 838.25,-273.2 538.73,-273.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="538.73,-233.2 538.73,-233.2 838.25,-233.2 838.25,-233.2 538.73,-233.2"/>
+<polygon fill="none" stroke="#175b99" points="538.73,-30.2 538.73,-317.8 838.25,-317.8 838.25,-30.2 538.73,-30.2"/>
+</g>
+<!-- AfStore -->
+<g id="node4" class="node">
+<title>AfStore</title>
+<polygon fill="#f0f2f5" stroke="none" points="1059.89,-16 1059.89,-182 1341.89,-182 1341.89,-16 1059.89,-16"/>
+<text xml:space="preserve" text-anchor="start" x="1168.39" y="-154.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfStore</text>
+<text xml:space="preserve" text-anchor="start" x="1164.2" y="-142.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="1071.89" y="-103" font-family="Arial" font-size="15.00" fill="#334155">+jdbc() : JdbcTemplate</text>
+<text xml:space="preserve" text-anchor="start" x="1071.89" y="-85" font-family="Arial" font-size="15.00" fill="#334155">+one(sql: String, args: Object...) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="1071.89" y="-67" font-family="Arial" font-size="15.00" fill="#334155">+list(sql: String, args: Object...) : List</text>
+<text xml:space="preserve" text-anchor="start" x="1071.89" y="-49" font-family="Arial" font-size="15.00" fill="#334155">+encode(value: Object) : String</text>
+<text xml:space="preserve" text-anchor="start" x="1071.89" y="-31" font-family="Arial" font-size="15.00" fill="#334155">+decode(value: String) : Map</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="1059.89,-129 1059.89,-129 1341.89,-129 1341.89,-129 1059.89,-129"/>
+<polygon fill="none" stroke="#98a2b3" points="1059.89,-16 1059.89,-182 1341.89,-182 1341.89,-16 1059.89,-16"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1388" y1="580" y2="580" stroke="#D8E0E8"/><text x="30" y="603">AfLearningConsentService confere proprietário, validade e escopos e registra a execução. User é o record AfIdentity.User, usado como contexto de</text><text x="30" y="622">identidade.</text><text x="30" y="644">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="665">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="686">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="707">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

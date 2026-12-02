@@ -1,310 +1,135 @@
-# B1 — Desafio 1: drivers e evolução do Core
+# FORMA — Avaliação AF
 
-## Estado e decisão
+> **Entrega 1 de 3:** esta branch contém avaliações, autenticação, autorizações e planos, além da base compartilhada. As telas e serviços de documentos e treinamento chegam na parte de Kevin; classificação e assistente de IA, na parte de Roberto. Docker, C4 e o roteiro abaixo descrevem a versão integrada e devem ser utilizados após integrar as três entregas.
 
-O Core da AC1 foi reorganizado de pacotes por camada técnica para os módulos `curso`, `aluno` e `matricula`. Ele continua sendo **um único processo Spring Boot e um único deploy**. A decisão ADR-001 está em [ADR-001.md](docs/arquitetura/ADR-001.md). Ranking, Conquistas, Moedas e Recompensas são capacidades futuras do case B1; não são funcionalidades da AC1 implementadas neste desafio.
+Extensão do projeto de cursos e gamificação da AC1/AC2 para capacitação corporativa com classificação ML, recomendações RAG, agentes autorizados e treinamento assíncrono.
 
-O contrato HTTP continua: `POST /courses`, `POST /students`, `POST /enrollments`, `POST /enrollments/{id}/complete` e `GET /students/{id}/eligible-for-extra-courses`. As tabelas `course`, `student` e `enrollment`, inclusive `course_id` e `student_id`, mantêm nomes e tipos. A entidade `Enrollment` passou a guardar esses IDs em vez de depender das entidades internas de outros módulos. Na instalação existente, as chaves estrangeiras do PostgreSQL permanecem no banco. A aplicação valida as referências por `CourseLookup` e `StudentLookup` antes de criar matrículas. Não há alteração de payload nem migração destrutiva de dados.
+**Arquitetura aprovada:** seis serviços de negócio — Aprendizagem, Gamificação, Documentos, ML, Assistente de IA e Identidade — no mesmo monorepo. **Execução atual:** Core modular, ML API, AI Orchestrator e worker; a extração do Core ainda não foi concluída. Os [limites aprovados e a sequência de extração](docs/af/arquitetura-destino.md) distinguem os dois estados. Os quatro níveis C4 abaixo documentam a implementação executável atual.
 
-## Entrega da parte 2 Ranking
+## Executar
 
-Branch `codex/b1-parte2-ranking`, baseada na parte 1. O commit adicional implementa somente Ranking: projeção persistida e indexada, paginação, desempate por ID, posição individual e painel lateral. Pontos = nota × 10; a revisão da nota substitui os pontos. Matrícula atualiza o ranking pela API Scoreboard na mesma transação. O backfill reconstrói os totais das conclusões antigas; `ranking.backfill.enabled=false` o desativa.
+Com Docker Desktop em execução, na raiz do repositório:
 
-Moedas, badges, conquistas e recompensas não estão incluídos. A outra pessoa poderá integrar esses módulos depois pelo contrato Scoreboard, substituindo o atual adaptador EnrollmentRankingUpdater. A versão completa original continua preservada localmente.
-
-## Entrega da parte 1 Área do aluno e cursos
-
-| Módulo | API/contrato | Implementação interna |
-|---|---|---|
-| `curso` | Controller, DTOs, `CourseLookup`/`CourseView` | Entity, repository, service |
-| `aluno` | Controller, DTOs, `StudentLookup`/`StudentView` | Entity, repository, service |
-| `matricula` | Controllers, DTOs, `EligibilityQuery` | Entity, repository, `EnrollmentService` |
-| `shared` | Tratamento de erros HTTP | — |
-
-O endpoint de elegibilidade permanece na mesma URL, mas agora pertence ao controller de `matricula`. Assim, `aluno` não depende de `matricula`; `matricula` usa apenas as APIs públicas de `curso` e `aluno`. Os controllers dependem de contratos `Command`/`Query` e os DTOs não importam entidades internas. O teste `ModuleBoundariesTest` impede acesso de controllers a repositories, dependências de `api` a `internal` e dependências de um módulo ao pacote `internal` de outro.
-
-### C4 Container
-
-```mermaid
-flowchart LR
-    U[Usuário] --> F[Frontend Vue / Nginx]
-    F -->|REST / JSON| C[Core Spring Boot\nMonólito Modular]
-    C -->|JPA| DB[(PostgreSQL em HOMOL\nH2 em desenvolvimento)]
-    P -->|coleta /actuator/prometheus| C
-    G[Grafana] -->|consulta métricas| P
+```bash
+docker compose up --build
 ```
 
-```mermaid
-flowchart LR
-    CC[curso.api] --> CI[curso.internal]
-    AA[aluno.api] --> AI[aluno.internal]
-    MC[matricula.api] --> MI[matricula.internal]
-    MI -->|CourseLookup| CC
-    MI -->|StudentLookup| AA
-    MC -->|StudentLookup| AA
-```
+Não é necessário instalar Java, Python ou Node na máquina, criar `.env`, executar migrações ou baixar modelos manualmente. A primeira execução precisa de internet para imagens, dependências e modelos; o download do modelo generativo tem aproximadamente 1 GB. Os modelos ficam em volume persistente. A interface e o Core podem funcionar antes de a IA terminar de iniciar.
 
-As últimas ligações usam contratos dos pacotes `api`; não apontam para classes `internal` de outro módulo.
-
-## Matriz cumulativa de ASRs — Desafio 1
-
-| ASR | Estímulo | Resposta/critério | Evidência atual | Gatilho futuro |
-|---|---|---|---|---|
-| ASR-01 Manutenibilidade | Nova regra de pontuação ou badge | Mudança confinada ao módulo responsável e seu contrato; zero dependências entre módulos internos | Pacotes por capacidade e quatro testes de arquitetura passando | Uma mudança real que exigir vários módulos altera a decisão |
-| ASR-02 Escalabilidade | Crescimento de 1.000 para até 100.000 usuários, com Ranking mais acessado | Fronteira própria para Ranking; medir p95 e throughput sob carga | Fronteiras do Core preparadas; Ranking ainda não implementado, sem baseline | Gargalo medido ou necessidade de escala própria |
-| ASR-03 Complexidade operacional | Equipe do cenário precisa operar o Core | Uma unidade de deploy e uma esteira | Um container `app` e um Jenkinsfile | Necessidade comprovada de deploy independente |
-
-As metas de p95, throughput, CPU e módulos alterados no DOCX são **propostas de validação**, não resultados medidos. A equipe real identificada na AC1 tem três integrantes; o enunciado do desafio considera uma equipe de seis desenvolvedores como restrição do cenário.
-
-## Matriz de rastreabilidade do DOCX
-
-| Requisito / decisão | Implementação | Validação e estado |
-|---|---|---|
-| RF01 Ranking | Fronteira futura registrada na ADR e no C4; nenhuma API de Ranking foi solicitada para o mini-lab da AC1 | Planejado para desafio posterior; medições indisponíveis até existir o endpoint |
-| RF02 Conquistas, badges, moedas e recompensas | Fronteiras futuras na ADR, sem implementação fictícia | Planejado para desafio posterior |
-| Fluxo existente US4 matrícula/conclusão/elegibilidade | `matricula.internal.EnrollmentService`, `EligibilityController`, entidades e contratos `curso.api`/`aluno.api` | Testes de domínio, HTTP e fluxo completo; respostas e rotas preservadas |
-| RNFs e até três ASRs | Matriz cumulativa acima | Manutenibilidade e custo operacional verificados estruturalmente; escalabilidade depende de carga real |
-| RPC Spring Boot e Java | Boot 4.1.1, Java 21 no pom, Dockerfile e CI | `mvn clean verify`, build Docker |
-| RPC banco relacional e legado AC1 | H2 nos testes; PostgreSQL HOMOL; mesmas tabelas e colunas | Testes H2 e validação `ddl-auto=validate` no PostgreSQL existente |
-| Alternativas A/B/C e trade-offs | ADR-001 | Revisão da decisão e dos custos explícitos |
-| Decisão Monólito Modular, um deploy | `curso`, `aluno`, `matricula`, container `app` | ArchUnit e Docker Compose |
-| Mini-lab antes/depois | Antes: 3 controllers com repository; depois: 0; regra de elegibilidade no módulo `matricula` | `ModuleBoundariesTest` e `EnrollmentControllerTest` |
-| ADR + C4 | ADR-001 e diagramas acima | Conferência com código e Compose |
-| Jenkins e observabilidade preservados | Jenkinsfile, Prometheus `app:8080`, datasource e dashboard Grafana | `mvn`, Docker/Cypress, target UP e consulta no Grafana; execução do job depende das credenciais Jenkins abaixo |
-
-**Adaptação técnica:** o DOCX mostra uma estrutura proposta com `Enrollment` ligado a `Course` e `Student`. Os IDs escalares preservam as colunas persistidas e evitam que `matricula.internal` importe entidades internas dos outros módulos. Os nomes de curso e aluno da resposta HTTP vêm de `CourseLookup` e `StudentLookup`.
-
-## Validação reproduzível
-
-Pré-requisitos locais: JDK 21, Docker Desktop com Compose v2+, Git e acesso a Maven Central/NPM. O wrapper Maven fixa a distribuição 3.9.16. Copie `.env.example` para `.env` (ignorado pelo Git) e defina `POSTGRES_PASSWORD`, `PGADMIN_DEFAULT_PASSWORD` e `GRAFANA_ADMIN_PASSWORD`. Em uma instalação existente, mantenha os valores atuais para reutilizar os volumes PostgreSQL/pgAdmin/Grafana. Não coloque senhas em commits ou relatórios.
-
-```powershell
-cd backend
-./mvnw.cmd -B clean verify pmd:check
-cd ..
-docker compose -f docker-compose.yml -f docker-compose.homol.yml up -d --build
-# API: http://localhost:8080/actuator/health
-# Prometheus: http://localhost:9090/targets (job jogo-enigma-api, instance app:8080, UP)
-# Grafana: http://localhost:3002
-```
-
-Para verificar a preservação do esquema em um PostgreSQL já utilizado, suba a nova aplicação em outra porta com `SPRING_JPA_HIBERNATE_DDL_AUTO=validate`. Se o banco for novo, o laboratório continua usando `ddl-auto=update`; o serviço valida IDs antes de gravar. Antes de um ambiente não acadêmico, versionar migrações SQL e substituir `update` por `validate` é recomendado.
-
-### Jenkins
-
-O job Pipeline usa `Pipeline script from SCM`, repositório `dev_ops_ex_A1`, branch desejada e `Jenkinsfile` na raiz. O agente precisa de JDK 21 no `PATH`, Git, Docker Engine/Compose, `curl`, acesso de rede a Maven Central e NPM e permissão para controlar Docker. Plugins: Pipeline, Git, Credentials Binding, JUnit e Coverage. O `Jenkinsfile` usa três credenciais **Secret text** do Jenkins:
-
-| ID no Jenkins | Uso |
+| Serviço | Endereço / acesso |
 |---|---|
-| `b1-postgres-password` | PostgreSQL e API HOMOL |
-| `b1-pgadmin-password` | pgAdmin |
-| `b1-grafana-admin-password` | Grafana e consulta autenticada na validação |
+| Aplicação | http://localhost:18082 |
+| Core API | http://localhost:18080 |
+| Prometheus | http://localhost:19090 |
+| Grafana | http://localhost:13002 — `admin` / `af-local-grafana` |
+| Usuário administrador de demonstração | `professora` / `Af2026!` |
+| Colaborador com permissões limitadas | `colaborador` / `Af2026!` |
 
-Defina-as com os mesmos valores dos serviços existentes antes de executar o job sobre os volumes atuais. O pipeline publica JUnit, JaCoCo, PMD e o JAR; falha em teste, fronteira, PMD, build, health, Cypress ou coleta/consulta de métricas e dashboard. O container temporário Cypress é removido com `run --rm`; os serviços de homologação e seus volumes permanecem por serem o ambiente entregue. O `POSTGRES_PASSWORD` não pode mudar sem alterar também a senha do usuário persistida no banco. Para recuperar o deploy anterior, retorne ao commit anterior e execute o Compose com as mesmas credenciais e volumes; antes de qualquer migração de dados, faça backup do PostgreSQL com `pg_dump` e guarde uma cópia dos volumes do Grafana e do Prometheus. A migração `001-ensure-enrollment-fks.sql` só adiciona chaves ausentes e pode ser reaplicada.
+Também há contas `renan`, `kevin` e `roberto`, administrativas, com a mesma senha inicial. São credenciais públicas **exclusivas do laboratório**. `AF_DEMO_PASSWORD`, `AF_SERVICE_KEY` e as variáveis `AF_*_PASSWORD` permitem substituir os padrões. Senhas de bancos em volumes já inicializados precisam ser alteradas no banco, além da configuração. Não reutilize esses valores em produção.
 
-O job A2 Freestyle anterior não executa esta cadeia completa; a referência de validação B1 é o Pipeline. O nome Prometheus `jogo-enigma-api` foi mantido para compatibilidade com o dashboard A2, mas seu alvo real é `app:8080` do projeto A1.
+O Compose usa o projeto `dev_ops_af`, volumes próprios e portas diferentes das usadas na AC2. Não remove dados de outros projetos. Recomenda-se uma máquina com 16 GB de RAM e pelo menos 8 GB disponíveis ao Docker para a demonstração completa com CPU. Isso é uma orientação de ambiente, não uma garantia de latência em qualquer computador.
 
-## Evidências e limites
+## Roteiro de demonstração
 
-Antes do refactor, os três controllers injetavam repositories, e a suíte local tinha 37 testes. Depois, nenhum controller injeta repository; ArchUnit verifica essa propriedade. A execução local desta revisão teve 42 testes aprovados, zero violação PMD, build dos containers e dois cenários Cypress aprovados. O alvo Prometheus ficou `UP`, o Grafana consultou a série `up=1` e o dashboard A1 foi encontrado. Os comandos e limites estão em [evidencias.md](docs/arquitetura/evidencias.md). Não foi executado teste de carga de Ranking, pois o recurso ainda não existe. A execução do job Jenkins desta revisão continua pendente até a configuração das credenciais e o acesso ao navegador; o ADR permanece proposto quanto à validação de escala futura.
+1. Entre como `professora`. Em **Minhas habilidades**, responda ao questionário, salve e clique em **Ver meu nível**. Observe o nível indicado no histórico.
+2. Em **Documentos**, envie [a política fictícia de exemplo](docs/af/exemplo-politica.txt), escolhendo **Todos os colaboradores**. Aguarde o estado **Pronto para consulta**; se ficar pendente, use **Preparar para consulta** depois de o serviço de IA iniciar.
+3. Em **Recomendações**, pergunte quais cursos a política recomenda. A resposta mostra os trechos recuperados e suas fontes. Sem documentos autorizados, informa a insuficiência de evidências.
+4. Em **Orientação e planos**, marque as ferramentas e autorize explicitamente. Para persistir, selecione também **Criar e salvar um plano com os cursos sugeridos**. O modelo propõe os cursos e a aplicação executa a gravação autorizada. Confira o plano e o registro de chamadas. A ação só foi persistida se aparece na lista de planos; texto do modelo isoladamente não comprova execução.
+5. Use **Encerrar autorização**. Novas chamadas com esse consentimento são negadas pelo Core, inclusive quando o modelo solicita a ferramenta.
+6. Em **Treinar a IA**, clique em **Iniciar treinamento** e acompanhe a atualização automática. A tela mostra a conclusão e a porcentagem de acertos; os detalhes incluem F1. A próxima análise utiliza o modelo ativo.
+7. Em **Cursos e conquistas**, consulte a aplicação anterior: cursos, conclusão, ranking, moedas, conquistas e recompensas. Essa área legada é administrativa porque permite consultar dados de outros alunos.
+8. Saia e entre como `colaborador` para verificar a experiência restrita. Avaliações, planos, documentos privados e auditoria são filtrados pela identidade autenticada no servidor.
 
-## Diagramas C4
+## Requisitos e divisão da equipe
 
-O modelo C4 descreve a arquitetura em quatro níveis de zoom: **Context** (o sistema no seu ambiente), **Containers** (as unidades executáveis), **Components** (a estrutura interna de um container) e **Code** (as classes de um componente). Aqui os quatro níveis documentam o Core do B1 conforme a decisão da [ADR-001](docs/arquitetura/ADR-001.md): monólito modular, um único processo Spring Boot e um único deploy.
+Os cadastros da RF01 são reutilizados da AC1/AC2. Os seis requisitos abaixo são **funcionalidades novas derivadas** dos RFs da AF; não são seis RFs numerados originalmente no PDF.
 
-Os níveis 1 a 3 usam `flowchart` e o nível 4 usa `classDiagram`, ambos renderizados nativamente pelo GitHub.
+| Entrega nova | Responsável | Escopo | Relação com o PDF |
+|---|---|---|---|
+| AF01 | Renan Lara Melo | Questionário, pontuação no servidor e histórico individual | Dados para RF02 |
+| AF02 | Renan Lara Melo — tech lead | Login, autorização, consentimento revogável e auditoria de ferramentas | Segurança e autorização da RF04 |
+| AF03 | Kevin Suzuki Scavassin | Upload TXT/PDF, visibilidade, persistência e status/reenvio de indexação | Gestão documental que suporta RF03 |
+| AF04 | Kevin Suzuki Scavassin | Pedidos de treinamento, outbox, RabbitMQ, acompanhamento, retries e DLQ | RF05 |
+| AF05 | Roberto Dutra Fernandes Filho | Dataset, treinamento, métricas, modelos versionados e classificação FastAPI | RF02 |
+| AF06 | Roberto Dutra Fernandes Filho | Spring AI, Ollama, embeddings/pgvector, RAG com fontes e agente com ferramentas | RF03 e RF04 |
 
----
+Essa divisão concentra a implementação de IA em Roberto, como combinado. AF06 reúne RAG e agentes; a equivalência dessa divisão com “dois requisitos por integrante” deve ser validada com a professora. A tabela define responsabilidade de desenvolvimento/revisão/apresentação; não afirma que cada colega já fez commits desta implementação.
 
-### Nível 1 — Context
+[Responsabilidades detalhadas](docs/af/responsabilidades.md) · [Contratos HTTP e eventos](docs/af/contratos.md) · [Decisão arquitetural e trade-offs](docs/af/README.md)
 
-**O que mostra:** o sistema como uma caixa única, quem interage com ele e o que ele entrega. Não há detalhes técnicos neste nível; ele serve para alinhar o escopo.
+Identidade autentica contas e sessões. Aprendizagem é responsável pelos consentimentos de acesso às avaliações e aos planos; Documentos aplica propriedade e visibilidade do conteúdo. O assistente propõe o plano, e Aprendizagem autoriza, valida e persiste. Carteira e recompensas permanecem juntas em Gamificação, preservando a transação local de débito e resgate.
 
-```mermaid
-flowchart LR
-    U["Usuário<br/>Acessa pelo navegador"]
-    E["Equipe de operação<br/>Monitora e faz deploy"]
-    S["Plataforma de gamificação (B1)<br/>Cursos, alunos e matrículas<br/>Ranking e conquistas: futuro"]
+## Arquitetura C4 — níveis 1 a 4
 
-    U -->|"usa via HTTPS"| S
-    E -->|"monitora e faz deploy"| S
+A documentação completa está organizada por nível, a partir da arquitetura implementada e conferida em 01/12/2026. Cada página contém diagramas, responsabilidades, limites e referências aos arquivos de código.
 
-    classDef pessoa fill:#f1efe8,stroke:#5f5e5a,color:#2c2c2a
-    classDef sistema fill:#eeedfe,stroke:#534ab7,color:#26215c
-    class U,E pessoa
-    class S sistema
+| Nível | Conteúdo | Documentação |
+|---|---|---|
+| **1 — Contexto** | Atores, objetivos e fronteira da FORMA | [Contexto no estilo A](docs/af/c4/apresentacao/c1.md) |
+| **2 — Containers** | Aplicações, gateway, dados, monitoramento e inicialização | [Containers no estilo A](docs/af/c4/apresentacao/c2.md) |
+| **3 — Componentes** | Frontend; módulos e serviços do Core; IA; ML API e worker | [Componentes no estilo A](docs/af/c4/apresentacao/c3.md) |
+| **4 — Código** | Classes, records, interfaces, funções e métodos críticos | [Código no estilo A](docs/af/c4/apresentacao/c4.md) |
+
+[Galeria completa no estilo A](docs/af/c4/apresentacao/galeria.html) · [Índice C4 e rastreabilidade](docs/af/c4/README.md) · [Sequências de execução](docs/af/c4/05-fluxos.md) · [ADR e trade-offs](docs/af/README.md)
+
+### Visão de containers
+
+![C2 — Aplicações e caminhos principais da FORMA](docs/af/c4/apresentacao/assets/c2-aplicacoes.svg)
+
+[Abrir SVG em tamanho original](docs/af/c4/apresentacao/assets/c2-aplicacoes.svg) · [Todos os containers, dados e monitoramento](docs/af/c4/apresentacao/c2.md) · [Implantação local](docs/af/c4/06-implantacao.md) · [Referências e critérios adotados](docs/af/c4/07-referencias.md)
+
+O diagrama é lógico: os módulos AC1/AC2 continuam dentro do Core, enquanto ML API, AI Orchestrator e worker executam separadamente. A implantação detalha Docker, bancos compartilhando o mesmo processo PostgreSQL, volumes, portas e inicialização. Nas vistas estáticas as setas apontam do cliente/dependente para sua dependência; a entrega de mensagens aparece nas sequências.
+
+## Comunicação: REST e RabbitMQ
+
+**REST síncrono** atende login, cadastros, avaliação, classificação, documentos, RAG e orientação. O usuário precisa de uma resposta direta. A classificação tem timeout curto; falha do ML retorna indisponibilidade e mantém a avaliação salva. RAG/agentes têm timeout maior por usar geração local. O limite de dois segundos do enunciado se aplica à classificação, não ao tempo de geração do LLM.
+
+**RabbitMQ assíncrono** atende treinamento: o Core responde `202` após persistir job e outbox. O publicador só marca o evento entregue após confirmação e ausência de retorno por rota inexistente. O worker confirma a mensagem após publicar o resultado, usa três tentativas e DLQ. A entrega é pelo menos uma vez; job/versionamento e atualização monotônica tratam duplicação e reordenação. Se o ML ou broker estiver indisponível, o pedido permanece salvo e pode ser processado depois.
+
+## Três ASRs e RNFs
+
+| ASR | Decisão aplicada | Como verificar |
+|---|---|---|
+| Desempenho: 95% das classificações em até 2 s com 300 usuários simultâneos | Inferência separada do treinamento; modelo em memória, árvore pequena, timeout curto | `python scripts/af_load.py`: 300 identidades distintas; relatório com p95, erros e escopo. Resultado depende do hardware e da carga |
+| Disponibilidade: aceitar treinamento com ML fora do ar | Job + outbox transacional; Rabbit durável e worker independente | Parar apenas o serviço ML da AF, registrar pedido, reativar e acompanhar conclusão |
+| Segurança e evolução independente | Sessões, acesso por proprietário, consentimento por ferramenta e bancos separados; contratos REST/eventos versionados | Testes negativos de autorização, filtros vetoriais e revogação; deploy separado de Core/ML/AI |
+
+O custo operacional é reduzido com um único Compose, um host PostgreSQL com bancos isolados, modelo local pequeno e reaproveitamento do Core existente. Há mais containers e comunicação de rede que na AC2; [o ADR](docs/af/README.md) registra esse trade-off e os limites de escala da entrega local.
+
+## Verificação e CI
+
+```bash
+# Java Core: testes antigos e novos, JaCoCo e PMD
+cd backend
+./mvnw clean verify pmd:check
+
+# Java AI (a partir da raiz)
+backend/mvnw -f services/ai-orchestrator/pom.xml verify
+
+# Python (ambiente de desenvolvimento)
+pip install -r services/ml/requirements-dev.txt
+python -m pytest services/ml -q
+
+# Aceitação HTTP e medição, com Compose em execução
+python scripts/af_acceptance.py
+python scripts/af_smoke.py --load
+python scripts/af_load.py
+python scripts/af_ai_smoke.py
+python scripts/af_resilience.py --include-ai
 ```
 
-| Elemento | Tipo | Responsabilidade |
-|---|---|---|
-| Usuário | Pessoa | Usa a plataforma pelo navegador para gerenciar cursos, alunos e matrículas. |
-| Equipe de operação | Pessoa | Faz o deploy (pipeline Jenkins) e acompanha métricas e dashboards (Prometheus/Grafana). |
-| Plataforma de gamificação (B1) | Sistema | Entrega hoje o fluxo herdado da AC1: cursos, alunos, matrícula, conclusão e elegibilidade para cursos extras. |
+No Windows, use `mvnw.cmd`. Os scripts de carga e resiliência usam Docker no PATH (ou `--docker` com o caminho do executável). A carga cria e remove apenas seus próprios registros sintéticos; resiliência para e reinicia somente ML/RabbitMQ deste projeto AF e, com `--include-ai`, também AI. A aceitação cria exemplos sintéticos identificados no banco local para conferir histórico, matrículas, recompensas e documentos; não limpa esses exemplos automaticamente. A opção `--with-agent` acrescenta orientação de leitura com o modelo real.
 
-**Pontos de atenção**
+Os testes unitários de RAG usam mock do modelo para validar filtros e ausência de fontes inventadas sem depender de downloads. A validação de geração/tool calling exige também testar os serviços reais. Métricas ML vêm de holdout sintético e não comprovam acurácia em colaboradores reais. Veja a [revalidação de 01/12/2026](docs/af/verificacao-2026-12-01.md) e a [verificação anterior e suas limitações](docs/af/verificacao.md).
 
-- Ranking, Conquistas, Moedas e Recompensas são capacidades **futuras** do case B1. Aparecem no diagrama apenas como intenção; não há implementação nem API para elas neste desafio.
-- Não há sistemas externos no escopo atual, então o diagrama não mostra integrações de terceiros.
+O GitHub Actions executa testes/builds dos serviços. O Jenkinsfile da AF valida os mesmos artefatos e permite iniciar o Compose mediante parâmetro explícito. A execução local não pressupõe que um Jenkins remoto já esteja configurado.
 
----
+## Entrega e colaboração
 
-### Nível 2 — Containers
+[Roteiro de apresentação de 20 minutos](docs/af/roteiro-apresentacao.md), com nomes, RAs, falas, demonstrações e a sequência obrigatória de a até i.
 
-**O que mostra:** as unidades executáveis e de dados que compõem a plataforma, a tecnologia de cada uma e como elas se comunicam.
+Cada integrante deve desenvolver/revisar seus dois requisitos, fazer commits na própria branch e abrir PR. Renan faz a revisão técnica e aprova as PRs dos colegas; a PR do próprio tech lead precisa de revisão de outro integrante quando a proteção do GitHub impedir autoaprovação. Nenhum merge é realizado automaticamente.
 
-```mermaid
-flowchart LR
-    U["Usuário"]
+Gravar vídeo de 20 minutos, publicar no YouTube como **não listado** e entregar seu link junto ao GitHub. Todos devem aparecer com câmera aberta e explicar a arquitetura e o código de sua responsabilidade. Sugestão: 2 min contexto/C4, 5 min Renan, 5 min Kevin, 5 min Roberto e 3 min Docker/testes/trade-offs. Esta implementação não substitui a apresentação individual nem produz evidência de autoria dos integrantes.
 
-    subgraph DC["Docker Compose · HOMOL"]
-        F["Frontend<br/>Vue + Nginx"]
-        C["Core<br/>Spring Boot, monólito modular"]
-        DB[("PostgreSQL<br/>H2 em dev")]
-        P["Prometheus<br/>Coleta métricas"]
-        G["Grafana<br/>Dashboards"]
-    end
-
-    U -->|HTTPS| F
-    F -->|"REST / JSON"| C
-    C -->|JPA| DB
-    P -->|"scrape /actuator/prometheus"| C
-    G -->|consulta| P
-
-    classDef pessoa fill:#f1efe8,stroke:#5f5e5a,color:#2c2c2a
-    classDef app fill:#eeedfe,stroke:#534ab7,color:#26215c
-    classDef dados fill:#e1f5ee,stroke:#0f6e56,color:#04342c
-    class U,P,G pessoa
-    class F,C app
-    class DB dados
-```
-
-| Container | Tecnologia | Responsabilidade |
-|---|---|---|
-| Frontend | Vue + Nginx | Interface web; consome a API do Core por REST/JSON. |
-| Core | Spring Boot (Java 21) | Concentra as regras de negócio em módulos (`curso`, `aluno`, `matricula`). É um único processo e um único deploy. |
-| PostgreSQL | PostgreSQL (HOMOL), H2 (desenvolvimento e testes) | Persistência via JPA. Tabelas `course`, `student` e `enrollment` preservadas, inclusive nomes e tipos de `course_id` e `student_id`. |
-| Prometheus | Prometheus | Coleta métricas do Core em `/actuator/prometheus`. O job se chama `jogo-enigma-api` por compatibilidade com o dashboard A2; o alvo real é `app:8080`. |
-| Grafana | Grafana | Consulta o Prometheus e exibe o dashboard do A1. |
-
-**Decisões e trade-offs (ADR-001)**
-
-- **Um deploy só:** atende o ASR-03 (complexidade operacional): um container `app` e um `Jenkinsfile`. O custo é não poder escalar partes do sistema de forma independente.
-- **Escalabilidade (ASR-02):** as fronteiras internas já preparam um futuro Ranking separado, mas ele ainda não existe e não há baseline de carga. A decisão só muda diante de gargalo medido ou necessidade comprovada de deploy independente.
-- Prometheus e Grafana fazem parte do ambiente de homologação entregue e permanecem após o pipeline.
-
----
-
-### Nível 3 — Components
-
-**O que mostra:** a estrutura interna do container Core: os módulos por capacidade de negócio, o que cada um expõe (`api`) e o que esconde (`internal`), e quem depende de quem.
-
-```mermaid
-flowchart TB
-    subgraph CORE["Core Spring Boot · um processo, um deploy"]
-        subgraph CURSO["módulo curso"]
-            CA["curso.api<br/>Controller, DTOs, CourseLookup"]
-            CI["curso.internal<br/>Service, Entity, Repository"]
-            CA --> CI
-        end
-
-        subgraph MAT["módulo matricula"]
-            MA["matricula.api<br/>Controllers, DTOs, EligibilityQuery"]
-            MI["matricula.internal<br/>EnrollmentService, Entity, Repository"]
-            MA --> MI
-        end
-
-        subgraph ALUNO["módulo aluno"]
-            AA["aluno.api<br/>Controller, DTOs, StudentLookup"]
-            AI["aluno.internal<br/>Service, Entity, Repository"]
-            AA --> AI
-        end
-
-        SH["shared<br/>Tratamento de erros HTTP"]
-    end
-
-    MI -->|CourseLookup| CA
-    MI -->|StudentLookup| AA
-    MA -->|StudentLookup| AA
-
-    classDef api fill:#e1f5ee,stroke:#0f6e56,color:#04342c
-    classDef internal fill:#f1efe8,stroke:#5f5e5a,color:#2c2c2a
-    class CA,MA,AA api
-    class CI,MI,AI,SH internal
-```
-
-| Módulo | `api` (contrato público) | `internal` (implementação) |
-|---|---|---|
-| `curso` | Controller, DTOs, `CourseLookup` / `CourseView` | Entity, repository, service |
-| `aluno` | Controller, DTOs, `StudentLookup` / `StudentView` | Entity, repository, service |
-| `matricula` | Controllers, DTOs, `EligibilityQuery` | Entity, repository, `EnrollmentService` |
-| `shared` | — | Tratamento de erros HTTP |
-
-**Regras de dependência**
-
-- `matricula` usa apenas as APIs públicas de `curso` e `aluno`. Nenhuma seta aponta para o `internal` de outro módulo.
-- `aluno` **não** depende de `matricula`: o endpoint `GET /students/{id}/eligible-for-extra-courses` mantém a mesma URL, mas agora pertence ao controller de `matricula`.
-- Controllers não acessam repositories e as `api` não importam classes `internal`.
-
-**Evidência (ASR-01, manutenibilidade):** o `ModuleBoundariesTest` (ArchUnit) verifica essas regras automaticamente. Antes do refactor, 3 controllers injetavam repositories; depois, nenhum injeta.
-
----
-
-### Nível 4 — Code (módulo `matricula`)
-
-**O que mostra:** as classes e interfaces do módulo `matricula`, o ponto onde o Core cruza fronteiras entre módulos. É o único módulo detalhado neste nível porque é ele que concentra as dependências de `curso` e `aluno`.
-
-```mermaid
-classDiagram
-    direction TB
-
-    class EnrollmentController
-    class EligibilityController
-
-    class EnrollmentCommand {
-        <<interface>>
-    }
-    class EligibilityQuery {
-        <<interface>>
-    }
-
-    class EnrollmentService
-    class EnrollmentRepository
-    class Enrollment {
-        courseId
-        studentId
-    }
-
-    class CourseLookup {
-        <<interface>>
-    }
-    class StudentLookup {
-        <<interface>>
-    }
-
-    EnrollmentController ..> EnrollmentCommand : usa
-    EligibilityController ..> EligibilityQuery : usa
-
-    EnrollmentService ..|> EnrollmentCommand
-    EnrollmentService ..|> EligibilityQuery
-
-    EnrollmentService ..> EnrollmentRepository : usa
-    EnrollmentRepository ..> Enrollment : persiste
-    EnrollmentService ..> CourseLookup : valida curso
-    EnrollmentService ..> StudentLookup : valida aluno
-```
-
-| Classe | Camada | Papel |
-|---|---|---|
-| `EnrollmentController` | `matricula.api` | Expõe `POST /enrollments` e `POST /enrollments/{id}/complete`. |
-| `EligibilityController` | `matricula.api` | Expõe `GET /students/{id}/eligible-for-extra-courses`. |
-| `EnrollmentCommand` / `EligibilityQuery` | `matricula.api` | Contratos Command/Query: os controllers dependem deles, não do service. |
-| `EnrollmentService` | `matricula.internal` | Implementa os contratos e concentra a regra de matrícula, conclusão e elegibilidade. |
-| `EnrollmentRepository` | `matricula.internal` | Persistência de `Enrollment`. |
-| `Enrollment` | `matricula.internal` | Guarda `courseId` e `studentId` como IDs, em vez de referenciar as entidades internas de `curso` e `aluno`. |
-| `CourseLookup` / `StudentLookup` | `curso.api` / `aluno.api` | Contratos de consulta usados para validar as referências antes de criar a matrícula e para obter os nomes exibidos na resposta HTTP. |
-
-**Decisões de código**
-
-- Os IDs escalares em `Enrollment` preservam as colunas `course_id` e `student_id` e evitam que `matricula.internal` importe entidades de outros módulos. As chaves estrangeiras continuam no PostgreSQL; a aplicação valida as referências por `CourseLookup` e `StudentLookup`.
-- Não há alteração de payload nem migração destrutiva: o contrato HTTP e as tabelas da AC1 permanecem como estavam.
-- Os fluxos de matrícula, conclusão e elegibilidade são cobertos por testes de domínio, HTTP e fluxo completo (por exemplo, `EnrollmentControllerTest`).
+Documentação histórica: [AC1](AC1%20README.md) · [AC2](AC2%20README.md). Os comandos antigos de Compose/homologação nesses arquivos pertencem à entrega anterior; para AF utilize este README e o Compose padrão.

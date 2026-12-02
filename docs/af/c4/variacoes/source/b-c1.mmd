@@ -1,0 +1,9 @@
+---
+title: "Papéis e sistema compartilhado"
+---
+flowchart TB
+    collaborator["Colaborador<br/>[Pessoa]<br/>Desenvolve a própria capacitação."]
+    administrator["Administrador<br/>[Pessoa]<br/>Gerencia a mesma plataforma."]
+    forma["FORMA<br/>[Sistema de software]<br/>Cursos, avaliações, recomendações e planos em uma plataforma."]
+    collaborator -->|"Avalia competências e autoriza planos"| forma
+    administrator -->|"Mantém cadastros e acompanha treinamento"| forma

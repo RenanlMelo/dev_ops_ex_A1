@@ -1,0 +1,42 @@
+---
+title: "C4 — Nível 4 | Código — Área da AF"
+---
+flowchart LR
+    ENTRY["main.js<br/>createApp e mount"]
+    AF["AfApp.vue<br/>setup e estado reativo"]
+    LOGIN["login / logout / load<br/>Sessão e carregamento das telas"]
+    LEARN["submitAssessment / classify<br/>Avaliação e inferência"]
+    DOC["upload / index / recommend<br/>Multipart e consulta com fontes"]
+    AGENT["grant / revoke / guide<br/>Consentimento e opção savePlan"]
+    TRAIN["train<br/>Criação do job e atualização de status"]
+    RUN["run(action)<br/>Loading, mensagem de erro e sessão expirada"]
+    HTTP["api.js<br/>request exportado como afRequest"]
+    FETCH["fetch /api<br/>Bearer, JSON ou FormData"]
+
+    ENTRY --> AF
+    AF --> LOGIN
+    AF --> LEARN
+    AF --> DOC
+    AF --> AGENT
+    AF --> TRAIN
+    LOGIN --> RUN
+    LEARN --> RUN
+    DOC --> RUN
+    AGENT --> RUN
+    TRAIN --> RUN
+    RUN -->|"Executa callback que usa o cliente"| HTTP
+    HTTP --> FETCH
+
+    subgraph ui_af["Área da AF · Componente C3 / Frontend Web"]
+        AF
+        LOGIN
+        LEARN
+        DOC
+        AGENT
+        TRAIN
+        RUN
+    end
+    classDef focus fill:#EFF5FB,stroke:#175B99
+    classDef context fill:#F0F2F5,stroke:#98A2B3
+    class AF,LOGIN,LEARN,DOC,AGENT,TRAIN,RUN focus
+    class ENTRY,HTTP,FETCH context

@@ -1,0 +1,19 @@
+---
+title: "Acesso e encaminhamento da API de IA"
+---
+flowchart LR
+  core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+  ai_auth["Acesso de serviço<br/>[Componente · Servlet Filter]<br/>Valida a chave interna."]
+  ai_api["API de IA<br/>[Componente · Spring MVC]<br/>Recebe operações de IA."]
+  ai_rag["Indexação e RAG<br/>[Componente · Spring AI]<br/>Recupera contexto autorizado."]
+  ai_guide["Orientação e propostas<br/>[Componente · Spring AI]<br/>Coordena o workflow do agente."]
+  subgraph scope["AI Orchestrator · Container"]
+    ai_auth
+    ai_api
+    ai_rag
+    ai_guide
+  end
+  core -->|"Envia documento ou pergunta autorizada [HTTP / REST]"| ai_auth
+  ai_auth -->|"Libera a chamada com chave válida [Java / em processo]"| ai_api
+  ai_api -->|"Encaminha indexação ou recomendação [Java / em processo]"| ai_rag
+  ai_api -->|"Encaminha pedido e opção de salvar [Java / em processo]"| ai_guide

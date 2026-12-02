@@ -1,0 +1,212 @@
+[
+  {
+    "id": "c1-contexto",
+    "level": "C1",
+    "title": "Uma plataforma, dois papéis",
+    "note": "As figuras são pessoas. Colaborador e Administrador usam a mesma aplicação, com permissões diferentes."
+  },
+  {
+    "id": "c2-aplicacoes",
+    "level": "C2",
+    "title": "Aplicações e caminhos principais",
+    "note": "Recorte das aplicações. Bancos, armazenamento e observabilidade estão nas vistas completas do C2."
+  },
+  {
+    "id": "c2-entrada",
+    "level": "C2",
+    "title": "Entrada da interface pelo gateway web",
+    "note": "O frontend usa Nginx e /api. A porta 18080 também está publicada para acesso local ao Core; o proxy não substitui a autorização."
+  },
+  {
+    "id": "c2-dados",
+    "level": "C2",
+    "title": "Persistência e ferramentas entre aplicações",
+    "note": "Bancos af_core e af_ai são separados no mesmo PostgreSQL local; o registry ML é compartilhado entre inferência e worker."
+  },
+  {
+    "id": "c2-observabilidade",
+    "level": "C2",
+    "title": "Monitoramento dos serviços",
+    "note": "Operador é uma atividade técnica. Não é um terceiro perfil de login da aplicação."
+  },
+  {
+    "id": "c2-inicializacao",
+    "level": "C2",
+    "title": "Preparação dos modelos locais",
+    "note": "ollama-init é um job transitório: verifica ou baixa os modelos e termina antes de liberar o início da IA."
+  },
+  {
+    "id": "c3-core-planos",
+    "level": "C3",
+    "title": "Quem autoriza e salva o plano",
+    "note": "Escopo: Core. Dependências selecionadas do fluxo; autenticação da requisição é pressuposta e permanece no Core."
+  },
+  {
+    "id": "c3-frontend-composicao",
+    "level": "C3",
+    "title": "Frontend e composição das áreas",
+    "note": "AfApp.vue e App.vue fazem parte da mesma SPA. A área anterior é exibida para ADMIN."
+  },
+  {
+    "id": "c3-frontend-http",
+    "level": "C3",
+    "title": "Um cliente HTTP para as áreas da interface",
+    "note": "O cliente propaga a sessão e trata JSON, multipart e erros. A autorização efetiva permanece no backend."
+  },
+  {
+    "id": "c3-core-identidade",
+    "level": "C3",
+    "title": "Identidade e entrada da API",
+    "note": "O filtro autentica a sessão antes de liberar as operações; as políticas dos recursos continuam em seus componentes."
+  },
+  {
+    "id": "c3-core-avaliacao",
+    "level": "C3",
+    "title": "Avaliação, catálogo e classificação",
+    "note": "Scores são calculados no servidor. Leituras delegadas usam consentimento; falha do ML não apaga a avaliação."
+  },
+  {
+    "id": "c3-core-orientacao",
+    "level": "C3",
+    "title": "Coordenação e consentimento de Aprendizagem",
+    "note": "A coordenação não acessa tabelas. O proprietário do recurso aplica consentimento, validade, revogação e auditoria."
+  },
+  {
+    "id": "c3-core-planos-consulta",
+    "level": "C3",
+    "title": "Consulta dos planos do proprietário",
+    "note": "A consulta usa a identidade autenticada e filtra owner_id. O plano não é armazenado no serviço de IA."
+  },
+  {
+    "id": "c3-core-documentos",
+    "level": "C3",
+    "title": "Conteúdo documental e indexação",
+    "note": "Texto e metadados ficam persistidos como PENDING se a indexação estiver indisponível."
+  },
+  {
+    "id": "c3-core-treinamento",
+    "level": "C3",
+    "title": "Pedidos, outbox e resultados de treinamento",
+    "note": "Job e outbox são atômicos. Publicação confirmada e estados monotônicos tratam falhas e mensagens repetidas."
+  },
+  {
+    "id": "c3-core-cursos",
+    "level": "C3",
+    "title": "Alunos, cursos e conclusão de matrículas",
+    "note": "As chamadas entre módulos são contratos Java em processo; ainda não são eventos entre serviços extraídos."
+  },
+  {
+    "id": "c3-core-gamificacao",
+    "level": "C3",
+    "title": "Ranking, carteira e recompensas",
+    "note": "Carteira e recompensas permanecem na mesma transação local. O lock atual é aplicado ao aluno no Core."
+  },
+  {
+    "id": "c3-core-jpa-cursos",
+    "level": "C3",
+    "title": "Persistência dos módulos de aprendizagem",
+    "note": "Cada módulo tem repositories JPA próprios; não há um repository genérico compartilhado."
+  },
+  {
+    "id": "c3-core-jpa-gamificacao",
+    "level": "C3",
+    "title": "Persistência dos módulos de gamificação",
+    "note": "O processo e o banco ainda são os do Core. A extração futura deve preservar a atomicidade do resgate."
+  },
+  {
+    "id": "c3-ai-entrada",
+    "level": "C3",
+    "title": "Acesso e encaminhamento da API de IA",
+    "note": "O filtro de serviço valida a chave compartilhada antes das rotas internas."
+  },
+  {
+    "id": "c3-ai-rag",
+    "level": "C3",
+    "title": "RAG, vetores e geração com contexto",
+    "note": "O filtro público ou proprietário é aplicado antes de enviar o contexto ao modelo. Fontes vêm dos registros recuperados."
+  },
+  {
+    "id": "c3-ai-orientacao",
+    "level": "C3",
+    "title": "Agente e ferramentas autorizadas",
+    "note": "Leituras usam tool calling; salvar exige savePlan e a autorização de Aprendizagem no Core."
+  },
+  {
+    "id": "c3-ml",
+    "level": "C3",
+    "title": "Inferência e telemetria do classificador",
+    "note": "O modelo ativo é mantido em memória. Treinamento não é executado no processo da API."
+  },
+  {
+    "id": "c3-worker",
+    "level": "C3",
+    "title": "Consumo, treinamento e resultados",
+    "note": "O worker confirma resultados antes do ACK e reutiliza treinos já concluídos na reentrega."
+  },
+  {
+    "id": "c4-coordenacao",
+    "level": "C4",
+    "title": "Coordenação do agente",
+    "note": "AfAgentService coordena as chamadas. Aprendizagem, planos, consentimento e clientes HTTP são componentes colaboradores do Core."
+  },
+  {
+    "id": "c4-planos",
+    "level": "C4",
+    "title": "Planos de aprendizagem",
+    "note": "AfStudyPlanService solicita autorização, valida o catálogo e persiste o plano. Consentimento, catálogo e persistência ficam fora desta fronteira."
+  },
+  {
+    "id": "c4-consentimento",
+    "level": "C4",
+    "title": "Consentimento e auditoria",
+    "note": "AfLearningConsentService confere proprietário, validade e escopos e registra a execução. User é o record AfIdentity.User, usado como contexto de identidade."
+  },
+  {
+    "id": "c4-pedidos",
+    "level": "C4",
+    "title": "Pedidos e resultados de treinamento",
+    "note": "AfTrainingService grava pedido e outbox na mesma transação e aplica resultados monotônicos. A publicação no RabbitMQ pertence a AfMessaging."
+  },
+  {
+    "id": "c4-treinamento",
+    "level": "C4",
+    "title": "Publicação da outbox e consumo de resultados",
+    "note": "AfMessaging publica com confirmação e encaminha resultados ao serviço de treinamento. RabbitTemplate e CorrelationData são tipos da biblioteca Spring AMQP."
+  },
+  {
+    "id": "c4-rag",
+    "level": "C4",
+    "title": "Indexação e recuperação com fontes",
+    "note": "Os records exibidos são tipos internos de RagService. VectorStore e ChatClient são contratos Spring AI consumidos pelo componente."
+  },
+  {
+    "id": "c4-orientacao",
+    "level": "C4",
+    "title": "Orientação e proposta de plano",
+    "note": "GuidanceService e seus records implementam a orientação. LearnerTools é um tipo Java interno, mas representa o componente Ferramentas separado no C3."
+  },
+  {
+    "id": "c4-ferramentas",
+    "level": "C4",
+    "title": "Ferramentas autorizadas do agente",
+    "note": "LearnerTools limita chamadas, propaga o contexto confiável e invoca o Core. Ser uma classe interna de GuidanceService não altera sua responsabilidade no C3."
+  },
+  {
+    "id": "c4-ml-api",
+    "level": "C4",
+    "title": "Entrada e validação da classificação",
+    "note": "app.py valida o corpo com Pydantic e encaminha a inferência ao motor. Os blocos Python representam módulos, modelos e funções reais, não classes Java."
+  },
+  {
+    "id": "c4-ml",
+    "level": "C4",
+    "title": "Motor compartilhado de machine learning",
+    "note": "O foco é engine.py, implementação do runtime de ML. app.py e worker.py são clientes em processos distintos; cada processo carrega sua cópia do módulo."
+  },
+  {
+    "id": "c4-frontend",
+    "level": "C4",
+    "title": "Funções da área da AF",
+    "note": "São arquivos e funções Vue/JavaScript, não classes Java. LegacyApp é o alias de importação de App.vue."
+  }
+]

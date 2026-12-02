@@ -1,0 +1,43 @@
+---
+title: "Componentes — AI Orchestrator: RAG"
+---
+flowchart LR
+  core["Core<br/>[Container · Java 21 / Spring Boot 4]<br/>Regras de negócio, identidade, consentimento, documentos e pedidos de treinamento."]
+  ai_auth["Acesso de serviço<br/>[Componente · Servlet Filter / ServiceAuthentication]<br/>Valida a credencial compartilhada antes das rotas internas de IA."]
+  ai_api["API de IA<br/>[Componente · Spring MVC / AiController]<br/>Recebe pedidos autenticados de indexação, recomendação e orientação."]
+  ai_rag["Indexação e RAG<br/>[Componente · Spring AI / RagService]<br/>Divide documentos, busca contexto autorizado e produz fontes verificáveis."]
+  ai_chat["Cliente de geração<br/>[Componente · Spring AI / ChatClient]<br/>Solicita geração estruturada e suporta callbacks de ferramentas."]
+  ai_vectors["Adapter vetorial<br/>[Componente · Spring AI / PgVectorStore]<br/>Grava e consulta vetores com filtro público ou por proprietário."]
+  ai_embeddings["Adapter de embeddings<br/>[Componente · Spring AI / EmbeddingModel]<br/>Obtém os vetores utilizados na indexação e busca de documentos."]
+  vectordb[("Índice documental<br/>[Container de dados · PostgreSQL / pgvector / af_ai]<br/>Armazena trechos, metadados de acesso e embeddings dos documentos.")]
+  ollama["Inferência local<br/>[Container · Ollama]<br/>Gera texto com qwen2.5:1.5b e embeddings com all-minilm."]
+  subgraph scope["AI Orchestrator · Container"]
+    ai_auth
+    ai_api
+    ai_rag
+    ai_chat
+    ai_vectors
+    ai_embeddings
+  end
+  core -->|"Envia documento ou pergunta autorizada [HTTP / REST]"| ai_auth
+  ai_auth -->|"Libera a chamada com chave válida [Java / em processo]"| ai_api
+  ai_api -->|"Encaminha indexação ou recomendação [Java / em processo]"| ai_rag
+  ai_rag -->|"Grava chunks ou busca contexto filtrado [Java / em processo]"| ai_vectors
+  ai_vectors -->|"Solicita vetores de texto e consulta [Java / em processo]"| ai_embeddings
+  ai_rag -->|"Gera recomendação com fontes recuperadas [Java / em processo]"| ai_chat
+  ai_vectors -->|"Grava e consulta embeddings e metadados [JDBC / pgvector]"| vectordb
+  ai_embeddings -->|"Obtém embeddings via all-minilm [HTTP / Ollama API]"| ollama
+  ai_chat -->|"Solicita geração via qwen2.5:1.5b [HTTP / Ollama API]"| ollama
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class core context
+  class ai_auth component
+  class ai_api component
+  class ai_rag component
+  class ai_chat component
+  class ai_vectors component
+  class ai_embeddings component
+  class vectordb context
+  class ollama context

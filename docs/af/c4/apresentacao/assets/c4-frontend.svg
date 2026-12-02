@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1675" height="1091" viewBox="0 0 1675 1091" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Funções da área da AF</title><desc id="desc">Componente: Área da AF · Container: Frontend Web. São arquivos e funções Vue/JavaScript, não classes Java. LegacyApp é o alias de importação de App.vue.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Funções da área da AF</text><text x="30" y="94" font-size="15">Componente: Área da AF · Container: Frontend Web · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 793.2)">
+<title>frontend</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-793.2 1620.4,-793.2 1620.4,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-253.4C20,-253.4 1586,-253.4 1586,-253.4 1592,-253.4 1598,-259.4 1598,-265.4 1598,-265.4 1598,-648.6 1598,-648.6 1598,-654.6 1592,-660.6 1586,-660.6 1586,-660.6 20,-660.6 20,-660.6 14,-660.6 8,-654.6 8,-648.6 8,-648.6 8,-265.4 8,-265.4 8,-259.4 14,-253.4 20,-253.4"/>
+<text xml:space="preserve" text-anchor="middle" x="803" y="-642.2" font-family="Arial" font-size="16.00">Área da AF · Componente C3 / Frontend Web</text>
+</g>
+<!-- ENTRY -->
+<g id="node1" class="node">
+<title>ENTRY</title>
+<path fill="#f0f2f5" stroke="#98a2b3" d="M838.22,-778.8C838.22,-778.8 689.78,-778.8 689.78,-778.8 683.78,-778.8 677.78,-772.8 677.78,-766.8 677.78,-766.8 677.78,-721.2 677.78,-721.2 677.78,-715.2 683.78,-709.2 689.78,-709.2 689.78,-709.2 838.22,-709.2 838.22,-709.2 844.22,-709.2 850.22,-715.2 850.22,-721.2 850.22,-721.2 850.22,-766.8 850.22,-766.8 850.22,-772.8 844.22,-778.8 838.22,-778.8"/>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-749.1" font-family="Arial" font-size="17.00" fill="#334155">main.js</text>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-728.7" font-family="Arial" font-size="17.00" fill="#334155">createApp e mount</text>
+</g>
+<!-- AF -->
+<g id="node2" class="node">
+<title>AF</title>
+<path fill="#eff5fb" stroke="#175b99" d="M850.04,-613.4C850.04,-613.4 677.96,-613.4 677.96,-613.4 671.96,-613.4 665.96,-607.4 665.96,-601.4 665.96,-601.4 665.96,-555.8 665.96,-555.8 665.96,-549.8 671.96,-543.8 677.96,-543.8 677.96,-543.8 850.04,-543.8 850.04,-543.8 856.04,-543.8 862.04,-549.8 862.04,-555.8 862.04,-555.8 862.04,-601.4 862.04,-601.4 862.04,-607.4 856.04,-613.4 850.04,-613.4"/>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-583.7" font-family="Arial" font-size="17.00" fill="#334155">AfApp.vue</text>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-563.3" font-family="Arial" font-size="17.00" fill="#334155">setup e estado reativo</text>
+</g>
+<!-- ENTRY&#45;&gt;AF -->
+<g id="edge1" class="edge">
+<title>ENTRY&#45;&gt;AF</title>
+<path fill="none" stroke="#175b99" d="M764,-708.75C764,-684.45 764,-651.6 764,-625.1"/>
+<polygon fill="#175b99" stroke="#175b99" points="767.5,-625.32 764,-615.32 760.5,-625.32 767.5,-625.32"/>
+<text xml:space="preserve" text-anchor="middle" x="782.79" y="-672.5" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- LOGIN -->
+<g id="node3" class="node">
+<title>LOGIN</title>
+<path fill="#eff5fb" stroke="#175b99" d="M298.02,-478.2C298.02,-478.2 39.98,-478.2 39.98,-478.2 33.98,-478.2 27.98,-472.2 27.98,-466.2 27.98,-466.2 27.98,-420.6 27.98,-420.6 27.98,-414.6 33.98,-408.6 39.98,-408.6 39.98,-408.6 298.02,-408.6 298.02,-408.6 304.02,-408.6 310.02,-414.6 310.02,-420.6 310.02,-420.6 310.02,-466.2 310.02,-466.2 310.02,-472.2 304.02,-478.2 298.02,-478.2"/>
+<text xml:space="preserve" text-anchor="middle" x="169" y="-448.5" font-family="Arial" font-size="17.00" fill="#334155">login / logout / load</text>
+<text xml:space="preserve" text-anchor="middle" x="169" y="-428.1" font-family="Arial" font-size="17.00" fill="#334155">Sessão e carregamento das telas</text>
+</g>
+<!-- AF&#45;&gt;LOGIN -->
+<g id="edge2" class="edge">
+<title>AF&#45;&gt;LOGIN</title>
+<path fill="none" stroke="#175b99" d="M665.75,-555.6C572.09,-534.64 429.67,-502.75 321.3,-478.5"/>
+<polygon fill="#175b99" stroke="#175b99" points="322.26,-475.12 311.74,-476.35 320.73,-481.95 322.26,-475.12"/>
+<text xml:space="preserve" text-anchor="middle" x="503.13" y="-507.1" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- LEARN -->
+<g id="node4" class="node">
+<title>LEARN</title>
+<path fill="#eff5fb" stroke="#175b99" d="M579.68,-478.2C579.68,-478.2 362.32,-478.2 362.32,-478.2 356.32,-478.2 350.32,-472.2 350.32,-466.2 350.32,-466.2 350.32,-420.6 350.32,-420.6 350.32,-414.6 356.32,-408.6 362.32,-408.6 362.32,-408.6 579.68,-408.6 579.68,-408.6 585.68,-408.6 591.68,-414.6 591.68,-420.6 591.68,-420.6 591.68,-466.2 591.68,-466.2 591.68,-472.2 585.68,-478.2 579.68,-478.2"/>
+<text xml:space="preserve" text-anchor="middle" x="471" y="-448.5" font-family="Arial" font-size="17.00" fill="#334155">submitAssessment / classify</text>
+<text xml:space="preserve" text-anchor="middle" x="471" y="-428.1" font-family="Arial" font-size="17.00" fill="#334155">Avaliação e inferência</text>
+</g>
+<!-- AF&#45;&gt;LEARN -->
+<g id="edge3" class="edge">
+<title>AF&#45;&gt;LEARN</title>
+<path fill="none" stroke="#175b99" d="M688.93,-543.47C648.6,-525.14 598.71,-502.46 556.85,-483.43"/>
+<polygon fill="#175b99" stroke="#175b99" points="558.32,-480.25 547.77,-479.3 555.42,-486.62 558.32,-480.25"/>
+<text xml:space="preserve" text-anchor="middle" x="645.07" y="-507.1" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- DOC -->
+<g id="node5" class="node">
+<title>DOC</title>
+<path fill="#eff5fb" stroke="#175b99" d="M884.04,-478.2C884.04,-478.2 643.96,-478.2 643.96,-478.2 637.96,-478.2 631.96,-472.2 631.96,-466.2 631.96,-466.2 631.96,-420.6 631.96,-420.6 631.96,-414.6 637.96,-408.6 643.96,-408.6 643.96,-408.6 884.04,-408.6 884.04,-408.6 890.04,-408.6 896.04,-414.6 896.04,-420.6 896.04,-420.6 896.04,-466.2 896.04,-466.2 896.04,-472.2 890.04,-478.2 884.04,-478.2"/>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-448.5" font-family="Arial" font-size="17.00" fill="#334155">upload / index / recommend</text>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-428.1" font-family="Arial" font-size="17.00" fill="#334155">Multipart e consulta com fontes</text>
+</g>
+<!-- AF&#45;&gt;DOC -->
+<g id="edge4" class="edge">
+<title>AF&#45;&gt;DOC</title>
+<path fill="none" stroke="#175b99" d="M764,-543.64C764,-527.28 764,-507.43 764,-489.79"/>
+<polygon fill="#175b99" stroke="#175b99" points="767.5,-489.81 764,-479.81 760.5,-489.81 767.5,-489.81"/>
+<text xml:space="preserve" text-anchor="middle" x="782.79" y="-507.1" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- AGENT -->
+<g id="node6" class="node">
+<title>AGENT</title>
+<path fill="#eff5fb" stroke="#175b99" d="M1207.98,-478.2C1207.98,-478.2 948.02,-478.2 948.02,-478.2 942.02,-478.2 936.02,-472.2 936.02,-466.2 936.02,-466.2 936.02,-420.6 936.02,-420.6 936.02,-414.6 942.02,-408.6 948.02,-408.6 948.02,-408.6 1207.98,-408.6 1207.98,-408.6 1213.98,-408.6 1219.98,-414.6 1219.98,-420.6 1219.98,-420.6 1219.98,-466.2 1219.98,-466.2 1219.98,-472.2 1213.98,-478.2 1207.98,-478.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1078" y="-448.5" font-family="Arial" font-size="17.00" fill="#334155">grant / revoke / guide</text>
+<text xml:space="preserve" text-anchor="middle" x="1078" y="-428.1" font-family="Arial" font-size="17.00" fill="#334155">Consentimento e opção savePlan</text>
+</g>
+<!-- AF&#45;&gt;AGENT -->
+<g id="edge5" class="edge">
+<title>AF&#45;&gt;AGENT</title>
+<path fill="none" stroke="#175b99" d="M844.46,-543.47C887.95,-525.02 941.82,-502.17 986.85,-483.06"/>
+<polygon fill="#175b99" stroke="#175b99" points="987.98,-486.39 995.82,-479.26 985.24,-479.95 987.98,-486.39"/>
+<text xml:space="preserve" text-anchor="middle" x="949.2" y="-507.1" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- TRAIN -->
+<g id="node7" class="node">
+<title>TRAIN</title>
+<path fill="#eff5fb" stroke="#175b99" d="M1566.46,-478.2C1566.46,-478.2 1271.54,-478.2 1271.54,-478.2 1265.54,-478.2 1259.54,-472.2 1259.54,-466.2 1259.54,-466.2 1259.54,-420.6 1259.54,-420.6 1259.54,-414.6 1265.54,-408.6 1271.54,-408.6 1271.54,-408.6 1566.46,-408.6 1566.46,-408.6 1572.46,-408.6 1578.46,-414.6 1578.46,-420.6 1578.46,-420.6 1578.46,-466.2 1578.46,-466.2 1578.46,-472.2 1572.46,-478.2 1566.46,-478.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1419" y="-448.5" font-family="Arial" font-size="17.00" fill="#334155">train</text>
+<text xml:space="preserve" text-anchor="middle" x="1419" y="-428.1" font-family="Arial" font-size="17.00" fill="#334155">Criação do job e atualização de status</text>
+</g>
+<!-- AF&#45;&gt;TRAIN -->
+<g id="edge6" class="edge">
+<title>AF&#45;&gt;TRAIN</title>
+<path fill="none" stroke="#175b99" d="M862.41,-557.59C964.34,-536.86 1125.56,-504.07 1248.31,-479.11"/>
+<polygon fill="#175b99" stroke="#175b99" points="1248.74,-482.6 1257.84,-477.17 1247.34,-475.74 1248.74,-482.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1129.93" y="-507.1" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- RUN -->
+<g id="node8" class="node">
+<title>RUN</title>
+<path fill="#eff5fb" stroke="#175b99" d="M944.06,-343C944.06,-343 583.94,-343 583.94,-343 577.94,-343 571.94,-337 571.94,-331 571.94,-331 571.94,-285.4 571.94,-285.4 571.94,-279.4 577.94,-273.4 583.94,-273.4 583.94,-273.4 944.06,-273.4 944.06,-273.4 950.06,-273.4 956.06,-279.4 956.06,-285.4 956.06,-285.4 956.06,-331 956.06,-331 956.06,-337 950.06,-343 944.06,-343"/>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-313.3" font-family="Arial" font-size="17.00" fill="#334155">run(action)</text>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-292.9" font-family="Arial" font-size="17.00" fill="#334155">Loading, mensagem de erro e sessão expirada</text>
+</g>
+<!-- LOGIN&#45;&gt;RUN -->
+<g id="edge7" class="edge">
+<title>LOGIN&#45;&gt;RUN</title>
+<path fill="none" stroke="#175b99" d="M310.38,-410.75C397.33,-391.29 509.09,-366.27 599.92,-345.93"/>
+<polygon fill="#175b99" stroke="#175b99" points="600.42,-349.41 609.42,-343.81 598.89,-342.58 600.42,-349.41"/>
+<text xml:space="preserve" text-anchor="middle" x="503.13" y="-371.9" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- LEARN&#45;&gt;RUN -->
+<g id="edge8" class="edge">
+<title>LEARN&#45;&gt;RUN</title>
+<path fill="none" stroke="#175b99" d="M546.07,-408.27C586.4,-389.94 636.29,-367.26 678.15,-348.23"/>
+<polygon fill="#175b99" stroke="#175b99" points="679.58,-351.42 687.23,-344.1 676.68,-345.05 679.58,-351.42"/>
+<text xml:space="preserve" text-anchor="middle" x="645.07" y="-371.9" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- DOC&#45;&gt;RUN -->
+<g id="edge9" class="edge">
+<title>DOC&#45;&gt;RUN</title>
+<path fill="none" stroke="#175b99" d="M764,-408.44C764,-392.08 764,-372.23 764,-354.59"/>
+<polygon fill="#175b99" stroke="#175b99" points="767.5,-354.61 764,-344.61 760.5,-354.61 767.5,-354.61"/>
+<text xml:space="preserve" text-anchor="middle" x="782.79" y="-371.9" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- AGENT&#45;&gt;RUN -->
+<g id="edge10" class="edge">
+<title>AGENT&#45;&gt;RUN</title>
+<path fill="none" stroke="#175b99" d="M997.54,-408.27C954.05,-389.82 900.18,-366.97 855.15,-347.86"/>
+<polygon fill="#175b99" stroke="#175b99" points="856.76,-344.75 846.18,-344.06 854.02,-351.19 856.76,-344.75"/>
+<text xml:space="preserve" text-anchor="middle" x="949.2" y="-371.9" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- TRAIN&#45;&gt;RUN -->
+<g id="edge11" class="edge">
+<title>TRAIN&#45;&gt;RUN</title>
+<path fill="none" stroke="#175b99" d="M1259.19,-409.9C1163.73,-390.49 1042.26,-365.79 943.51,-345.7"/>
+<polygon fill="#175b99" stroke="#175b99" points="944.48,-342.33 933.98,-343.77 943.08,-349.19 944.48,-342.33"/>
+<text xml:space="preserve" text-anchor="middle" x="1129.93" y="-371.9" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+<!-- HTTP -->
+<g id="node9" class="node">
+<title>HTTP</title>
+<path fill="#f0f2f5" stroke="#98a2b3" d="M899.18,-204.8C899.18,-204.8 628.82,-204.8 628.82,-204.8 622.82,-204.8 616.82,-198.8 616.82,-192.8 616.82,-192.8 616.82,-147.2 616.82,-147.2 616.82,-141.2 622.82,-135.2 628.82,-135.2 628.82,-135.2 899.18,-135.2 899.18,-135.2 905.18,-135.2 911.18,-141.2 911.18,-147.2 911.18,-147.2 911.18,-192.8 911.18,-192.8 911.18,-198.8 905.18,-204.8 899.18,-204.8"/>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-175.1" font-family="Arial" font-size="17.00" fill="#334155">api.js</text>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-154.7" font-family="Arial" font-size="17.00" fill="#334155">request exportado como afRequest</text>
+</g>
+<!-- RUN&#45;&gt;HTTP -->
+<g id="edge12" class="edge">
+<title>RUN&#45;&gt;HTTP</title>
+<path fill="none" stroke="#175b99" d="M764,-273.18C764,-256.04 764,-235.01 764,-216.5"/>
+<polygon fill="#175b99" stroke="#175b99" points="767.5,-216.57 764,-206.57 760.5,-216.57 767.5,-216.57"/>
+<text xml:space="preserve" text-anchor="middle" x="863.73" y="-233.7" font-family="Arial" font-size="13.00" fill="#334155">Executa callback que usa o cliente</text>
+</g>
+<!-- FETCH -->
+<g id="node10" class="node">
+<title>FETCH</title>
+<path fill="#f0f2f5" stroke="#98a2b3" d="M871.27,-69.6C871.27,-69.6 656.73,-69.6 656.73,-69.6 650.73,-69.6 644.73,-63.6 644.73,-57.6 644.73,-57.6 644.73,-12 644.73,-12 644.73,-6 650.73,0 656.73,0 656.73,0 871.27,0 871.27,0 877.27,0 883.27,-6 883.27,-12 883.27,-12 883.27,-57.6 883.27,-57.6 883.27,-63.6 877.27,-69.6 871.27,-69.6"/>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-39.9" font-family="Arial" font-size="17.00" fill="#334155">fetch /api</text>
+<text xml:space="preserve" text-anchor="middle" x="764" y="-19.5" font-family="Arial" font-size="17.00" fill="#334155">Bearer, JSON ou FormData</text>
+</g>
+<!-- HTTP&#45;&gt;FETCH -->
+<g id="edge13" class="edge">
+<title>HTTP&#45;&gt;FETCH</title>
+<path fill="none" stroke="#175b99" d="M764,-135.04C764,-118.68 764,-98.83 764,-81.19"/>
+<polygon fill="#175b99" stroke="#175b99" points="767.5,-81.21 764,-71.21 760.5,-81.21 767.5,-81.21"/>
+<text xml:space="preserve" text-anchor="middle" x="782.79" y="-98.5" font-family="Arial" font-size="13.00" fill="#334155">invoca</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1645" y1="958" y2="958" stroke="#D8E0E8"/><text x="30" y="981">São arquivos e funções Vue/JavaScript, não classes Java. LegacyApp é o alias de importação de App.vue.</text><text x="30" y="1003">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="1024">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="1045">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="1066">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

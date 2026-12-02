@@ -1,0 +1,16 @@
+---
+title: "Persistência dos módulos de aprendizagem"
+---
+flowchart TB
+  students["Alunos<br/>[Componente · Java / JPA]<br/>Mantém alunos e locks."]
+  courses["Catálogo e cursos<br/>[Componente · Java / JPA]<br/>Fornece cursos e seus IDs."]
+  enrollments["Matrículas<br/>[Componente · Java / JPA]<br/>Inscreve e conclui cursos."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  subgraph scope["Core · Container"]
+    students
+    courses
+    enrollments
+  end
+  students -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  courses -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  enrollments -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb

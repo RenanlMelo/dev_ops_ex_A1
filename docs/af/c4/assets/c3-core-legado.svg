@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1525" height="1659" viewBox="0 0 1525 1659" role="img" aria-labelledby="title desc">
+<title id="title">Componentes — Core: módulos da AC1 e AC2</title><desc id="desc">Escopo: Core. Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados. Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#17324D"><text x="26" y="25" font-size="11" letter-spacing="2">FORMA / ARQUITETURA DE SOFTWARE</text><text x="26" y="58" font-size="24" font-weight="bold">Componentes — Core: módulos da AC1 e AC2</text><text x="26" y="85" font-size="13">Escopo: Core · Implementado · revisão 2026-12-01 · v1.2</text></g>
+<g transform="translate(0,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1423.13)">
+<title>c3_core_legado</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-1423.13 1507.08,-1423.13 1507.08,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#8591a0" stroke-dasharray="5,2" d="M533,-277.33C533,-277.33 1335,-277.33 1335,-277.33 1341,-277.33 1347,-283.33 1347,-289.33 1347,-289.33 1347,-1171.09 1347,-1171.09 1347,-1177.09 1341,-1183.09 1335,-1183.09 1335,-1183.09 533,-1183.09 533,-1183.09 527,-1183.09 521,-1177.09 521,-1171.09 521,-1171.09 521,-289.33 521,-289.33 521,-283.33 527,-277.33 533,-277.33"/>
+<text xml:space="preserve" text-anchor="middle" x="589.92" y="-1164.69" font-family="Arial" font-size="16.00" fill="#364152">Core · Container</text>
+</g>
+<!-- web&#45;&gt;enrollments -->
+<g id="edge1" class="edge">
+<title>web&#45;&gt;enrollments</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1071.23,-1257.29C1041.2,-1219.92 1004.78,-1174.6 974.88,-1137.39"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="977.09,-1136.24 970.8,-1132.31 973.27,-1139.3 977.09,-1136.24"/>
+<text xml:space="preserve" text-anchor="middle" x="1109.37" y="-1220.79" font-family="Arial" font-size="11.00" fill="#334155">Encaminha matrículas e</text>
+<text xml:space="preserve" text-anchor="middle" x="1109.37" y="-1207.59" font-family="Arial" font-size="11.00" fill="#334155">conclusões</text>
+<text xml:space="preserve" text-anchor="middle" x="1109.37" y="-1194.39" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- web&#45;&gt;rewards -->
+<g id="edge2" class="edge">
+<title>web&#45;&gt;rewards</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1165.26,-1257.15C1172.52,-1242.08 1178,-1230.69 1178,-1230.69 1178,-1230.69 1178,-1191.09 1178,-1191.09 1178,-1191.09 1176.53,-1020.89 1175.64,-919.11"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1178.1,-919.34 1175.59,-912.36 1173.2,-919.38 1178.1,-919.34"/>
+<text xml:space="preserve" text-anchor="middle" x="1234.78" y="-1074.27" font-family="Arial" font-size="11.00" fill="#334155">Encaminha consultas e</text>
+<text xml:space="preserve" text-anchor="middle" x="1234.78" y="-1061.07" font-family="Arial" font-size="11.00" fill="#334155">resgates</text>
+<text xml:space="preserve" text-anchor="middle" x="1234.78" y="-1047.87" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- students&#45;&gt;coredb -->
+<g id="edge11" class="edge">
+<title>students&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1002.07,-301.83C981.01,-287.91 965,-277.33 965,-277.33 965,-277.33 856,-229.73 856,-229.73 856,-229.73 725.1,-182.77 622.28,-145.88"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="623.28,-143.63 615.87,-143.58 621.63,-148.25 623.28,-143.63"/>
+<text xml:space="preserve" text-anchor="middle" x="1007.13" y="-259.43" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="1007.13" y="-246.23" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="1007.13" y="-233.03" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- courses&#45;&gt;coredb -->
+<g id="edge12" class="edge">
+<title>courses&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M545.71,-810.08C444.8,-781 313,-743.01 313,-743.01 313,-743.01 172.04,-501.97 172.04,-501.97 172.04,-501.97 172.04,-462.37 172.04,-462.37 172.04,-462.37 313,-229.73 313,-229.73 313,-229.73 344.04,-208.7 380.9,-183.73"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="382.04,-185.91 386.46,-179.96 379.29,-181.86 382.04,-185.91"/>
+<text xml:space="preserve" text-anchor="middle" x="235.02" y="-492.07" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="235.02" y="-478.87" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="235.02" y="-465.67" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- enrollments&#45;&gt;students -->
+<g id="edge3" class="edge">
+<title>enrollments&#45;&gt;students</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1030.24,-1020.67C1144.45,-977.61 1304,-917.45 1304,-917.45 1304,-917.45 1304,-770.01 1304,-770.01 1304,-770.01 1297,-528.97 1297,-528.97 1297,-528.97 1241.24,-483.47 1189.35,-441.13"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1190.98,-439.3 1184.01,-436.77 1187.89,-443.1 1190.98,-439.3"/>
+<text xml:space="preserve" text-anchor="middle" x="1396.12" y="-726.51" font-family="Arial" font-size="11.00" fill="#334155">Consulta e bloqueia aluno</text>
+<text xml:space="preserve" text-anchor="middle" x="1396.12" y="-713.31" font-family="Arial" font-size="11.00" fill="#334155">[Java / StudentLookup e StudentLock]</text>
+</g>
+<!-- enrollments&#45;&gt;courses -->
+<g id="edge4" class="edge">
+<title>enrollments&#45;&gt;courses</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M832.77,-997.36C813.69,-982.41 798.94,-970.85 798.94,-970.85 798.94,-970.85 770.08,-944.84 738.57,-916.45"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="740.32,-914.73 733.48,-911.86 737.04,-918.37 740.32,-914.73"/>
+<text xml:space="preserve" text-anchor="middle" x="853.97" y="-960.95" font-family="Arial" font-size="11.00" fill="#334155">Consulta curso</text>
+<text xml:space="preserve" text-anchor="middle" x="853.97" y="-947.75" font-family="Arial" font-size="11.00" fill="#334155">[Java / CourseLookup]</text>
+</g>
+<!-- enrollments&#45;&gt;achievements -->
+<g id="edge5" class="edge">
+<title>enrollments&#45;&gt;achievements</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M917,-997.47C917,-975.08 917,-949.78 917,-926.3"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="919.45,-926.41 917,-919.41 914.55,-926.41 919.45,-926.41"/>
+<text xml:space="preserve" text-anchor="middle" x="1005.04" y="-960.95" font-family="Arial" font-size="11.00" fill="#334155">Registra conclusão</text>
+<text xml:space="preserve" text-anchor="middle" x="1005.04" y="-947.75" font-family="Arial" font-size="11.00" fill="#334155">[Java / CompletionAwardCommand]</text>
+</g>
+<!-- enrollments&#45;&gt;coredb -->
+<g id="edge13" class="edge">
+<title>enrollments&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M804.1,-1036.45C558.99,-978.01 0,-844.73 0,-844.73 0,-844.73 0,-844.73 0,-367.85 0,-367.85 232.27,-244.77 380.51,-166.22"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="381.43,-168.5 386.47,-163.06 379.14,-164.17 381.43,-168.5"/>
+<text xml:space="preserve" text-anchor="middle" x="62.98" y="-612.59" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="62.98" y="-599.39" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="62.98" y="-586.19" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- achievements&#45;&gt;ranking -->
+<g id="edge7" class="edge">
+<title>achievements&#45;&gt;ranking</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M803.82,-778.93C794.17,-773.49 788,-770.01 788,-770.01 788,-770.01 691.72,-743.01 691.72,-743.01 691.72,-743.01 685.18,-711.29 678.34,-678.12"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="680.75,-677.67 676.94,-671.31 675.95,-678.66 680.75,-677.67"/>
+<text xml:space="preserve" text-anchor="middle" x="741.86" y="-733.11" font-family="Arial" font-size="11.00" fill="#334155">Atualiza projeção de</text>
+<text xml:space="preserve" text-anchor="middle" x="741.86" y="-719.91" font-family="Arial" font-size="11.00" fill="#334155">pontos</text>
+<text xml:space="preserve" text-anchor="middle" x="741.86" y="-706.71" font-family="Arial" font-size="11.00" fill="#334155">[Java / Scoreboard]</text>
+</g>
+<!-- achievements&#45;&gt;wallet -->
+<g id="edge6" class="edge">
+<title>achievements&#45;&gt;wallet</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M831.13,-769.47C813.46,-754.4 800.11,-743.01 800.11,-743.01 800.11,-743.01 800.11,-703.41 800.11,-703.41 800.11,-703.41 810.68,-694.69 825.57,-682.41"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="827.07,-684.35 830.91,-678.01 823.95,-680.57 827.07,-684.35"/>
+<text xml:space="preserve" text-anchor="middle" x="861.56" y="-733.11" font-family="Arial" font-size="11.00" fill="#334155">Credita moedas de</text>
+<text xml:space="preserve" text-anchor="middle" x="861.56" y="-719.91" font-family="Arial" font-size="11.00" fill="#334155">aprovação</text>
+<text xml:space="preserve" text-anchor="middle" x="861.56" y="-706.71" font-family="Arial" font-size="11.00" fill="#334155">[Java / WalletOperations]</text>
+</g>
+<!-- achievements&#45;&gt;coredb -->
+<g id="edge14" class="edge">
+<title>achievements&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M803.82,-778.93C794.17,-773.49 788,-770.01 788,-770.01 788,-770.01 476,-743.01 476,-743.01 476,-743.01 335.04,-501.97 335.04,-501.97 335.04,-501.97 335.04,-462.37 335.04,-462.37 335.04,-462.37 402.19,-316.7 451.06,-210.69"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="453.15,-212.02 453.85,-204.64 448.7,-209.97 453.15,-212.02"/>
+<text xml:space="preserve" text-anchor="middle" x="398.02" y="-492.07" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="398.02" y="-478.87" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="398.02" y="-465.67" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- ranking&#45;&gt;students -->
+<g id="edge10" class="edge">
+<title>ranking&#45;&gt;students</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M766.88,-535.7C823.57,-499.69 882.32,-462.37 882.32,-462.37 882.32,-462.37 965,-435.37 965,-435.37 965,-435.37 971.26,-432.38 981.1,-427.67"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="982.1,-429.91 987.36,-424.68 979.99,-425.49 982.1,-429.91"/>
+<text xml:space="preserve" text-anchor="middle" x="985.66" y="-485.47" font-family="Arial" font-size="11.00" fill="#334155">Obtém nomes e identidade</text>
+<text xml:space="preserve" text-anchor="middle" x="985.66" y="-472.27" font-family="Arial" font-size="11.00" fill="#334155">[Java / StudentDirectory e StudentLookup]</text>
+</g>
+<!-- ranking&#45;&gt;coredb -->
+<g id="edge15" class="edge">
+<title>ranking&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M646.42,-535.7C637.38,-499.69 628,-462.37 628,-462.37 628,-462.37 576.72,-316.99 539.33,-211.01"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="541.74,-210.48 537.1,-204.7 537.12,-212.11 541.74,-210.48"/>
+<text xml:space="preserve" text-anchor="middle" x="680.37" y="-378.75" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="680.37" y="-365.55" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="680.37" y="-352.35" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- wallet&#45;&gt;coredb -->
+<g id="edge16" class="edge">
+<title>wallet&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M870.31,-528.43C859.88,-513.36 852,-501.97 852,-501.97 852,-501.97 751,-277.33 751,-277.33 751,-277.33 685.32,-231.36 621.29,-186.55"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="622.8,-184.62 615.66,-182.61 619.99,-188.63 622.8,-184.62"/>
+<text xml:space="preserve" text-anchor="middle" x="884.2" y="-378.75" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="884.2" y="-365.55" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="884.2" y="-352.35" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- rewards&#45;&gt;students -->
+<g id="edge9" class="edge">
+<title>rewards&#45;&gt;students</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1127.38,-776.77C1113.99,-758.23 1103,-743.01 1103,-743.01 1103,-743.01 1102.49,-553.25 1102.2,-444.37"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1104.65,-444.36 1102.18,-437.37 1099.75,-444.38 1104.65,-444.36"/>
+<text xml:space="preserve" text-anchor="middle" x="1195.77" y="-605.99" font-family="Arial" font-size="11.00" fill="#334155">Valida e bloqueia aluno</text>
+<text xml:space="preserve" text-anchor="middle" x="1195.77" y="-592.79" font-family="Arial" font-size="11.00" fill="#334155">[Java / StudentLookup e StudentLock]</text>
+</g>
+<!-- rewards&#45;&gt;wallet -->
+<g id="edge8" class="edge">
+<title>rewards&#45;&gt;wallet</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1061.82,-778.93C1052.17,-773.49 1046,-770.01 1046,-770.01 1046,-770.01 959.98,-743.01 959.98,-743.01 959.98,-743.01 952.27,-715.47 943.71,-684.87"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="946.09,-684.3 941.85,-678.22 941.38,-685.62 946.09,-684.3"/>
+<text xml:space="preserve" text-anchor="middle" x="1024.49" y="-726.51" font-family="Arial" font-size="11.00" fill="#334155">Debita moedas no resgate</text>
+<text xml:space="preserve" text-anchor="middle" x="1024.49" y="-713.31" font-family="Arial" font-size="11.00" fill="#334155">[Java / WalletOperations]</text>
+</g>
+<!-- rewards&#45;&gt;coredb -->
+<g id="edge17" class="edge">
+<title>rewards&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1061.82,-778.93C1052.17,-773.49 1046,-770.01 1046,-770.01 1046,-770.01 676,-743.01 676,-743.01 676,-743.01 534,-676.41 534,-676.41 534,-676.41 494.04,-501.97 494.04,-501.97 494.04,-501.97 494.04,-462.37 494.04,-462.37 494.04,-462.37 496.84,-317.58 498.89,-211.64"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="501.33,-211.84 499.02,-204.79 496.43,-211.74 501.33,-211.84"/>
+<text xml:space="preserve" text-anchor="middle" x="557.02" y="-492.07" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta dados</text>
+<text xml:space="preserve" text-anchor="middle" x="557.02" y="-478.87" font-family="Arial" font-size="11.00" fill="#334155">próprios do módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="557.02" y="-465.67" font-family="Arial" font-size="11.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- web -->
+<g id="node1" class="node">
+<title>web</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="1242.76,-1405.13 1017.24,-1405.13 1017.24,-1257.69 1242.76,-1257.69 1242.76,-1405.13"/>
+<text xml:space="preserve" text-anchor="start" x="1085.98" y="-1380.41" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Web Server</text>
+<text xml:space="preserve" text-anchor="start" x="1103.1" y="-1351.61" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1115.94" y="-1326.41" font-family="Arial" font-size="11.00" fill="#17324d">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="1049.62" y="-1300.21" font-family="Arial" font-size="12.00" fill="#17324d">Entrega os arquivos da SPA e</text>
+<text xml:space="preserve" text-anchor="start" x="1043.61" y="-1285.81" font-family="Arial" font-size="12.00" fill="#17324d">encaminha as chamadas /api ao</text>
+<text xml:space="preserve" text-anchor="start" x="1115.33" y="-1271.41" font-family="Arial" font-size="12.00" fill="#17324d">Core.</text>
+</g>
+<!-- students -->
+<g id="node2" class="node">
+<title>students</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1214.76,-435.37 989.24,-435.37 989.24,-302.33 1214.76,-302.33 1214.76,-435.37"/>
+<text xml:space="preserve" text-anchor="start" x="1074.89" y="-410.65" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Alunos</text>
+<text xml:space="preserve" text-anchor="start" x="1067.45" y="-381.85" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1045.14" y="-356.65" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="1011.96" y="-330.45" font-family="Arial" font-size="12.00" fill="#17324d">Mantém colaboradores, consultas</text>
+<text xml:space="preserve" text-anchor="start" x="1019.27" y="-316.05" font-family="Arial" font-size="12.00" fill="#17324d">de identidade e locks de aluno.</text>
+</g>
+<!-- courses -->
+<g id="node3" class="node">
+<title>courses</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="771.76,-910.25 546.24,-910.25 546.24,-777.21 771.76,-777.21 771.76,-910.25"/>
+<text xml:space="preserve" text-anchor="start" x="589.65" y="-885.53" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Catálogo e cursos</text>
+<text xml:space="preserve" text-anchor="start" x="624.45" y="-856.73" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="602.14" y="-831.53" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="566.96" y="-805.33" font-family="Arial" font-size="12.00" fill="#17324d">Mantém cursos e fornece catálogo</text>
+<text xml:space="preserve" text-anchor="start" x="584.3" y="-790.93" font-family="Arial" font-size="12.00" fill="#17324d">por contratos públicos Java.</text>
+</g>
+<!-- enrollments -->
+<g id="node4" class="node">
+<title>enrollments</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1029.76,-1130.89 804.24,-1130.89 804.24,-997.85 1029.76,-997.85 1029.76,-1130.89"/>
+<text xml:space="preserve" text-anchor="start" x="875.21" y="-1106.17" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Matrículas</text>
+<text xml:space="preserve" text-anchor="start" x="882.45" y="-1077.37" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="860.14" y="-1052.17" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="830.3" y="-1025.97" font-family="Arial" font-size="12.00" fill="#17324d">Controla inscrições, conclusão e</text>
+<text xml:space="preserve" text-anchor="start" x="860.29" y="-1011.57" font-family="Arial" font-size="12.00" fill="#17324d">área de aprendizado.</text>
+</g>
+<!-- achievements -->
+<g id="node5" class="node">
+<title>achievements</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1029.76,-917.45 804.24,-917.45 804.24,-770.01 1029.76,-770.01 1029.76,-917.45"/>
+<text xml:space="preserve" text-anchor="start" x="825.43" y="-892.73" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Conquistas e progresso</text>
+<text xml:space="preserve" text-anchor="start" x="882.45" y="-863.93" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="860.14" y="-838.73" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="837.62" y="-812.53" font-family="Arial" font-size="12.00" fill="#17324d">Calcula pontos, aprovações e</text>
+<text xml:space="preserve" text-anchor="start" x="826.28" y="-798.13" font-family="Arial" font-size="12.00" fill="#17324d">badges e coordena os prêmios de</text>
+<text xml:space="preserve" text-anchor="start" x="888.32" y="-783.73" font-family="Arial" font-size="12.00" fill="#17324d">conclusão.</text>
+</g>
+<!-- ranking -->
+<g id="node6" class="node">
+<title>ranking</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="775.76,-669.21 550.24,-669.21 550.24,-536.17 775.76,-536.17 775.76,-669.21"/>
+<text xml:space="preserve" text-anchor="start" x="631.44" y="-644.49" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Ranking</text>
+<text xml:space="preserve" text-anchor="start" x="628.45" y="-615.69" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="606.14" y="-590.49" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="582.62" y="-564.29" font-family="Arial" font-size="12.00" fill="#17324d">Atualiza e consulta a projeção</text>
+<text xml:space="preserve" text-anchor="start" x="587.96" y="-549.89" font-family="Arial" font-size="12.00" fill="#17324d">de classificação dos alunos.</text>
+</g>
+<!-- wallet -->
+<g id="node7" class="node">
+<title>wallet</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1033.76,-676.41 808.24,-676.41 808.24,-528.97 1033.76,-528.97 1033.76,-676.41"/>
+<text xml:space="preserve" text-anchor="start" x="890.76" y="-651.69" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Carteira</text>
+<text xml:space="preserve" text-anchor="start" x="886.45" y="-622.89" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="864.14" y="-597.69" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="847.97" y="-571.49" font-family="Arial" font-size="12.00" fill="#17324d">Controla créditos, débitos e</text>
+<text xml:space="preserve" text-anchor="start" x="862.3" y="-557.09" font-family="Arial" font-size="12.00" fill="#17324d">saldo de moedas com</text>
+<text xml:space="preserve" text-anchor="start" x="883.65" y="-542.69" font-family="Arial" font-size="12.00" fill="#17324d">idempotência.</text>
+</g>
+<!-- rewards -->
+<g id="node8" class="node">
+<title>rewards</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1287.76,-910.25 1062.24,-910.25 1062.24,-777.21 1287.76,-777.21 1287.76,-910.25"/>
+<text xml:space="preserve" text-anchor="start" x="1120.75" y="-885.53" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Recompensas</text>
+<text xml:space="preserve" text-anchor="start" x="1140.45" y="-856.73" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1118.14" y="-831.53" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="1102.63" y="-805.33" font-family="Arial" font-size="12.00" fill="#17324d">Oferece catálogo e registra</text>
+<text xml:space="preserve" text-anchor="start" x="1087.95" y="-790.93" font-family="Arial" font-size="12.00" fill="#17324d">resgates com débito de moedas.</text>
+</g>
+<!-- coredb -->
+<g id="node9" class="node">
+<title>coredb</title>
+<path fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" d="M613.76,-184.3C613.76,-194.47 563.22,-202.73 501,-202.73 438.78,-202.73 388.24,-194.47 388.24,-184.3 388.24,-184.3 388.24,-18.43 388.24,-18.43 388.24,-8.26 438.78,0 501,0 563.22,0 613.76,-8.26 613.76,-18.43 613.76,-18.43 613.76,-184.3 613.76,-184.3"/>
+<path fill="none" stroke="#9aa7b6" stroke-width="1.1" d="M613.76,-184.3C613.76,-174.13 563.22,-165.87 501,-165.87 438.78,-165.87 388.24,-174.13 388.24,-184.3"/>
+<text xml:space="preserve" text-anchor="start" x="432.54" y="-150.37" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Dados de negócio</text>
+<text xml:space="preserve" text-anchor="start" x="449.94" y="-121.56" font-family="Arial" font-size="11.00" fill="#17324d">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="448.11" y="-96.37" font-family="Arial" font-size="11.00" fill="#17324d">PostgreSQL / af_core</text>
+<text xml:space="preserve" text-anchor="start" x="414.3" y="-70.17" font-family="Arial" font-size="12.00" fill="#17324d">Persiste cadastros, gamificação,</text>
+<text xml:space="preserve" text-anchor="start" x="434.63" y="-55.77" font-family="Arial" font-size="12.00" fill="#17324d">avaliações, documentos,</text>
+<text xml:space="preserve" text-anchor="start" x="418.28" y="-41.37" font-family="Arial" font-size="12.00" fill="#17324d">consentimentos, jobs e outbox.</text>
+</g>
+</g>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" fill="#334155"><line x1="26" x2="1499" y1="1571" y2="1571" stroke="#D7DEE7"/><text x="26" y="1594">Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados</text><text x="26" y="1617">Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</text><text x="26" y="1640" fill="#526174">c3-core-legado · Fontes versionadas: tools/model.mjs e source/c4-codigo-*.mmd</text></g></svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="665" viewBox="0 0 1000 665" role="img" aria-labelledby="title desc">
+<title id="title">Contexto da FORMA — uma plataforma, dois perfis</title><desc id="desc">Escopo: FORMA. Elipses: papéis de pessoas · bloco azul central: um único sistema · os perfis compartilham a aplicação. Setas: objetivos de uso de cada papel · diferenças de permissão não representam interfaces independentes</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#17324D"><text x="26" y="25" font-size="11" letter-spacing="2">FORMA / ARQUITETURA DE SOFTWARE</text><text x="26" y="58" font-size="24" font-weight="bold">Contexto da FORMA — uma plataforma, dois perfis</text><text x="26" y="85" font-size="13">Escopo: FORMA · Implementado · revisão 2026-12-01 · v1.2</text></g>
+<g transform="translate(114,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 429.11)">
+<title>c1_contexto</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-429.11 754.09,-429.11 754.09,18 -18,18"/>
+<!-- collaborator&#45;&gt;forma -->
+<g id="edge1" class="edge">
+<title>collaborator&#45;&gt;forma</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M214.62,-252.82C241.01,-218.92 272.61,-178.33 299.37,-143.95"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="301.27,-145.51 303.63,-138.48 297.4,-142.5 301.27,-145.51"/>
+<text xml:space="preserve" text-anchor="middle" x="342.24" y="-197.34" font-family="Arial" font-size="11.00" fill="#334155">Avalia competências,</text>
+<text xml:space="preserve" text-anchor="middle" x="342.24" y="-184.14" font-family="Arial" font-size="11.00" fill="#334155">consulta recomendações e</text>
+<text xml:space="preserve" text-anchor="middle" x="342.24" y="-170.94" font-family="Arial" font-size="11.00" fill="#334155">autoriza planos</text>
+</g>
+<!-- administrator&#45;&gt;forma -->
+<g id="edge2" class="edge">
+<title>administrator&#45;&gt;forma</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M493.5,-243.2C468.52,-211.27 439.97,-174.77 415.5,-143.49"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="417.61,-142.21 411.36,-138.21 413.75,-145.23 417.61,-142.21"/>
+<text xml:space="preserve" text-anchor="middle" x="515.82" y="-197.34" font-family="Arial" font-size="11.00" fill="#334155">Gerencia cadastros e</text>
+<text xml:space="preserve" text-anchor="middle" x="515.82" y="-184.14" font-family="Arial" font-size="11.00" fill="#334155">documentos e solicita</text>
+<text xml:space="preserve" text-anchor="middle" x="515.82" y="-170.94" font-family="Arial" font-size="11.00" fill="#334155">treinamentos</text>
+</g>
+<!-- collaborator -->
+<g id="node1" class="node">
+<title>collaborator</title>
+<ellipse fill="#08427b" stroke="#1c5d99" stroke-width="1.1" cx="159.47" cy="-324.68" rx="159.47" ry="76.25"/>
+<text xml:space="preserve" text-anchor="start" x="111.91" y="-353.88" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Colaborador</text>
+<text xml:space="preserve" text-anchor="start" x="138.07" y="-325.08" font-family="Arial" font-size="11.00" fill="#ffffff">[Pessoa]</text>
+<text xml:space="preserve" text-anchor="start" x="67.42" y="-298.88" font-family="Arial" font-size="12.00" fill="#ffffff">Avalia competências e desenvolve</text>
+<text xml:space="preserve" text-anchor="start" x="89.42" y="-284.48" font-family="Arial" font-size="12.00" fill="#ffffff">seu plano de capacitação.</text>
+</g>
+<!-- administrator -->
+<g id="node2" class="node">
+<title>administrator</title>
+<ellipse fill="#08427b" stroke="#1c5d99" stroke-width="1.1" cx="556.47" cy="-324.68" rx="179.62" ry="86.44"/>
+<text xml:space="preserve" text-anchor="start" x="442.22" y="-361.08" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Administrador de capacitação</text>
+<text xml:space="preserve" text-anchor="start" x="535.07" y="-332.28" font-family="Arial" font-size="11.00" fill="#ffffff">[Pessoa]</text>
+<text xml:space="preserve" text-anchor="start" x="470.77" y="-306.08" font-family="Arial" font-size="12.00" fill="#ffffff">Utiliza a mesma plataforma com</text>
+<text xml:space="preserve" text-anchor="start" x="492.77" y="-291.68" font-family="Arial" font-size="12.00" fill="#ffffff">permissões de gestão e</text>
+<text xml:space="preserve" text-anchor="start" x="523.12" y="-277.28" font-family="Arial" font-size="12.00" fill="#ffffff">treinamento.</text>
+</g>
+<!-- forma -->
+<g id="node3" class="node">
+<title>forma</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="535.23,-136.64 179.71,-136.64 179.71,0 535.23,0 535.23,-136.64"/>
+<text xml:space="preserve" text-anchor="start" x="328.14" y="-111.92" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">FORMA</text>
+<text xml:space="preserve" text-anchor="start" x="304.58" y="-83.12" font-family="Arial" font-size="11.00" fill="#ffffff">[Sistema de software]</text>
+<text xml:space="preserve" text-anchor="start" x="272.42" y="-56.92" font-family="Arial" font-size="12.00" fill="#ffffff">Uma plataforma de capacitação</text>
+<text xml:space="preserve" text-anchor="start" x="293.11" y="-42.52" font-family="Arial" font-size="12.00" fill="#ffffff">com cursos, avaliações,</text>
+<text xml:space="preserve" text-anchor="start" x="290.09" y="-28.12" font-family="Arial" font-size="12.00" fill="#ffffff">recomendações e planos</text>
+<text xml:space="preserve" text-anchor="start" x="324.78" y="-13.72" font-family="Arial" font-size="12.00" fill="#ffffff">autorizados.</text>
+</g>
+</g>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" fill="#334155"><line x1="26" x2="974" y1="577" y2="577" stroke="#D7DEE7"/><text x="26" y="600">Elipses: papéis de pessoas · bloco azul central: um único sistema · os perfis compartilham a aplicação</text><text x="26" y="623">Setas: objetivos de uso de cada papel · diferenças de permissão não representam interfaces independentes</text><text x="26" y="646" fill="#526174">c1-contexto · Fontes versionadas: tools/model.mjs e source/c4-codigo-*.mmd</text></g></svg>

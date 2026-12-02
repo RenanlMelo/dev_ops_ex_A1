@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1327" height="736" viewBox="0 0 1327 736" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Entrada e validação da classificação</title><desc id="desc">Componente: API de classificação · Container: ML API. app.py valida o corpo com Pydantic e encaminha a inferência ao motor. Os blocos Python representam módulos, modelos e funções reais, não classes Java.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Entrada e validação da classificação</text><text x="30" y="94" font-size="15">Componente: API de classificação · Container: ML API · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 416)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-416 1268.76,-416 1268.76,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-134C20,-134 1230.76,-134 1230.76,-134 1236.76,-134 1242.76,-140 1242.76,-146 1242.76,-146 1242.76,-378 1242.76,-378 1242.76,-384 1236.76,-390 1230.76,-390 1230.76,-390 20,-390 20,-390 14,-390 8,-384 8,-378 8,-378 8,-146 8,-146 8,-140 14,-134 20,-134"/>
+<text xml:space="preserve" text-anchor="middle" x="625.38" y="-371.6" font-family="Arial" font-size="16.00" fill="#175b99">API de classificação</text>
+<text xml:space="preserve" text-anchor="middle" x="625.38" y="-352.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · ML API]</text>
+</g>
+<!-- app_py&#45;&gt;Classification -->
+<g id="edge2" class="edge">
+<title>app_py&#45;&gt;Classification</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.94,-239C367.28,-239 430.96,-239 487.09,-239"/>
+<polygon fill="#175b99" stroke="#175b99" points="486.8,-241.45 493.8,-239 486.8,-236.55 486.8,-241.45"/>
+<text xml:space="preserve" text-anchor="middle" x="403.63" y="-243.2" font-family="Arial" font-size="14.00" fill="#334155">valida corpo</text>
+</g>
+<!-- app_py&#45;&gt;engine_py -->
+<g id="edge3" class="edge">
+<title>app_py&#45;&gt;engine_py</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.94,-183.72C367.4,-161.81 431.22,-136.6 487.43,-114.4"/>
+<polygon fill="#175b99" stroke="#175b99" points="488.29,-116.69 493.9,-111.84 486.49,-112.13 488.29,-116.69"/>
+<text xml:space="preserve" text-anchor="middle" x="403.63" y="-173.47" font-family="Arial" font-size="14.00" fill="#334155">inicializa e classifica</text>
+</g>
+<!-- Classification&#45;&gt;Scores -->
+<g id="edge1" class="edge">
+<title>Classification&#45;&gt;Scores</title>
+<path fill="none" stroke="#175b99" d="M777.26,-239C826.19,-239 881.25,-239 930.8,-239"/>
+<polygon fill="#175b99" stroke="#175b99" points="930.51,-241.45 937.51,-239 930.51,-236.55 930.51,-241.45"/>
+<text xml:space="preserve" text-anchor="middle" x="858.01" y="-260" font-family="Arial" font-size="14.00" fill="#334155">contém atributos</text>
+<text xml:space="preserve" text-anchor="middle" x="858.01" y="-243.2" font-family="Arial" font-size="14.00" fill="#334155">validados</text>
+</g>
+<!-- app_py -->
+<g id="node1" class="node">
+<title>app_py</title>
+<polygon fill="#eff5fb" stroke="none" points="30,-156 30,-322 312,-322 312,-156 30,-156"/>
+<text xml:space="preserve" text-anchor="start" x="142" y="-294.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">app.py</text>
+<text xml:space="preserve" text-anchor="start" x="137.31" y="-282.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;module&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-243" font-family="Arial" font-size="15.00" fill="#334155">lifespan(application)</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-225" font-family="Arial" font-size="15.00" fill="#334155">authorized(x_af_service_key)</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-207" font-family="Arial" font-size="15.00" fill="#334155">classify(body)</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-189" font-family="Arial" font-size="15.00" fill="#334155">health()</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-171" font-family="Arial" font-size="15.00" fill="#334155">metrics()</text>
+<polygon fill="#175b99" stroke="#175b99" points="30,-269 30,-269 312,-269 312,-269 30,-269"/>
+<polygon fill="none" stroke="#175b99" points="30,-156 30,-322 312,-322 312,-156 30,-156"/>
+</g>
+<!-- Scores -->
+<g id="node2" class="node">
+<title>Scores</title>
+<polygon fill="#eff5fb" stroke="none" points="938.76,-174 938.76,-304 1220.76,-304 1220.76,-174 938.76,-174"/>
+<text xml:space="preserve" text-anchor="start" x="1049.74" y="-276.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Scores</text>
+<text xml:space="preserve" text-anchor="start" x="1024.72" y="-264.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;Pydantic model&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="950.76" y="-225" font-family="Arial" font-size="15.00" fill="#334155">float java</text>
+<text xml:space="preserve" text-anchor="start" x="950.76" y="-207" font-family="Arial" font-size="15.00" fill="#334155">float sql</text>
+<text xml:space="preserve" text-anchor="start" x="950.76" y="-189" font-family="Arial" font-size="15.00" fill="#334155">float devops</text>
+<polygon fill="#175b99" stroke="#175b99" points="938.76,-251 938.76,-251 1220.76,-251 1220.76,-251 938.76,-251"/>
+<polygon fill="none" stroke="#175b99" points="938.76,-174 938.76,-304 1220.76,-304 1220.76,-174 938.76,-174"/>
+</g>
+<!-- Classification -->
+<g id="node3" class="node">
+<title>Classification</title>
+<polygon fill="#eff5fb" stroke="none" points="495.27,-183 495.27,-295 777.27,-295 777.27,-183 495.27,-183"/>
+<text xml:space="preserve" text-anchor="start" x="577.75" y="-267.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Classification</text>
+<text xml:space="preserve" text-anchor="start" x="581.23" y="-255.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;Pydantic model&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="507.27" y="-216" font-family="Arial" font-size="15.00" fill="#334155">Literal1 schemaVersion</text>
+<text xml:space="preserve" text-anchor="start" x="507.27" y="-198" font-family="Arial" font-size="15.00" fill="#334155">Scores scores</text>
+<polygon fill="#175b99" stroke="#175b99" points="495.27,-242 495.27,-242 777.27,-242 777.27,-242 495.27,-242"/>
+<polygon fill="none" stroke="#175b99" points="495.27,-183 495.27,-295 777.27,-295 777.27,-183 495.27,-183"/>
+</g>
+<!-- engine_py -->
+<g id="node4" class="node">
+<title>engine_py</title>
+<polygon fill="#f0f2f5" stroke="none" points="495.27,0 495.27,-112 777.27,-112 777.27,0 495.27,0"/>
+<text xml:space="preserve" text-anchor="start" x="594.26" y="-84.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">engine.py</text>
+<text xml:space="preserve" text-anchor="start" x="576.56" y="-72.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;module, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="507.27" y="-33" font-family="Arial" font-size="15.00" fill="#334155">initialize()</text>
+<text xml:space="preserve" text-anchor="start" x="507.27" y="-15" font-family="Arial" font-size="15.00" fill="#334155">classify(scores)</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="495.27,-59 495.27,-59 777.27,-59 777.27,-59 495.27,-59"/>
+<polygon fill="none" stroke="#98a2b3" points="495.27,0 495.27,-112 777.27,-112 777.27,0 495.27,0"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1297" y1="584" y2="584" stroke="#D8E0E8"/><text x="30" y="607">app.py valida o corpo com Pydantic e encaminha a inferência ao motor. Os blocos Python representam módulos, modelos e funções reais, não classes</text><text x="30" y="626">Java.</text><text x="30" y="648">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="669">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="690">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="711">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

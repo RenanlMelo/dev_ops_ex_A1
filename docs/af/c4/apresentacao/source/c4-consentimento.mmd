@@ -1,0 +1,40 @@
+---
+title: "C4 — Nível 4 | Código — Consentimento e auditoria"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: Core; componente: Autorização de Aprendizagem
+    namespace core_consents {
+    class AfLearningConsentService {
+        -AfStore store
+        ~grant(user: AfIdentity.User, scopes: List~String~) : Map
+        ~revoke(user: AfIdentity.User, id: String) : void
+        ~require(user: AfIdentity.User, id: String, tool: String) : void
+        ~execute(user: AfIdentity.User, consent: String, requestId: String, tool: String, action: Supplier~T~) : T
+        ~audit(user: AfIdentity.User) : List
+    }
+    }
+    class User {
+        <<record>>
+
+    }
+    class AfLearningService {
+        ~assessments(user: AfIdentity.User) : List
+        ~courses() : List~CourseView~
+        ~delegatedRead(user: AfIdentity.User, consent: String, requestId: String, tool: String) : Object
+    }
+    class AfStore {
+        +jdbc() : JdbcTemplate
+        +one(sql: String, args: Object...) : Map
+        +list(sql: String, args: Object...) : List
+        +encode(value: Object) : String
+        +decode(value: String) : Map
+    }
+    AfLearningService --> AfLearningConsentService : solicita autorização de leitura
+    AfLearningConsentService --> AfStore : persiste consentimentos e auditoria
+    AfLearningConsentService ..> User : confere proprietário
+    style User fill:#F0F2F5,stroke:#98A2B3
+    style AfLearningService fill:#F0F2F5,stroke:#98A2B3
+    style AfLearningConsentService fill:#EFF5FB,stroke:#175B99
+    style AfStore fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "c1-contexto",
+    "title": "Contexto da FORMA — uma plataforma, dois perfis",
+    "level": "C1"
+  },
+  {
+    "id": "c2-funcional",
+    "title": "Containers da FORMA — visão funcional",
+    "level": "C2"
+  },
+  {
+    "id": "c2-observabilidade",
+    "title": "Containers da FORMA — observabilidade",
+    "level": "C2"
+  },
+  {
+    "id": "c3-frontend",
+    "title": "Componentes — Frontend Web",
+    "level": "C3"
+  },
+  {
+    "id": "c3-core-aprendizado",
+    "title": "Componentes — Core: avaliação e consentimento",
+    "level": "C3"
+  },
+  {
+    "id": "c3-core-documentos-treino",
+    "title": "Componentes — Core: documentos e treinamento",
+    "level": "C3"
+  },
+  {
+    "id": "c3-core-legado",
+    "title": "Componentes — Core: módulos da AC1 e AC2",
+    "level": "C3"
+  },
+  {
+    "id": "c3-ai-rag",
+    "title": "Componentes — AI Orchestrator: RAG",
+    "level": "C3"
+  },
+  {
+    "id": "c3-ai-orientacao",
+    "title": "Componentes — AI Orchestrator: orientação",
+    "level": "C3"
+  },
+  {
+    "id": "c3-ml",
+    "title": "Componentes — ML API",
+    "level": "C3"
+  },
+  {
+    "id": "c3-worker",
+    "title": "Componentes — Training Worker",
+    "level": "C3"
+  },
+  {
+    "id": "c4-codigo-1",
+    "title": "Código — coordenação do agente",
+    "level": "C4"
+  },
+  {
+    "id": "c4-codigo-2",
+    "title": "Código — outbox e mensageria",
+    "level": "C4"
+  },
+  {
+    "id": "c4-codigo-3",
+    "title": "Código — indexação e RAG",
+    "level": "C4"
+  },
+  {
+    "id": "c4-codigo-4",
+    "title": "Código — orientação e plano autorizado",
+    "level": "C4"
+  },
+  {
+    "id": "c4-codigo-5",
+    "title": "Código — motor de ML e colaboradores",
+    "level": "C4"
+  },
+  {
+    "id": "c4-codigo-6",
+    "title": "Código — funções do frontend",
+    "level": "C4"
+  },
+  {
+    "id": "d1-implantacao-local",
+    "title": "Implantação — ambiente local Docker Compose",
+    "level": "D1"
+  }
+]

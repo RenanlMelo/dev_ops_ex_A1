@@ -1,0 +1,21 @@
+---
+title: "Inferência e telemetria do classificador"
+---
+flowchart LR
+  core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+  ml_api["API de classificação<br/>[Componente · FastAPI / Pydantic]<br/>Valida entrada e chave."]
+  ml_runtime["Runtime de inferência<br/>[Componente · Python / engine.py]<br/>Carrega e usa a versão ativa."]
+  ml_metrics["Telemetria<br/>[Componente · prometheus-client]<br/>Expõe latência e métricas."]
+  models["Registry de ML<br/>[Container de dados · SQLite / joblib]<br/>Versão ativa e artefatos."]
+  prometheus["Prometheus<br/>[Container · Prometheus]<br/>Coleta indicadores HTTP."]
+  subgraph scope["ML API · Container"]
+    ml_api
+    ml_runtime
+    ml_metrics
+  end
+  prometheus -->|"Coleta /actuator/prometheus [HTTP / scrape]"| core
+  core -->|"Envia contrato de classificação com chave [HTTP / JSON]"| ml_api
+  ml_api -->|"Inicializa ou consulta o modelo [Python / chamadas]"| ml_runtime
+  ml_api -->|"Registra tempo de inferência [Python / Histogram]"| ml_metrics
+  ml_runtime -->|"Lê registry e artefato da versão ativa [SQLite / joblib]"| models
+  prometheus -->|"Coleta /metrics [HTTP / scrape]"| ml_metrics

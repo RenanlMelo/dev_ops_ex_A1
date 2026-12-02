@@ -1,0 +1,24 @@
+classDiagram
+    direction LR
+    class AfStudyPlanService["AfStudyPlanService"] {
+        ~create(user, consent, request, args)
+        -persist(user, request, args)
+        ~list(user)
+    }
+    class AfLearningConsentService["AfLearningConsentService"] {
+        ~require(user, consent, tool)
+        ~execute(user, consent, request, tool, action)
+    }
+    class AfStore["AfStore"] {
+        +one(sql, args)
+        +jdbc()
+        +encode(value)
+    }
+    class CourseCatalog["CourseCatalog"] {
+        <<interface>>
+        +list(limit)
+    }
+    AfStudyPlanService --> AfLearningConsentService : execute()
+    AfLearningConsentService --> AfStore : Consulta / audita
+    AfStudyPlanService --> CourseCatalog : list()
+    AfStudyPlanService --> AfStore : jdbc().update()

@@ -1,0 +1,40 @@
+---
+title: "C4 — Nível 4 | Código — Entrada e validação da classificação"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: ML API; componente: API de classificação
+    namespace ml_api {
+    class app_py["app.py"] {
+        <<module>>
+        lifespan(application)
+        authorized(x_af_service_key)
+        classify(body)
+        health()
+        metrics()
+    }
+    class Scores {
+        <<Pydantic model>>
+        float java
+        float sql
+        float devops
+    }
+    class Classification {
+        <<Pydantic model>>
+        Literal1 schemaVersion
+        Scores scores
+    }
+    }
+    class engine_py["engine.py"] {
+        <<module>>
+        initialize()
+        classify(scores)
+    }
+    Classification --> Scores : contém atributos validados
+    app_py ..> Classification : valida corpo
+    app_py ..> engine_py : inicializa e classifica
+    style app_py fill:#EFF5FB,stroke:#175B99
+    style Scores fill:#EFF5FB,stroke:#175B99
+    style Classification fill:#EFF5FB,stroke:#175B99
+    style engine_py fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."

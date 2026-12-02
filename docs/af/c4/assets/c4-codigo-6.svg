@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="1028" viewBox="0 0 1290 1028" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Código — funções do frontend</title><desc id="desc">Escopo: Componente Área da AF / Frontend Web. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="26" y="25" font-size="14">FORMA / C4 — NÍVEL 4 / DIAGRAMA DE CÓDIGO</text><text x="26" y="58" font-size="24" font-weight="bold">Código — funções do frontend</text><text x="26" y="85" font-size="14">Escopo: Componente Área da AF / Frontend Web · Implementado · revisão 2026-12-01</text></g><g transform="translate(0,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 709.92)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-709.92 1272,-709.92 1272,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-223.64C20,-223.64 1234,-223.64 1234,-223.64 1240,-223.64 1246,-229.64 1246,-235.64 1246,-235.64 1246,-576.6 1246,-576.6 1246,-582.6 1240,-588.6 1234,-588.6 1234,-588.6 20,-588.6 20,-588.6 14,-588.6 8,-582.6 8,-576.6 8,-576.6 8,-235.64 8,-235.64 8,-229.64 14,-223.64 20,-223.64"/>
+<text xml:space="preserve" text-anchor="middle" x="627" y="-570.2" font-family="Arial" font-size="16.00">Área da AF · Componente C3 / Frontend Web</text>
+</g>
+<!-- ENTRY -->
+<g id="node1" class="node">
+<title>ENTRY</title>
+<polygon fill="#edf0f4" stroke="#7e94ab" points="664.88,-691.92 529.12,-691.92 529.12,-634.8 664.88,-634.8 664.88,-691.92"/>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-667.26" font-family="Arial" font-size="13.00">main.js</text>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-651.66" font-family="Arial" font-size="13.00">createApp e mount</text>
+</g>
+<!-- AF -->
+<g id="node2" class="node">
+<title>AF</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="673.92,-541.4 520.08,-541.4 520.08,-484.28 673.92,-484.28 673.92,-541.4"/>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-516.74" font-family="Arial" font-size="13.00">AfApp.vue</text>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-501.14" font-family="Arial" font-size="13.00">setup e estado reativo</text>
+</g>
+<!-- ENTRY&#45;&gt;AF -->
+<g id="edge1" class="edge">
+<title>ENTRY&#45;&gt;AF</title>
+<path fill="none" stroke="#5b6775" d="M597,-634.42C597,-610.57 597,-576.09 597,-550.11"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="599.45,-550.16 597,-543.16 594.55,-550.16 599.45,-550.16"/>
+<text xml:space="preserve" text-anchor="middle" x="640.42" y="-599.9" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- LOGIN -->
+<g id="node3" class="node">
+<title>LOGIN</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="247.79,-421.08 28.21,-421.08 28.21,-363.96 247.79,-363.96 247.79,-421.08"/>
+<text xml:space="preserve" text-anchor="middle" x="138" y="-396.42" font-family="Arial" font-size="13.00">login / logout / load</text>
+<text xml:space="preserve" text-anchor="middle" x="138" y="-380.82" font-family="Arial" font-size="13.00">Sessão e carregamento das telas</text>
+</g>
+<!-- AF&#45;&gt;LOGIN -->
+<g id="edge2" class="edge">
+<title>AF&#45;&gt;LOGIN</title>
+<path fill="none" stroke="#5b6775" d="M519.7,-493.26C479.02,-483.37 428.34,-470.89 383.17,-459.28 339.06,-447.95 290.61,-435.05 248.52,-423.69"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="249.32,-421.37 241.92,-421.91 248.04,-426.1 249.32,-421.37"/>
+<text xml:space="preserve" text-anchor="middle" x="426.58" y="-449.38" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- LEARN -->
+<g id="node4" class="node">
+<title>LEARN</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="465.23,-421.08 276.77,-421.08 276.77,-363.96 465.23,-363.96 465.23,-421.08"/>
+<text xml:space="preserve" text-anchor="middle" x="371" y="-396.42" font-family="Arial" font-size="13.00">submitAssessment / classify</text>
+<text xml:space="preserve" text-anchor="middle" x="371" y="-380.82" font-family="Arial" font-size="13.00">Avaliação e inferência</text>
+</g>
+<!-- AF&#45;&gt;LEARN -->
+<g id="edge3" class="edge">
+<title>AF&#45;&gt;LEARN</title>
+<path fill="none" stroke="#5b6775" d="M543.44,-483.8C509.93,-466.25 466.67,-443.61 431.86,-425.38"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="433.24,-423.34 425.91,-422.27 430.97,-427.68 433.24,-423.34"/>
+<text xml:space="preserve" text-anchor="middle" x="534.19" y="-449.38" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- DOC -->
+<g id="node5" class="node">
+<title>DOC</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="699.92,-421.08 494.08,-421.08 494.08,-363.96 699.92,-363.96 699.92,-421.08"/>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-396.42" font-family="Arial" font-size="13.00">upload / index / recommend</text>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-380.82" font-family="Arial" font-size="13.00">Multipart e consulta com fontes</text>
+</g>
+<!-- AF&#45;&gt;DOC -->
+<g id="edge4" class="edge">
+<title>AF&#45;&gt;DOC</title>
+<path fill="none" stroke="#5b6775" d="M597,-483.8C597,-467.59 597,-447.03 597,-429.62"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="599.45,-429.87 597,-422.87 594.55,-429.87 599.45,-429.87"/>
+<text xml:space="preserve" text-anchor="middle" x="640.42" y="-449.38" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- AGENT -->
+<g id="node6" class="node">
+<title>AGENT</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="949.52,-421.08 728.48,-421.08 728.48,-363.96 949.52,-363.96 949.52,-421.08"/>
+<text xml:space="preserve" text-anchor="middle" x="839" y="-396.42" font-family="Arial" font-size="13.00">grant / revoke / guide</text>
+<text xml:space="preserve" text-anchor="middle" x="839" y="-380.82" font-family="Arial" font-size="13.00">Consentimento e opção savePlan</text>
+</g>
+<!-- AF&#45;&gt;AGENT -->
+<g id="edge5" class="edge">
+<title>AF&#45;&gt;AGENT</title>
+<path fill="none" stroke="#5b6775" d="M654.35,-483.8C690.39,-466.18 736.95,-443.42 774.3,-425.15"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="775.07,-427.5 780.28,-422.23 772.92,-423.1 775.07,-427.5"/>
+<text xml:space="preserve" text-anchor="middle" x="768.67" y="-449.38" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- TRAIN -->
+<g id="node7" class="node">
+<title>TRAIN</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="1225.89,-421.08 978.11,-421.08 978.11,-363.96 1225.89,-363.96 1225.89,-421.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1102" y="-396.42" font-family="Arial" font-size="13.00">train</text>
+<text xml:space="preserve" text-anchor="middle" x="1102" y="-380.82" font-family="Arial" font-size="13.00">Criação do job e atualização de status</text>
+</g>
+<!-- AF&#45;&gt;TRAIN -->
+<g id="edge6" class="edge">
+<title>AF&#45;&gt;TRAIN</title>
+<path fill="none" stroke="#5b6775" d="M674.25,-493.74C753.99,-475.06 879.73,-445.6 974.29,-423.44"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="974.75,-425.85 981,-421.87 973.63,-421.08 974.75,-425.85"/>
+<text xml:space="preserve" text-anchor="middle" x="908.06" y="-449.38" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- RUN -->
+<g id="node8" class="node">
+<title>RUN</title>
+<polygon fill="#ddebfa" stroke="#7e94ab" points="745.82,-300.76 448.18,-300.76 448.18,-243.64 745.82,-243.64 745.82,-300.76"/>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-276.1" font-family="Arial" font-size="13.00">run(action)</text>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-260.5" font-family="Arial" font-size="13.00">Loading, mensagem de erro e sessão expirada</text>
+</g>
+<!-- LOGIN&#45;&gt;RUN -->
+<g id="edge7" class="edge">
+<title>LOGIN&#45;&gt;RUN</title>
+<path fill="none" stroke="#5b6775" d="M240.46,-363.52C284.35,-351.66 336.22,-337.83 383.17,-325.76 412.19,-318.3 443.48,-310.48 472.94,-303.23"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="473.51,-305.61 479.73,-301.56 472.34,-300.85 473.51,-305.61"/>
+<text xml:space="preserve" text-anchor="middle" x="426.58" y="-329.06" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- LEARN&#45;&gt;RUN -->
+<g id="edge8" class="edge">
+<title>LEARN&#45;&gt;RUN</title>
+<path fill="none" stroke="#5b6775" d="M424.56,-363.48C458.07,-345.93 501.33,-323.29 536.14,-305.06"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="537.03,-307.36 542.09,-301.95 534.76,-303.02 537.03,-307.36"/>
+<text xml:space="preserve" text-anchor="middle" x="534.19" y="-329.06" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- DOC&#45;&gt;RUN -->
+<g id="edge9" class="edge">
+<title>DOC&#45;&gt;RUN</title>
+<path fill="none" stroke="#5b6775" d="M597,-363.48C597,-347.27 597,-326.71 597,-309.3"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="599.45,-309.55 597,-302.55 594.55,-309.55 599.45,-309.55"/>
+<text xml:space="preserve" text-anchor="middle" x="640.42" y="-329.06" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- AGENT&#45;&gt;RUN -->
+<g id="edge10" class="edge">
+<title>AGENT&#45;&gt;RUN</title>
+<path fill="none" stroke="#5b6775" d="M781.65,-363.48C745.61,-345.86 699.05,-323.1 661.7,-304.83"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="663.08,-302.78 655.72,-301.91 660.93,-307.18 663.08,-302.78"/>
+<text xml:space="preserve" text-anchor="middle" x="768.67" y="-329.06" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- TRAIN&#45;&gt;RUN -->
+<g id="edge11" class="edge">
+<title>TRAIN&#45;&gt;RUN</title>
+<path fill="none" stroke="#5b6775" d="M982.32,-363.48C904.78,-345.31 803.86,-321.67 724.76,-303.13"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="725.54,-300.8 718.17,-301.59 724.42,-305.57 725.54,-300.8"/>
+<text xml:space="preserve" text-anchor="middle" x="908.06" y="-329.06" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+<!-- HTTP -->
+<g id="node9" class="node">
+<title>HTTP</title>
+<polygon fill="#edf0f4" stroke="#7e94ab" points="711.49,-177.44 482.51,-177.44 482.51,-120.32 711.49,-120.32 711.49,-177.44"/>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-152.78" font-family="Arial" font-size="13.00">api.js</text>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-137.18" font-family="Arial" font-size="13.00">request exportado como afRequest</text>
+</g>
+<!-- RUN&#45;&gt;HTTP -->
+<g id="edge12" class="edge">
+<title>RUN&#45;&gt;HTTP</title>
+<path fill="none" stroke="#5b6775" d="M597,-243.37C597,-226.26 597,-204.17 597,-185.75"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="599.45,-186.1 597,-179.1 594.55,-186.1 599.45,-186.1"/>
+<text xml:space="preserve" text-anchor="middle" x="681.39" y="-205.74" font-family="Arial" font-size="11.00" fill="#334155">Executa callback que usa o cliente</text>
+</g>
+<!-- FETCH -->
+<g id="node10" class="node">
+<title>FETCH</title>
+<polygon fill="#edf0f4" stroke="#7e94ab" points="690.15,-57.12 503.85,-57.12 503.85,0 690.15,0 690.15,-57.12"/>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-32.46" font-family="Arial" font-size="13.00">fetch /api</text>
+<text xml:space="preserve" text-anchor="middle" x="597" y="-16.86" font-family="Arial" font-size="13.00">Bearer, JSON ou FormData</text>
+</g>
+<!-- HTTP&#45;&gt;FETCH -->
+<g id="edge13" class="edge">
+<title>HTTP&#45;&gt;FETCH</title>
+<path fill="none" stroke="#5b6775" d="M597,-119.84C597,-103.63 597,-83.07 597,-65.66"/>
+<polygon fill="#5b6775" stroke="#5b6775" points="599.45,-65.91 597,-58.91 594.55,-65.91 599.45,-65.91"/>
+<text xml:space="preserve" text-anchor="middle" x="640.42" y="-85.42" font-family="Arial" font-size="11.00" fill="#334155">invoca / coordena</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="12" fill="#334155"><line x1="26" x2="1264" y1="858" y2="858" stroke="#D7DEE7"/><text x="26" y="883">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="26" y="905">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="26" y="927">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="26" y="949">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text><text x="26" y="993" fill="#526174">c4-codigo-6 · Visão de referência com colaboradores; vistas focadas em apresentacao/c4.md</text></g></svg>

@@ -1,0 +1,33 @@
+---
+title: "Componentes — Frontend Web"
+---
+flowchart LR
+  collaborator(["Colaborador<br/>[Pessoa]<br/>Avalia competências e desenvolve seu plano de capacitação."])
+  ui_af["Área da AF<br/>[Componente · Vue 3 / AfApp.vue]<br/>Apresenta os fluxos AF e o estado da sessão autenticada."]
+  ui_courses["Área de cursos<br/>[Componente · Vue 3 / App.vue]<br/>Apresenta busca, andamento e avaliação dos cursos anteriores."]
+  ui_game["Painel de gamificação<br/>[Componente · Vue 3 / GamificationPanel.vue]<br/>Apresenta ranking, moedas, conquistas e recompensas."]
+  ui_http["Cliente HTTP<br/>[Componente · JavaScript / Fetch / api.js]<br/>Propaga Bearer e trata JSON, multipart e erros HTTP."]
+  web["Web Server<br/>[Container · Nginx]<br/>Entrega os arquivos da SPA e encaminha as chamadas /api ao Core."]
+  subgraph scope["Frontend Web · Container"]
+    ui_af
+    ui_courses
+    ui_game
+    ui_http
+  end
+  collaborator -->|"Usa os fluxos de capacitação [Navegador / UI]"| ui_af
+  ui_af -->|"Renderiza a área anterior para ADMIN [Vue / composição]"| ui_courses
+  ui_courses -->|"Renderiza o painel de progresso [Vue / composição]"| ui_game
+  ui_af -->|"Executa operações autenticadas [JavaScript / chamadas]"| ui_http
+  ui_courses -->|"Consulta e conclui cursos [JavaScript / chamadas]"| ui_http
+  ui_game -->|"Consulta e resgata recompensas [JavaScript / chamadas]"| ui_http
+  ui_http -->|"Chama /api com Bearer [HTTP / JSON ou multipart]"| web
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class collaborator person
+  class ui_af component
+  class ui_courses component
+  class ui_game component
+  class ui_http component
+  class web context
