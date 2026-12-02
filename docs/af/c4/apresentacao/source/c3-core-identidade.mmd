@@ -1,0 +1,20 @@
+---
+title: "Identidade e entrada da API"
+---
+flowchart LR
+  web["Entrada web<br/>[Container · Nginx]<br/>Entrega a SPA e encaminha /api."]
+  ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+  core_auth["Identidade e acesso<br/>[Componente · Spring Filter / PBKDF2]<br/>Autentica a requisição."]
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  subgraph scope["Core · Container"]
+    core_auth
+    core_api
+    core_store
+  end
+  web -->|"Encaminha as requisições AF [HTTP / REST]"| core_auth
+  ai -->|"Solicita ferramentas com sessão delegada [HTTP / REST]"| core_auth
+  core_auth -->|"Valida sessão e recupera identidade [Java / em processo]"| core_store
+  core_auth -->|"Libera a requisição autenticada [Java / em processo]"| core_api
+  core_store -->|"Executa SQL da AF [JDBC / SQL]"| coredb

@@ -1,0 +1,16 @@
+---
+title: "Contexto da FORMA — uma plataforma, dois perfis"
+---
+flowchart TB
+  collaborator(["Colaborador<br/>[Pessoa]<br/>Avalia competências e desenvolve seu plano de capacitação."])
+  administrator(["Administrador de capacitação<br/>[Pessoa]<br/>Utiliza a mesma plataforma com permissões de gestão e treinamento."])
+  forma["FORMA<br/>[Sistema de software]<br/>Uma plataforma de capacitação com cursos, avaliações, recomendações e planos autorizados."]
+  collaborator -->|"Avalia competências, consulta recomendações e autoriza planos"| forma
+  administrator -->|"Gerencia cadastros e documentos e solicita treinamentos"| forma
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class collaborator person
+  class administrator person
+  class forma focus

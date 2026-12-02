@@ -1,0 +1,51 @@
+---
+title: "Componentes — Core: documentos e treinamento"
+---
+flowchart LR
+  web["Web Server<br/>[Container · Nginx]<br/>Entrega os arquivos da SPA e encaminha as chamadas /api ao Core."]
+  ai["AI Orchestrator<br/>[Container · Java 21 / Spring Boot / Spring AI]<br/>Indexa documentos e coordena RAG e orientação por ferramentas autorizadas."]
+  broker["Broker de treinamento<br/>[Container · RabbitMQ]<br/>Mensageria durável de pedidos, resultados, retentativas e falhas."]
+  core_auth["Identidade e acesso<br/>[Componente · Spring Servlet Filter / PBKDF2]<br/>Autentica sessões, aplica papéis e associa identidade à requisição."]
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Valida a entrada HTTP e encaminha os comandos e consultas aos serviços."]
+  core_docs["Gestão documental<br/>[Componente · Java / PDFBox / AfDocumentService]<br/>Valida e extrai texto, persiste documentos e acompanha indexação."]
+  core_training["Pedidos de treinamento<br/>[Componente · Spring Transactions / AfTrainingService]<br/>Grava job e outbox juntos e aplica resultados sem regredir estados."]
+  core_messaging["Mensageria de treinamento<br/>[Componente · Spring AMQP / AfMessaging]<br/>Publica a outbox com confirmação e consome eventos de resultado."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa SQL e serializa os registros das funcionalidades AF."]
+  core_gateways["Clientes de IA e ML<br/>[Componente · Spring RestClient / AfGateways]<br/>Executa chamadas autenticadas com timeouts próprios para ML e geração."]
+  coredb[("Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Persiste cadastros, gamificação, avaliações, documentos, consentimentos, jobs e outbox.")]
+  subgraph scope["Core · Container"]
+    core_auth
+    core_api
+    core_docs
+    core_training
+    core_messaging
+    core_store
+    core_gateways
+  end
+  web -->|"Encaminha upload e operações de treinamento [HTTP / REST]"| core_auth
+  core_auth -->|"Libera usuário e papel autorizados [Java / em processo]"| core_api
+  core_api -->|"Recebe documento ou reindexação [Java / em processo]"| core_docs
+  core_api -->|"Cria e acompanha pedidos [Java / em processo]"| core_training
+  core_docs -->|"Grava texto, metadados e status [Java / em processo]"| core_store
+  core_docs -->|"Solicita indexação do texto [Java / em processo]"| core_gateways
+  core_gateways -->|"Encaminha texto e metadados de acesso [HTTP / JSON]"| ai
+  core_training -->|"Grava job e outbox atomicamente [Java / em processo]"| core_store
+  core_messaging -->|"Lê pendências e confirma entrega [Java / em processo]"| core_store
+  core_messaging -->|"Aplica resultado recebido [Java / em processo]"| core_training
+  core_messaging -.->|"Publica pedidos e escuta resultados [AMQP]"| broker
+  core_store -->|"Executa transações e consultas [JDBC / SQL]"| coredb
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class web context
+  class ai context
+  class broker context
+  class core_auth component
+  class core_api component
+  class core_docs component
+  class core_training component
+  class core_messaging component
+  class core_store component
+  class core_gateways component
+  class coredb context

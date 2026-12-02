@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="978" viewBox="0 0 1180 978" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Publicação da outbox e consumo de resultados</title><desc id="desc">Componente: Mensageria de treinamento · Container: Core. AfMessaging publica com confirmação e encaminha resultados ao serviço de treinamento. RabbitTemplate e CorrelationData são tipos da biblioteca Spring AMQP.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Publicação da outbox e consumo de resultados</text><text x="30" y="94" font-size="15">Componente: Mensageria de treinamento · Container: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(161,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 658)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-658 840.06,-658 840.06,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-172C20,-172 322,-172 322,-172 328,-172 334,-178 334,-184 334,-184 334,-448 334,-448 334,-454 328,-460 322,-460 322,-460 20,-460 20,-460 14,-460 8,-454 8,-448 8,-448 8,-184 8,-184 8,-178 14,-172 20,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="171" y="-441.6" font-family="Arial" font-size="16.00" fill="#175b99">Mensageria de treinamento</text>
+<text xml:space="preserve" text-anchor="middle" x="171" y="-422.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · Core]</text>
+</g>
+<!-- AfMessaging&#45;&gt;AfTrainingService -->
+<g id="edge4" class="edge">
+<title>AfMessaging&#45;&gt;AfTrainingService</title>
+<path fill="none" stroke="#175b99" d="M312,-372.06C329.83,-382.13 342,-389 342,-389 342,-389 436.97,-440.7 524.26,-488.22"/>
+<polygon fill="#175b99" stroke="#175b99" points="522.95,-490.3 530.27,-491.49 525.29,-486 522.95,-490.3"/>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-487.9" font-family="Arial" font-size="14.00" fill="#334155">encaminha evento de</text>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-471.1" font-family="Arial" font-size="14.00" fill="#334155">resultado</text>
+</g>
+<!-- AfMessaging&#45;&gt;AfStore -->
+<g id="edge1" class="edge">
+<title>AfMessaging&#45;&gt;AfStore</title>
+<path fill="none" stroke="#175b99" d="M311.9,-317.02C376.48,-328.1 453.21,-341.28 518.8,-352.54"/>
+<polygon fill="#175b99" stroke="#175b99" points="518.34,-354.94 525.66,-353.71 519.17,-350.11 518.34,-354.94"/>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-366.61" font-family="Arial" font-size="14.00" fill="#334155">consulta pendentes e</text>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-349.81" font-family="Arial" font-size="14.00" fill="#334155">marca entrega</text>
+</g>
+<!-- AfMessaging&#45;&gt;RabbitTemplate -->
+<g id="edge2" class="edge">
+<title>AfMessaging&#45;&gt;RabbitTemplate</title>
+<path fill="none" stroke="#175b99" d="M311.9,-268.98C375.52,-258.06 450.93,-245.12 515.86,-233.97"/>
+<polygon fill="#175b99" stroke="#175b99" points="516.16,-236.4 522.65,-232.8 515.33,-231.57 516.16,-236.4"/>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-267.28" font-family="Arial" font-size="14.00" fill="#334155">publica pedido</text>
+</g>
+<!-- AfMessaging&#45;&gt;CorrelationData -->
+<g id="edge3" class="edge">
+<title>AfMessaging&#45;&gt;CorrelationData</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M312,-213.45C329.83,-203.32 342,-196.4 342,-196.4 342,-196.4 441.16,-153.58 529.96,-115.23"/>
+<polygon fill="#175b99" stroke="#175b99" points="530.85,-117.52 536.31,-112.49 528.91,-113.02 530.85,-117.52"/>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-217.4" font-family="Arial" font-size="14.00" fill="#334155">aguarda confirmacao e</text>
+<text xml:space="preserve" text-anchor="middle" x="413.6" y="-200.6" font-family="Arial" font-size="14.00" fill="#334155">verifica retorno</text>
+</g>
+<!-- AfTrainingService -->
+<g id="node1" class="node">
+<title>AfTrainingService</title>
+<polygon fill="#f0f2f5" stroke="none" points="514.2,-492 514.2,-640 822.06,-640 822.06,-492 514.2,-492"/>
+<text xml:space="preserve" text-anchor="start" x="591.11" y="-612.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfTrainingService</text>
+<text xml:space="preserve" text-anchor="start" x="631.43" y="-600.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="526.2" y="-561" font-family="Arial" font-size="15.00" fill="#334155">+create(user: AfIdentity.User) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="526.2" y="-543" font-family="Arial" font-size="15.00" fill="#334155">~jobs(user: AfIdentity.User) : List</text>
+<text xml:space="preserve" text-anchor="start" x="526.2" y="-525" font-family="Arial" font-size="15.00" fill="#334155">~job(user: AfIdentity.User, id: String) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="526.2" y="-507" font-family="Arial" font-size="15.00" fill="#334155">+result(event: Map) : void</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="514.2,-587 514.2,-587 822.06,-587 822.06,-587 514.2,-587"/>
+<polygon fill="none" stroke="#98a2b3" points="514.2,-492 514.2,-640 822.06,-640 822.06,-492 514.2,-492"/>
+</g>
+<!-- AfMessaging -->
+<g id="node2" class="node">
+<title>AfMessaging</title>
+<polygon fill="#eff5fb" stroke="none" points="30,-194.2 30,-391.8 312,-391.8 312,-194.2 30,-194.2"/>
+<text xml:space="preserve" text-anchor="start" x="114.99" y="-364.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfMessaging</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-321.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;AfStore store</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-303.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;RabbitTemplate rabbit</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-285.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;AfTrainingService training</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-245.2" font-family="Arial" font-size="15.00" fill="#334155">~afQueues() : Declarables</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-227.2" font-family="Arial" font-size="15.00" fill="#334155">+publish() : void</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-209.2" font-family="Arial" font-size="15.00" fill="#334155">+result(message: Message) : void</text>
+<polygon fill="#175b99" stroke="#175b99" points="30,-347.2 30,-347.2 312,-347.2 312,-347.2 30,-347.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="30,-271.2 30,-271.2 312,-271.2 312,-271.2 30,-271.2"/>
+<polygon fill="none" stroke="#175b99" points="30,-194.2 30,-391.8 312,-391.8 312,-194.2 30,-194.2"/>
+</g>
+<!-- AfStore -->
+<g id="node3" class="node">
+<title>AfStore</title>
+<polygon fill="#f0f2f5" stroke="none" points="527.13,-304 527.13,-452 809.13,-452 809.13,-304 527.13,-304"/>
+<text xml:space="preserve" text-anchor="start" x="635.63" y="-424.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfStore</text>
+<text xml:space="preserve" text-anchor="start" x="631.43" y="-412.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="539.13" y="-373" font-family="Arial" font-size="15.00" fill="#334155">+jdbc() : JdbcTemplate</text>
+<text xml:space="preserve" text-anchor="start" x="539.13" y="-355" font-family="Arial" font-size="15.00" fill="#334155">+list(sql, args) : List</text>
+<text xml:space="preserve" text-anchor="start" x="539.13" y="-337" font-family="Arial" font-size="15.00" fill="#334155">+encode(value) : String</text>
+<text xml:space="preserve" text-anchor="start" x="539.13" y="-319" font-family="Arial" font-size="15.00" fill="#334155">+decode(value) : Map</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="527.13,-399 527.13,-399 809.13,-399 809.13,-399 527.13,-399"/>
+<polygon fill="none" stroke="#98a2b3" points="527.13,-304 527.13,-452 809.13,-452 809.13,-304 527.13,-304"/>
+</g>
+<!-- RabbitTemplate -->
+<g id="node4" class="node">
+<title>RabbitTemplate</title>
+<polygon fill="#f0f2f5" stroke="none" points="523.76,-152 523.76,-264 812.51,-264 812.51,-152 523.76,-152"/>
+<text xml:space="preserve" text-anchor="start" x="600.62" y="-236.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">RabbitTemplate</text>
+<text xml:space="preserve" text-anchor="start" x="602.75" y="-224.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;biblioteca, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="535.76" y="-185" font-family="Arial" font-size="15.00" fill="#334155">+send(exchange, routingKey, message,</text>
+<text xml:space="preserve" text-anchor="start" x="535.76" y="-167" font-family="Arial" font-size="15.00" fill="#334155">correlation) : void</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="523.76,-211 523.76,-211 812.51,-211 812.51,-211 523.76,-211"/>
+<polygon fill="none" stroke="#98a2b3" points="523.76,-152 523.76,-264 812.51,-264 812.51,-152 523.76,-152"/>
+</g>
+<!-- CorrelationData -->
+<g id="node5" class="node">
+<title>CorrelationData</title>
+<polygon fill="#f0f2f5" stroke="none" points="527.13,0 527.13,-112 809.13,-112 809.13,0 527.13,0"/>
+<text xml:space="preserve" text-anchor="start" x="600.62" y="-84.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">CorrelationData</text>
+<text xml:space="preserve" text-anchor="start" x="602.75" y="-72.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;biblioteca, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="539.13" y="-33" font-family="Arial" font-size="15.00" fill="#334155">+getFuture() : CompletableFuture</text>
+<text xml:space="preserve" text-anchor="start" x="539.13" y="-15" font-family="Arial" font-size="15.00" fill="#334155">+getReturned() : ReturnedMessage</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="527.13,-59 527.13,-59 809.13,-59 809.13,-59 527.13,-59"/>
+<polygon fill="none" stroke="#98a2b3" points="527.13,0 527.13,-112 809.13,-112 809.13,0 527.13,0"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="826" y2="826" stroke="#D8E0E8"/><text x="30" y="849">AfMessaging publica com confirmação e encaminha resultados ao serviço de treinamento. RabbitTemplate e CorrelationData são tipos da biblioteca</text><text x="30" y="868">Spring AMQP.</text><text x="30" y="890">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="911">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="932">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="953">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

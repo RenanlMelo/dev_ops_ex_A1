@@ -1,0 +1,27 @@
+---
+title: "Avaliação, catálogo e classificação"
+---
+flowchart LR
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+  core_learning["Avaliação de competências<br/>[Componente · Java / AfLearningService]<br/>Consulta scores e classifica."]
+  courses["Catálogo e cursos<br/>[Componente · Java / JPA]<br/>Fornece cursos e seus IDs."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+  core_gateways["Cliente de ML<br/>[Componente · RestClient / AfGateways]<br/>Encaminha os scores."]
+  ml["ML API<br/>[Container · FastAPI / scikit-learn]<br/>Classifica competências."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  core_consents["Consentimento<br/>[Componente · Java / AfLearningConsentService]<br/>Autoriza o uso do recurso."]
+  subgraph scope["Core · Container"]
+    core_api
+    core_learning
+    courses
+    core_store
+    core_gateways
+    core_consents
+  end
+  core_api -->|"Encaminha avaliação e classificação [Java / em processo]"| core_learning
+  core_learning -->|"Lê cursos disponíveis [Java / CourseCatalog]"| courses
+  core_learning -->|"Persiste e consulta avaliações [Java / em processo]"| core_store
+  core_learning -->|"Autoriza leitura delegada [Java / em processo]"| core_consents
+  core_learning -->|"Solicita classificação ou recomendação [Java / em processo]"| core_gateways
+  core_store -->|"Executa SQL da AF [JDBC / SQL]"| coredb
+  core_gateways -->|"Envia scores sem dados pessoais [HTTP / JSON]"| ml

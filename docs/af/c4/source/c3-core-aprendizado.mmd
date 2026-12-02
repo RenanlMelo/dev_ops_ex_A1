@@ -1,0 +1,68 @@
+---
+title: "Componentes — Core: avaliação e consentimento"
+---
+flowchart LR
+  web["Web Server<br/>[Container · Nginx]<br/>Entrega os arquivos da SPA e encaminha as chamadas /api ao Core."]
+  ai["AI Orchestrator<br/>[Container · Java 21 / Spring Boot / Spring AI]<br/>Indexa documentos e coordena RAG e orientação por ferramentas autorizadas."]
+  ml["ML API<br/>[Container · Python / FastAPI / scikit-learn]<br/>Classifica competências usando a versão ativa do modelo em memória."]
+  core_auth["Identidade e acesso<br/>[Componente · Spring Servlet Filter / PBKDF2]<br/>Autentica sessões, aplica papéis e associa identidade à requisição."]
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Valida a entrada HTTP e encaminha os comandos e consultas aos serviços."]
+  core_learning["Avaliação de competências<br/>[Componente · Java / AfLearningService]<br/>Calcula scores, classifica e autoriza leituras delegadas com a política de Aprendizagem."]
+  core_agents["Coordenação do agente<br/>[Componente · Java / AfAgentService]<br/>Encaminha orientação e ferramentas aos responsáveis de Aprendizagem, sem acessar tabelas."]
+  core_consents["Autorização de Aprendizagem<br/>[Componente · Java / AfLearningConsentService]<br/>Concede e revoga consentimento e verifica proprietário, prazo e escopo, com auditoria."]
+  core_plans["Planos de Aprendizagem<br/>[Componente · Java / AfStudyPlanService]<br/>Autoriza gravação, valida catálogo e persiste e consulta os planos próprios."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa SQL e serializa os registros das funcionalidades AF."]
+  core_gateways["Clientes de IA e ML<br/>[Componente · Spring RestClient / AfGateways]<br/>Executa chamadas autenticadas com timeouts próprios para ML e geração."]
+  courses["Catálogo e cursos<br/>[Componente · Java / Spring Data JPA]<br/>Mantém cursos e fornece catálogo por contratos públicos Java."]
+  coredb[("Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Persiste cadastros, gamificação, avaliações, documentos, consentimentos, jobs e outbox.")]
+  subgraph scope["Core · Container"]
+    core_auth
+    core_api
+    core_learning
+    core_agents
+    core_consents
+    core_plans
+    core_store
+    core_gateways
+    courses
+  end
+  web -->|"Encaminha as requisições AF [HTTP / REST]"| core_auth
+  ai -->|"Solicita ferramentas com sessão delegada [HTTP / REST]"| core_auth
+  core_auth -->|"Valida sessão e recupera identidade [Java / em processo]"| core_store
+  core_auth -->|"Libera a requisição autenticada [Java / em processo]"| core_api
+  core_api -->|"Encaminha avaliação e classificação [Java / em processo]"| core_learning
+  core_api -->|"Encaminha orientação e ferramentas [Java / em processo]"| core_agents
+  core_api -->|"Concede ou revoga consentimento e consulta auditoria [Java / em processo]"| core_consents
+  core_api -->|"Consulta planos próprios [Java / em processo]"| core_plans
+  core_agents -->|"Solicita leitura delegada [Java / em processo]"| core_learning
+  core_agents -->|"Solicita gravação autorizada [Java / em processo]"| core_plans
+  core_agents -->|"Valida consentimento antes de orientar [Java / em processo]"| core_consents
+  core_learning -->|"Lê cursos disponíveis [Java / CourseCatalog]"| courses
+  core_learning -->|"Persiste e consulta avaliações [Java / em processo]"| core_store
+  core_learning -->|"Autoriza leitura delegada [Java / em processo]"| core_consents
+  core_plans -->|"Autoriza cada gravação e audita [Java / em processo]"| core_consents
+  core_plans -->|"Valida IDs e obtém nomes oficiais [Java / CourseCatalog]"| courses
+  core_plans -->|"Persiste e consulta planos próprios [Java / em processo]"| core_store
+  core_consents -->|"Verifica consentimento e persiste auditoria [Java / em processo]"| core_store
+  core_learning -->|"Solicita classificação ou recomendação [Java / em processo]"| core_gateways
+  core_agents -->|"Solicita orientação autorizada [Java / em processo]"| core_gateways
+  core_store -->|"Executa SQL da AF [JDBC / SQL]"| coredb
+  core_gateways -->|"Envia scores sem dados pessoais [HTTP / JSON]"| ml
+  core_gateways -->|"Envia contexto autorizado [HTTP / JSON]"| ai
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class web context
+  class ai context
+  class ml context
+  class core_auth component
+  class core_api component
+  class core_learning component
+  class core_agents component
+  class core_consents component
+  class core_plans component
+  class core_store component
+  class core_gateways component
+  class courses component
+  class coredb context

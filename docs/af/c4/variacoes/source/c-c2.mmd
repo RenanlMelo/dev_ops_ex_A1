@@ -1,0 +1,23 @@
+---
+title: "Somente o caminho da classificação"
+---
+flowchart LR
+    spa["Frontend Web<br/>[Container · Vue 3]<br/>Interface de capacitação."]
+    web["Entrada web<br/>[Container · Nginx]<br/>Entrega a SPA e encaminha /api."]
+    core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+    ml["ML API<br/>[Container · FastAPI / scikit-learn]<br/>Classifica competências."]
+    coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+    models["Registry de ML<br/>[Container de dados · SQLite / joblib]<br/>Versão ativa e artefatos."]
+    subgraph scope["Sistema FORMA · containers usados neste fluxo"]
+        spa
+        web
+        core
+        ml
+        coredb
+        models
+    end
+    spa -->|"Solicita [HTTP]"| web
+    web -->|"Encaminha [REST]"| core
+    core -->|"Envia scores [REST]"| ml
+    core -->|"Consulta avaliação [SQL]"| coredb
+    ml -->|"Lê versão ativa [Arquivos / SQLite]"| models

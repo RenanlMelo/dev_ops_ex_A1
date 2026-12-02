@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1750" height="2205" viewBox="0 0 1750 2205" role="img" aria-labelledby="title desc">
+<title id="title">Componentes — Core: avaliação e consentimento</title><desc id="desc">Escopo: Core. Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados. Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#17324D"><text x="26" y="25" font-size="11" letter-spacing="2">FORMA / ARQUITETURA DE SOFTWARE</text><text x="26" y="58" font-size="24" font-weight="bold">Componentes — Core: avaliação e consentimento</text><text x="26" y="85" font-size="13">Escopo: Core · Implementado · revisão 2026-12-01 · v1.2</text></g>
+<g transform="translate(0,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1968.81)">
+<title>c3_core_aprendizado</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-1968.81 1731.52,-1968.81 1731.52,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#8591a0" stroke-dasharray="5,2" d="M262.76,-264.73C262.76,-264.73 1450.76,-264.73 1450.76,-264.73 1456.76,-264.73 1462.76,-270.73 1462.76,-276.73 1462.76,-276.73 1462.76,-1716.77 1462.76,-1716.77 1462.76,-1722.77 1456.76,-1728.77 1450.76,-1728.77 1450.76,-1728.77 262.76,-1728.77 262.76,-1728.77 256.76,-1728.77 250.76,-1722.77 250.76,-1716.77 250.76,-1716.77 250.76,-276.73 250.76,-276.73 250.76,-270.73 256.76,-264.73 262.76,-264.73"/>
+<text xml:space="preserve" text-anchor="middle" x="319.68" y="-1710.37" font-family="Arial" font-size="16.00" fill="#364152">Core · Container</text>
+</g>
+<!-- web&#45;&gt;core_auth -->
+<g id="edge1" class="edge">
+<title>web&#45;&gt;core_auth</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M553.76,-1803.13C553.76,-1766.82 553.76,-1722.8 553.76,-1685.38"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="556.21,-1685.67 553.76,-1678.67 551.31,-1685.67 556.21,-1685.67"/>
+<text xml:space="preserve" text-anchor="middle" x="618.26" y="-1766.47" font-family="Arial" font-size="11.00" fill="#334155">Encaminha as requisições</text>
+<text xml:space="preserve" text-anchor="middle" x="618.26" y="-1753.27" font-family="Arial" font-size="11.00" fill="#334155">AF</text>
+<text xml:space="preserve" text-anchor="middle" x="618.26" y="-1740.07" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- ai&#45;&gt;core_auth -->
+<g id="edge2" class="edge">
+<title>ai&#45;&gt;core_auth</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M113.41,-444.2C113.99,-515.93 114.76,-610.09 114.76,-610.09 114.76,-1362.81 114.76,-1362.81 114.76,-1362.81 114.76,-1362.81 303.43,-1465.54 433.4,-1536.31"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="431.93,-1538.3 439.24,-1539.5 434.27,-1534 431.93,-1538.3"/>
+<text xml:space="preserve" text-anchor="middle" x="175.28" y="-989.15" font-family="Arial" font-size="11.00" fill="#334155">Solicita ferramentas com</text>
+<text xml:space="preserve" text-anchor="middle" x="175.28" y="-975.95" font-family="Arial" font-size="11.00" fill="#334155">sessão delegada</text>
+<text xml:space="preserve" text-anchor="middle" x="175.28" y="-962.75" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- core_auth&#45;&gt;core_api -->
+<g id="edge4" class="edge">
+<title>core_auth&#45;&gt;core_api</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M553.76,-1528.83C553.76,-1502.08 553.76,-1471.65 553.76,-1444.21"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="556.21,-1444.46 553.76,-1437.46 551.31,-1444.46 556.21,-1444.46"/>
+<text xml:space="preserve" text-anchor="middle" x="604.5" y="-1492.23" font-family="Arial" font-size="11.00" fill="#334155">Libera a requisição</text>
+<text xml:space="preserve" text-anchor="middle" x="604.5" y="-1479.03" font-family="Arial" font-size="11.00" fill="#334155">autenticada</text>
+<text xml:space="preserve" text-anchor="middle" x="604.5" y="-1465.83" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_auth&#45;&gt;core_store -->
+<g id="edge3" class="edge">
+<title>core_auth&#45;&gt;core_store</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M640.03,-1528.79C778.45,-1411.56 1034.76,-1194.49 1034.76,-1194.49 1034.76,-1194.49 1329.76,-925.85 1329.76,-925.85 1329.76,-925.85 1419.76,-684.81 1419.76,-684.81 1419.76,-684.81 1419.76,-537.37 1419.76,-537.37 1419.76,-537.37 1117.05,-449.98 942.02,-399.45"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="942.78,-397.13 935.38,-397.54 941.42,-401.83 942.78,-397.13"/>
+<text xml:space="preserve" text-anchor="middle" x="1361.14" y="-989.15" font-family="Arial" font-size="11.00" fill="#334155">Valida sessão e recupera</text>
+<text xml:space="preserve" text-anchor="middle" x="1361.14" y="-975.95" font-family="Arial" font-size="11.00" fill="#334155">identidade</text>
+<text xml:space="preserve" text-anchor="middle" x="1361.14" y="-962.75" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_api&#45;&gt;core_learning -->
+<g id="edge5" class="edge">
+<title>core_api&#45;&gt;core_learning</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M578.76,-1287.86C594.08,-1243.17 610.76,-1194.49 610.76,-1194.49 610.76,-1194.49 662.41,-1032.65 662.41,-1032.65 662.41,-1032.65 742.1,-979.34 814.62,-930.83"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="815.77,-933 820.23,-927.07 813.05,-928.93 815.77,-933"/>
+<text xml:space="preserve" text-anchor="middle" x="719.59" y="-1123.47" font-family="Arial" font-size="11.00" fill="#334155">Encaminha avaliação e</text>
+<text xml:space="preserve" text-anchor="middle" x="719.59" y="-1110.27" font-family="Arial" font-size="11.00" fill="#334155">classificação</text>
+<text xml:space="preserve" text-anchor="middle" x="719.59" y="-1097.07" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_api&#45;&gt;core_agents -->
+<g id="edge6" class="edge">
+<title>core_api&#45;&gt;core_agents</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M658.42,-1287.6C698.44,-1259.6 744.4,-1227.45 785.74,-1198.53"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="786.91,-1200.7 791.24,-1194.68 784.1,-1196.69 786.91,-1200.7"/>
+<text xml:space="preserve" text-anchor="middle" x="810.45" y="-1251.19" font-family="Arial" font-size="11.00" fill="#334155">Encaminha orientação e</text>
+<text xml:space="preserve" text-anchor="middle" x="810.45" y="-1237.99" font-family="Arial" font-size="11.00" fill="#334155">ferramentas</text>
+<text xml:space="preserve" text-anchor="middle" x="810.45" y="-1224.79" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_api&#45;&gt;core_consents -->
+<g id="edge7" class="edge">
+<title>core_api&#45;&gt;core_consents</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M505.27,-1287.55C495.3,-1272.48 487.76,-1261.09 487.76,-1261.09 487.76,-1261.09 335.02,-1005.65 335.02,-1005.65 335.02,-1005.65 331.76,-925.85 331.76,-925.85 331.76,-925.85 331.76,-778.41 331.76,-778.41 331.76,-778.41 427.76,-711.81 427.76,-711.81 427.76,-711.81 443.38,-702.54 465.09,-689.65"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="466.14,-691.88 470.91,-686.2 463.64,-687.66 466.14,-691.88"/>
+<text xml:space="preserve" text-anchor="middle" x="397.39" y="-995.75" font-family="Arial" font-size="11.00" fill="#334155">Concede ou revoga</text>
+<text xml:space="preserve" text-anchor="middle" x="397.39" y="-982.55" font-family="Arial" font-size="11.00" fill="#334155">consentimento e consulta</text>
+<text xml:space="preserve" text-anchor="middle" x="397.39" y="-969.35" font-family="Arial" font-size="11.00" fill="#334155">auditoria</text>
+<text xml:space="preserve" text-anchor="middle" x="397.39" y="-956.15" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_api&#45;&gt;core_plans -->
+<g id="edge8" class="edge">
+<title>core_api&#45;&gt;core_plans</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M523.64,-1287.86C505.18,-1243.17 485.08,-1194.49 485.08,-1194.49 485.08,-1194.49 473.77,-1035.72 466.57,-934.73"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="469.04,-934.83 466.1,-928.02 464.15,-935.18 469.04,-934.83"/>
+<text xml:space="preserve" text-anchor="middle" x="545.92" y="-1116.87" font-family="Arial" font-size="11.00" fill="#334155">Consulta planos próprios</text>
+<text xml:space="preserve" text-anchor="middle" x="545.92" y="-1103.67" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_learning&#45;&gt;core_consents -->
+<g id="edge14" class="edge">
+<title>core_learning&#45;&gt;core_consents</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M813.31,-794.19C794.33,-784.99 780.76,-778.41 780.76,-778.41 780.76,-778.41 605.07,-751.41 605.07,-751.41 605.07,-751.41 603.23,-723.87 601.18,-693.27"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="603.65,-693.5 600.74,-686.68 598.76,-693.82 603.65,-693.5"/>
+<text xml:space="preserve" text-anchor="middle" x="665.91" y="-734.91" font-family="Arial" font-size="11.00" fill="#334155">Autoriza leitura delegada</text>
+<text xml:space="preserve" text-anchor="middle" x="665.91" y="-721.71" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_learning&#45;&gt;core_store -->
+<g id="edge13" class="edge">
+<title>core_learning&#45;&gt;core_store</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1000.55,-777.87C1014.91,-762.8 1025.76,-751.41 1025.76,-751.41 1025.76,-751.41 1025.76,-711.81 1025.76,-711.81 1025.76,-711.81 996.76,-537.37 996.76,-537.37 996.76,-537.37 947.48,-488.96 901.08,-443.36"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="903.04,-441.86 896.33,-438.7 899.61,-445.35 903.04,-441.86"/>
+<text xml:space="preserve" text-anchor="middle" x="1071.79" y="-620.99" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta</text>
+<text xml:space="preserve" text-anchor="middle" x="1071.79" y="-607.79" font-family="Arial" font-size="11.00" fill="#334155">avaliações</text>
+<text xml:space="preserve" text-anchor="middle" x="1071.79" y="-594.59" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_learning&#45;&gt;core_gateways -->
+<g id="edge19" class="edge">
+<title>core_learning&#45;&gt;core_gateways</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1031.13,-778C1077.3,-744.37 1121.99,-711.81 1121.99,-711.81 1121.99,-711.81 1143.04,-699.37 1170.28,-683.28"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1171.5,-685.4 1176.28,-679.73 1169.01,-681.18 1171.5,-685.4"/>
+<text xml:space="preserve" text-anchor="middle" x="1180.37" y="-741.51" font-family="Arial" font-size="11.00" fill="#334155">Solicita classificação ou</text>
+<text xml:space="preserve" text-anchor="middle" x="1180.37" y="-728.31" font-family="Arial" font-size="11.00" fill="#334155">recomendação</text>
+<text xml:space="preserve" text-anchor="middle" x="1180.37" y="-715.11" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_learning&#45;&gt;courses -->
+<g id="edge12" class="edge">
+<title>core_learning&#45;&gt;courses</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M912.96,-778.21C904.74,-744.5 896.76,-711.81 896.76,-711.81 896.76,-711.81 893.55,-700.78 889.27,-686.05"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="891.71,-685.69 887.41,-679.65 887.01,-687.05 891.71,-685.69"/>
+<text xml:space="preserve" text-anchor="middle" x="961.82" y="-734.91" font-family="Arial" font-size="11.00" fill="#334155">Lê cursos disponíveis</text>
+<text xml:space="preserve" text-anchor="middle" x="961.82" y="-721.71" font-family="Arial" font-size="11.00" fill="#334155">[Java / CourseCatalog]</text>
+</g>
+<!-- core_agents&#45;&gt;core_learning -->
+<g id="edge9" class="edge">
+<title>core_agents&#45;&gt;core_learning</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M913.5,-1032.26C916.5,-1001.11 919.93,-965.5 922.94,-934.27"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="925.34,-934.87 923.58,-927.67 920.47,-934.4 925.34,-934.87"/>
+<text xml:space="preserve" text-anchor="middle" x="978.9" y="-982.55" font-family="Arial" font-size="11.00" fill="#334155">Solicita leitura delegada</text>
+<text xml:space="preserve" text-anchor="middle" x="978.9" y="-969.35" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_agents&#45;&gt;core_consents -->
+<g id="edge11" class="edge">
+<title>core_agents&#45;&gt;core_consents</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M801.23,-1032.3C735.33,-981.69 662.62,-925.85 662.62,-925.85 662.62,-925.85 594.76,-751.41 594.76,-751.41 594.76,-751.41 594.76,-711.81 594.76,-711.81 594.76,-711.81 594.83,-704.44 594.94,-693.7"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="597.39,-694.04 595.01,-687.01 592.49,-693.99 597.39,-694.04"/>
+<text xml:space="preserve" text-anchor="middle" x="730.19" y="-862.03" font-family="Arial" font-size="11.00" fill="#334155">Valida consentimento antes</text>
+<text xml:space="preserve" text-anchor="middle" x="730.19" y="-848.83" font-family="Arial" font-size="11.00" fill="#334155">de orientar</text>
+<text xml:space="preserve" text-anchor="middle" x="730.19" y="-835.63" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_agents&#45;&gt;core_plans -->
+<g id="edge10" class="edge">
+<title>core_agents&#45;&gt;core_plans</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M792.62,-1046.57C778.43,-1038.29 768.76,-1032.65 768.76,-1032.65 768.76,-1032.65 527.27,-1005.65 527.27,-1005.65 527.27,-1005.65 511.98,-970.57 496.05,-934.06"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="498.36,-933.23 493.32,-927.79 493.87,-935.18 498.36,-933.23"/>
+<text xml:space="preserve" text-anchor="middle" x="578.02" y="-989.15" font-family="Arial" font-size="11.00" fill="#334155">Solicita gravação</text>
+<text xml:space="preserve" text-anchor="middle" x="578.02" y="-975.95" font-family="Arial" font-size="11.00" fill="#334155">autorizada</text>
+<text xml:space="preserve" text-anchor="middle" x="578.02" y="-962.75" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_agents&#45;&gt;core_gateways -->
+<g id="edge20" class="edge">
+<title>core_agents&#45;&gt;core_gateways</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1010.79,-1032.35C1030.87,-1017.03 1045.76,-1005.65 1045.76,-1005.65 1045.76,-1005.65 1242.76,-751.41 1242.76,-751.41 1242.76,-751.41 1252.33,-723.63 1262.93,-692.88"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1265.13,-694 1265.09,-686.59 1260.5,-692.41 1265.13,-694"/>
+<text xml:space="preserve" text-anchor="middle" x="1270.87" y="-862.03" font-family="Arial" font-size="11.00" fill="#334155">Solicita orientação</text>
+<text xml:space="preserve" text-anchor="middle" x="1270.87" y="-848.83" font-family="Arial" font-size="11.00" fill="#334155">autorizada</text>
+<text xml:space="preserve" text-anchor="middle" x="1270.87" y="-835.63" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_consents&#45;&gt;core_store -->
+<g id="edge18" class="edge">
+<title>core_consents&#45;&gt;core_store</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M662.66,-537.05C689.51,-507.74 720.53,-473.88 747.94,-443.95"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="749.68,-445.67 752.61,-438.86 746.07,-442.36 749.68,-445.67"/>
+<text xml:space="preserve" text-anchor="middle" x="781.96" y="-500.47" font-family="Arial" font-size="11.00" fill="#334155">Verifica consentimento e</text>
+<text xml:space="preserve" text-anchor="middle" x="781.96" y="-487.27" font-family="Arial" font-size="11.00" fill="#334155">persiste auditoria</text>
+<text xml:space="preserve" text-anchor="middle" x="781.96" y="-474.07" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_plans&#45;&gt;core_consents -->
+<g id="edge15" class="edge">
+<title>core_plans&#45;&gt;core_consents</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M442.14,-777.87C438.3,-762.8 435.41,-751.41 435.41,-751.41 435.41,-751.41 435.41,-711.81 435.41,-711.81 435.41,-711.81 450.19,-702.62 470.77,-689.82"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="471.9,-692.01 476.55,-686.23 469.31,-687.84 471.9,-692.01"/>
+<text xml:space="preserve" text-anchor="middle" x="498.08" y="-741.51" font-family="Arial" font-size="11.00" fill="#334155">Autoriza cada gravação e</text>
+<text xml:space="preserve" text-anchor="middle" x="498.08" y="-728.31" font-family="Arial" font-size="11.00" fill="#334155">audita</text>
+<text xml:space="preserve" text-anchor="middle" x="498.08" y="-715.11" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_plans&#45;&gt;core_store -->
+<g id="edge17" class="edge">
+<title>core_plans&#45;&gt;core_store</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M400.93,-778.18C364.28,-733.49 324.35,-684.81 324.35,-684.81 324.35,-684.81 324.35,-537.37 324.35,-537.37 324.35,-537.37 552.74,-457.81 699.69,-406.62"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="700.12,-409.07 705.92,-404.45 698.51,-404.44 700.12,-409.07"/>
+<text xml:space="preserve" text-anchor="middle" x="388.56" y="-620.99" font-family="Arial" font-size="11.00" fill="#334155">Persiste e consulta planos</text>
+<text xml:space="preserve" text-anchor="middle" x="388.56" y="-607.79" font-family="Arial" font-size="11.00" fill="#334155">próprios</text>
+<text xml:space="preserve" text-anchor="middle" x="388.56" y="-594.59" font-family="Arial" font-size="11.00" fill="#334155">[Java / em processo]</text>
+</g>
+<!-- core_plans&#45;&gt;courses -->
+<g id="edge16" class="edge">
+<title>core_plans&#45;&gt;courses</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M573.9,-791.08C588.09,-783.54 597.76,-778.41 597.76,-778.41 597.76,-778.41 730.76,-751.41 730.76,-751.41 730.76,-751.41 759.76,-711.81 759.76,-711.81 759.76,-711.81 773.06,-699.53 790.33,-683.58"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="791.62,-685.73 795.1,-679.18 788.29,-682.13 791.62,-685.73"/>
+<text xml:space="preserve" text-anchor="middle" x="824.26" y="-741.51" font-family="Arial" font-size="11.00" fill="#334155">Valida IDs e obtém nomes</text>
+<text xml:space="preserve" text-anchor="middle" x="824.26" y="-728.31" font-family="Arial" font-size="11.00" fill="#334155">oficiais</text>
+<text xml:space="preserve" text-anchor="middle" x="824.26" y="-715.11" font-family="Arial" font-size="11.00" fill="#334155">[Java / CourseCatalog]</text>
+</g>
+<!-- core_store&#45;&gt;coredb -->
+<g id="edge21" class="edge">
+<title>core_store&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M820.76,-289.31C820.76,-265.18 820.76,-237.79 820.76,-211.56"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="823.21,-211.76 820.76,-204.76 818.31,-211.76 823.21,-211.76"/>
+<text xml:space="preserve" text-anchor="middle" x="869.37" y="-246.23" font-family="Arial" font-size="11.00" fill="#334155">Executa SQL da AF</text>
+<text xml:space="preserve" text-anchor="middle" x="869.37" y="-233.03" font-family="Arial" font-size="11.00" fill="#334155">[JDBC / SQL]</text>
+</g>
+<!-- core_gateways&#45;&gt;ai -->
+<g id="edge23" class="edge">
+<title>core_gateways&#45;&gt;ai</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1177.62,-550.04C1163.43,-542.5 1153.76,-537.37 1153.76,-537.37 1153.76,-537.37 553.18,-510.37 553.18,-510.37 553.18,-510.37 242.76,-443.77 242.76,-443.77 242.76,-443.77 239.22,-441.61 233.32,-438.01"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="234.7,-435.98 227.45,-434.43 232.15,-440.17 234.7,-435.98"/>
+<text xml:space="preserve" text-anchor="middle" x="616.47" y="-493.87" font-family="Arial" font-size="11.00" fill="#334155">Envia contexto autorizado</text>
+<text xml:space="preserve" text-anchor="middle" x="616.47" y="-480.67" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / JSON]</text>
+</g>
+<!-- core_gateways&#45;&gt;ml -->
+<g id="edge22" class="edge">
+<title>core_gateways&#45;&gt;ml</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1382.93,-537.05C1420.39,-507.38 1463.73,-473.03 1501.85,-442.83"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1503.14,-444.93 1507.1,-438.66 1500.1,-441.09 1503.14,-444.93"/>
+<text xml:space="preserve" text-anchor="middle" x="1524.24" y="-500.47" font-family="Arial" font-size="11.00" fill="#334155">Envia scores sem dados</text>
+<text xml:space="preserve" text-anchor="middle" x="1524.24" y="-487.27" font-family="Arial" font-size="11.00" fill="#334155">pessoais</text>
+<text xml:space="preserve" text-anchor="middle" x="1524.24" y="-474.07" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / JSON]</text>
+</g>
+<!-- web -->
+<g id="node1" class="node">
+<title>web</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="666.52,-1950.81 441,-1950.81 441,-1803.37 666.52,-1803.37 666.52,-1950.81"/>
+<text xml:space="preserve" text-anchor="start" x="509.74" y="-1926.09" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Web Server</text>
+<text xml:space="preserve" text-anchor="start" x="526.86" y="-1897.29" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="539.7" y="-1872.09" font-family="Arial" font-size="11.00" fill="#17324d">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="473.38" y="-1845.89" font-family="Arial" font-size="12.00" fill="#17324d">Entrega os arquivos da SPA e</text>
+<text xml:space="preserve" text-anchor="start" x="467.37" y="-1831.49" font-family="Arial" font-size="12.00" fill="#17324d">encaminha as chamadas /api ao</text>
+<text xml:space="preserve" text-anchor="start" x="539.09" y="-1817.09" font-family="Arial" font-size="12.00" fill="#17324d">Core.</text>
+</g>
+<!-- ai -->
+<g id="node2" class="node">
+<title>ai</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="225.52,-443.77 0,-443.77 0,-283.13 225.52,-283.13 225.52,-443.77"/>
+<text xml:space="preserve" text-anchor="start" x="54.08" y="-419.05" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">AI Orchestrator</text>
+<text xml:space="preserve" text-anchor="start" x="85.86" y="-390.25" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="39.69" y="-365.05" font-family="Arial" font-size="11.00" fill="#17324d">Java 21 / Spring Boot / Spring</text>
+<text xml:space="preserve" text-anchor="start" x="107.56" y="-351.85" font-family="Arial" font-size="11.00" fill="#17324d">AI</text>
+<text xml:space="preserve" text-anchor="start" x="14.03" y="-325.65" font-family="Arial" font-size="12.00" fill="#17324d">Indexa documentos e coordena RAG</text>
+<text xml:space="preserve" text-anchor="start" x="35.39" y="-311.25" font-family="Arial" font-size="12.00" fill="#17324d">e orientação por ferramentas</text>
+<text xml:space="preserve" text-anchor="start" x="80.07" y="-296.85" font-family="Arial" font-size="12.00" fill="#17324d">autorizadas.</text>
+</g>
+<!-- ml -->
+<g id="node3" class="node">
+<title>ml</title>
+<polygon fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" points="1713.52,-437.17 1488,-437.17 1488,-289.73 1713.52,-289.73 1713.52,-437.17"/>
+<text xml:space="preserve" text-anchor="start" x="1573.65" y="-412.45" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">ML API</text>
+<text xml:space="preserve" text-anchor="start" x="1573.86" y="-383.65" font-family="Arial" font-size="11.00" fill="#17324d">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1528.62" y="-358.45" font-family="Arial" font-size="11.00" fill="#17324d">Python / FastAPI / scikit&#45;learn</text>
+<text xml:space="preserve" text-anchor="start" x="1510.05" y="-332.25" font-family="Arial" font-size="12.00" fill="#17324d">Classifica competências usando a</text>
+<text xml:space="preserve" text-anchor="start" x="1528.72" y="-317.85" font-family="Arial" font-size="12.00" fill="#17324d">versão ativa do modelo em</text>
+<text xml:space="preserve" text-anchor="start" x="1575.76" y="-303.45" font-family="Arial" font-size="12.00" fill="#17324d">memória.</text>
+</g>
+<!-- core_auth -->
+<g id="node4" class="node">
+<title>core_auth</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="666.52,-1676.57 441,-1676.57 441,-1529.13 666.52,-1529.13 666.52,-1676.57"/>
+<text xml:space="preserve" text-anchor="start" x="477.73" y="-1651.85" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Identidade e acesso</text>
+<text xml:space="preserve" text-anchor="start" x="519.21" y="-1623.05" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="479.49" y="-1597.85" font-family="Arial" font-size="11.00" fill="#17324d">Spring Servlet Filter / PBKDF2</text>
+<text xml:space="preserve" text-anchor="start" x="466.71" y="-1571.65" font-family="Arial" font-size="12.00" fill="#17324d">Autentica sessões, aplica papéis</text>
+<text xml:space="preserve" text-anchor="start" x="494.05" y="-1557.25" font-family="Arial" font-size="12.00" fill="#17324d">e associa identidade à</text>
+<text xml:space="preserve" text-anchor="start" x="524.41" y="-1542.85" font-family="Arial" font-size="12.00" fill="#17324d">requisição.</text>
+</g>
+<!-- core_api -->
+<g id="node5" class="node">
+<title>core_api</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="666.52,-1435.53 441,-1435.53 441,-1288.09 666.52,-1288.09 666.52,-1435.53"/>
+<text xml:space="preserve" text-anchor="start" x="515.98" y="-1410.81" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">API da AF</text>
+<text xml:space="preserve" text-anchor="start" x="519.21" y="-1382.01" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="490.49" y="-1356.81" font-family="Arial" font-size="11.00" fill="#17324d">Spring MVC / AfController</text>
+<text xml:space="preserve" text-anchor="start" x="487.72" y="-1330.61" font-family="Arial" font-size="12.00" fill="#17324d">Valida a entrada HTTP e</text>
+<text xml:space="preserve" text-anchor="start" x="482.05" y="-1316.21" font-family="Arial" font-size="12.00" fill="#17324d">encaminha os comandos e</text>
+<text xml:space="preserve" text-anchor="start" x="491.4" y="-1301.81" font-family="Arial" font-size="12.00" fill="#17324d">consultas aos serviços.</text>
+</g>
+<!-- core_learning -->
+<g id="node6" class="node">
+<title>core_learning</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1048,-925.85 813.52,-925.85 813.52,-778.41 1048,-778.41 1048,-925.85"/>
+<text xml:space="preserve" text-anchor="start" x="826.28" y="-901.13" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Avaliação de competências</text>
+<text xml:space="preserve" text-anchor="start" x="896.21" y="-872.33" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="869.62" y="-847.13" font-family="Arial" font-size="11.00" fill="#17324d">Java / AfLearningService</text>
+<text xml:space="preserve" text-anchor="start" x="858.73" y="-820.93" font-family="Arial" font-size="12.00" fill="#17324d">Calcula scores, classifica e</text>
+<text xml:space="preserve" text-anchor="start" x="846.05" y="-806.53" font-family="Arial" font-size="12.00" fill="#17324d">autoriza leituras delegadas com</text>
+<text xml:space="preserve" text-anchor="start" x="854.71" y="-792.13" font-family="Arial" font-size="12.00" fill="#17324d">a política de Aprendizagem.</text>
+</g>
+<!-- core_agents -->
+<g id="node7" class="node">
+<title>core_agents</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1018.52,-1194.49 793,-1194.49 793,-1032.65 1018.52,-1032.65 1018.52,-1194.49"/>
+<text xml:space="preserve" text-anchor="start" x="814.64" y="-1169.77" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Coordenação do agente</text>
+<text xml:space="preserve" text-anchor="start" x="871.21" y="-1140.97" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="851.65" y="-1115.77" font-family="Arial" font-size="11.00" fill="#17324d">Java / AfAgentService</text>
+<text xml:space="preserve" text-anchor="start" x="840.72" y="-1089.57" font-family="Arial" font-size="12.00" fill="#17324d">Encaminha orientação e</text>
+<text xml:space="preserve" text-anchor="start" x="817.05" y="-1075.17" font-family="Arial" font-size="12.00" fill="#17324d">ferramentas aos responsáveis de</text>
+<text xml:space="preserve" text-anchor="start" x="829.73" y="-1060.77" font-family="Arial" font-size="12.00" fill="#17324d">Aprendizagem, sem acessar</text>
+<text xml:space="preserve" text-anchor="start" x="884.75" y="-1046.37" font-family="Arial" font-size="12.00" fill="#17324d">tabelas.</text>
+</g>
+<!-- core_consents -->
+<g id="node8" class="node">
+<title>core_consents</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="723.2,-684.81 468.32,-684.81 468.32,-537.37 723.2,-537.37 723.2,-684.81"/>
+<text xml:space="preserve" text-anchor="start" x="481.08" y="-660.09" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Autorização de Aprendizagem</text>
+<text xml:space="preserve" text-anchor="start" x="561.21" y="-631.29" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="514.13" y="-606.09" font-family="Arial" font-size="11.00" fill="#17324d">Java / AfLearningConsentService</text>
+<text xml:space="preserve" text-anchor="start" x="501.03" y="-579.89" font-family="Arial" font-size="12.00" fill="#17324d">Concede e revoga consentimento e</text>
+<text xml:space="preserve" text-anchor="start" x="521.4" y="-565.49" font-family="Arial" font-size="12.00" fill="#17324d">verifica proprietário, prazo e</text>
+<text xml:space="preserve" text-anchor="start" x="535.39" y="-551.09" font-family="Arial" font-size="12.00" fill="#17324d">escopo, com auditoria.</text>
+</g>
+<!-- core_plans -->
+<g id="node9" class="node">
+<title>core_plans</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="573.52,-925.85 348,-925.85 348,-778.41 573.52,-778.41 573.52,-925.85"/>
+<text xml:space="preserve" text-anchor="start" x="365.63" y="-901.13" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Planos de Aprendizagem</text>
+<text xml:space="preserve" text-anchor="start" x="426.21" y="-872.33" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="395.95" y="-847.13" font-family="Arial" font-size="11.00" fill="#17324d">Java / AfStudyPlanService</text>
+<text xml:space="preserve" text-anchor="start" x="393.06" y="-820.93" font-family="Arial" font-size="12.00" fill="#17324d">Autoriza gravação, valida</text>
+<text xml:space="preserve" text-anchor="start" x="381.38" y="-806.53" font-family="Arial" font-size="12.00" fill="#17324d">catálogo e persiste e consulta</text>
+<text xml:space="preserve" text-anchor="start" x="410.07" y="-792.13" font-family="Arial" font-size="12.00" fill="#17324d">os planos próprios.</text>
+</g>
+<!-- core_store -->
+<g id="node10" class="node">
+<title>core_store</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="933.52,-437.17 708,-437.17 708,-289.73 933.52,-289.73 933.52,-437.17"/>
+<text xml:space="preserve" text-anchor="start" x="749.18" y="-412.45" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Persistência da AF</text>
+<text xml:space="preserve" text-anchor="start" x="786.21" y="-383.65" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="766.04" y="-358.45" font-family="Arial" font-size="11.00" fill="#17324d">Spring JDBC / AfStore</text>
+<text xml:space="preserve" text-anchor="start" x="748.72" y="-332.25" font-family="Arial" font-size="12.00" fill="#17324d">Executa SQL e serializa os</text>
+<text xml:space="preserve" text-anchor="start" x="743.05" y="-317.85" font-family="Arial" font-size="12.00" fill="#17324d">registros das funcionalidades</text>
+<text xml:space="preserve" text-anchor="start" x="811.43" y="-303.45" font-family="Arial" font-size="12.00" fill="#17324d">AF.</text>
+</g>
+<!-- core_gateways -->
+<g id="node11" class="node">
+<title>core_gateways</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="1403.52,-684.81 1178,-684.81 1178,-537.37 1403.52,-537.37 1403.52,-684.81"/>
+<text xml:space="preserve" text-anchor="start" x="1217.41" y="-660.09" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Clientes de IA e ML</text>
+<text xml:space="preserve" text-anchor="start" x="1256.21" y="-631.29" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1213.73" y="-606.09" font-family="Arial" font-size="11.00" fill="#17324d">Spring RestClient / AfGateways</text>
+<text xml:space="preserve" text-anchor="start" x="1204.04" y="-579.89" font-family="Arial" font-size="12.00" fill="#17324d">Executa chamadas autenticadas</text>
+<text xml:space="preserve" text-anchor="start" x="1203.06" y="-565.49" font-family="Arial" font-size="12.00" fill="#17324d">com timeouts próprios para ML e</text>
+<text xml:space="preserve" text-anchor="start" x="1267.08" y="-551.09" font-family="Arial" font-size="12.00" fill="#17324d">geração.</text>
+</g>
+<!-- courses -->
+<g id="node12" class="node">
+<title>courses</title>
+<polygon fill="#ddebfa" stroke="#1c5d99" stroke-width="1.1" points="980.52,-677.61 755,-677.61 755,-544.57 980.52,-544.57 980.52,-677.61"/>
+<text xml:space="preserve" text-anchor="start" x="798.41" y="-652.89" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Catálogo e cursos</text>
+<text xml:space="preserve" text-anchor="start" x="833.21" y="-624.09" font-family="Arial" font-size="11.00" fill="#17324d">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="810.9" y="-598.89" font-family="Arial" font-size="11.00" fill="#17324d">Java / Spring Data JPA</text>
+<text xml:space="preserve" text-anchor="start" x="775.72" y="-572.69" font-family="Arial" font-size="12.00" fill="#17324d">Mantém cursos e fornece catálogo</text>
+<text xml:space="preserve" text-anchor="start" x="793.06" y="-558.29" font-family="Arial" font-size="12.00" fill="#17324d">por contratos públicos Java.</text>
+</g>
+<!-- coredb -->
+<g id="node13" class="node">
+<title>coredb</title>
+<path fill="#e9edf2" stroke="#9aa7b6" stroke-width="1.1" d="M933.52,-184.3C933.52,-194.47 882.98,-202.73 820.76,-202.73 758.54,-202.73 708,-194.47 708,-184.3 708,-184.3 708,-18.43 708,-18.43 708,-8.26 758.54,0 820.76,0 882.98,0 933.52,-8.26 933.52,-18.43 933.52,-18.43 933.52,-184.3 933.52,-184.3"/>
+<path fill="none" stroke="#9aa7b6" stroke-width="1.1" d="M933.52,-184.3C933.52,-174.13 882.98,-165.87 820.76,-165.87 758.54,-165.87 708,-174.13 708,-184.3"/>
+<text xml:space="preserve" text-anchor="start" x="752.3" y="-150.37" font-family="Arial" font-weight="bold" font-size="16.00" fill="#17324d">Dados de negócio</text>
+<text xml:space="preserve" text-anchor="start" x="769.7" y="-121.56" font-family="Arial" font-size="11.00" fill="#17324d">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="767.87" y="-96.37" font-family="Arial" font-size="11.00" fill="#17324d">PostgreSQL / af_core</text>
+<text xml:space="preserve" text-anchor="start" x="734.06" y="-70.17" font-family="Arial" font-size="12.00" fill="#17324d">Persiste cadastros, gamificação,</text>
+<text xml:space="preserve" text-anchor="start" x="754.39" y="-55.77" font-family="Arial" font-size="12.00" fill="#17324d">avaliações, documentos,</text>
+<text xml:space="preserve" text-anchor="start" x="738.04" y="-41.37" font-family="Arial" font-size="12.00" fill="#17324d">consentimentos, jobs e outbox.</text>
+</g>
+</g>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" fill="#334155"><line x1="26" x2="1724" y1="2117" y2="2117" stroke="#D7DEE7"/><text x="26" y="2140">Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados</text><text x="26" y="2163">Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</text><text x="26" y="2186" fill="#526174">c3-core-aprendizado · Fontes versionadas: tools/model.mjs e source/c4-codigo-*.mmd</text></g></svg>

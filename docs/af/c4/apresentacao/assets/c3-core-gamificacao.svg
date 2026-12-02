@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1522" height="768" viewBox="0 0 1522 768" role="img" aria-labelledby="title desc"><title id="title">C3 — Ranking, carteira e recompensas</title><desc id="desc">Escopo: Core. Carteira e recompensas permanecem na mesma transação local. O lock atual é aplicado ao aluno no Core.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Ranking, carteira e recompensas</text><text x="30" y="94" font-size="15">Escopo: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 533.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-533.4 1467.41,-533.4 1467.41,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M394.09,-8C394.09,-8 1433.01,-8 1433.01,-8 1439.01,-8 1445.01,-14 1445.01,-20 1445.01,-20 1445.01,-499 1445.01,-499 1445.01,-505 1439.01,-511 1433.01,-511 1433.01,-511 394.09,-511 394.09,-511 388.09,-511 382.09,-505 382.09,-499 382.09,-499 382.09,-20 382.09,-20 382.09,-14 388.09,-8 394.09,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="913.55" y="-494.4" font-family="Arial" font-size="14.00" fill="#526174">Core · Container</text>
+</g>
+<!-- web&#45;&gt;rewards -->
+<g id="edge1" class="edge">
+<title>web&#45;&gt;rewards</title>
+<path fill="none" stroke="#175b99" d="M226.02,-362C280.65,-362 346.4,-362 402.09,-362"/>
+<polygon fill="#175b99" stroke="#175b99" points="402.07,-364.45 409.07,-362 402.07,-359.55 402.07,-364.45"/>
+<text xml:space="preserve" text-anchor="middle" x="312.3" y="-397.1" font-family="Arial" font-size="13.00" fill="#334155">Encaminha consultas</text>
+<text xml:space="preserve" text-anchor="middle" x="312.3" y="-381.5" font-family="Arial" font-size="13.00" fill="#334155">e resgates</text>
+<text xml:space="preserve" text-anchor="middle" x="312.3" y="-365.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- achievements&#45;&gt;ranking -->
+<g id="edge3" class="edge">
+<title>achievements&#45;&gt;ranking</title>
+<path fill="none" stroke="#175b99" d="M645.5,-125.76C694.19,-119.62 750.27,-112.56 799.09,-106.4"/>
+<polygon fill="#175b99" stroke="#175b99" points="799.35,-108.84 805.98,-105.53 798.73,-103.98 799.35,-108.84"/>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-157.05" font-family="Arial" font-size="13.00" fill="#334155">Atualiza projeção</text>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-141.45" font-family="Arial" font-size="13.00" fill="#334155">de pontos</text>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-125.85" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- achievements&#45;&gt;wallet -->
+<g id="edge2" class="edge">
+<title>achievements&#45;&gt;wallet</title>
+<path fill="none" stroke="#175b99" d="M645.5,-179.4C694.94,-195.1 751.98,-213.22 801.32,-228.89"/>
+<polygon fill="#175b99" stroke="#175b99" points="800.31,-231.14 807.72,-230.93 801.79,-226.47 800.31,-231.14"/>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-257.75" font-family="Arial" font-size="13.00" fill="#334155">Credita moedas de</text>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-242.15" font-family="Arial" font-size="13.00" fill="#334155">aprovação</text>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-226.55" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- ranking&#45;&gt;students -->
+<g id="edge6" class="edge">
+<title>ranking&#45;&gt;students</title>
+<path fill="none" stroke="#175b99" d="M1037.34,-136.86C1085.72,-156.31 1142.14,-179 1191.16,-198.71"/>
+<polygon fill="#175b99" stroke="#175b99" points="1190.15,-200.94 1197.56,-201.28 1191.98,-196.4 1190.15,-200.94"/>
+<text xml:space="preserve" text-anchor="middle" x="1118.14" y="-222.66" font-family="Arial" font-size="13.00" fill="#334155">Obtém nomes e</text>
+<text xml:space="preserve" text-anchor="middle" x="1118.14" y="-207.06" font-family="Arial" font-size="13.00" fill="#334155">identidade</text>
+<text xml:space="preserve" text-anchor="middle" x="1118.14" y="-191.46" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- rewards&#45;&gt;wallet -->
+<g id="edge4" class="edge">
+<title>rewards&#45;&gt;wallet</title>
+<path fill="none" stroke="#175b99" d="M636.95,-335.09C688.16,-322.83 748.85,-308.3 800.98,-295.81"/>
+<polygon fill="#175b99" stroke="#175b99" points="801.23,-298.27 807.47,-294.26 800.09,-293.51 801.23,-298.27"/>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-360.9" font-family="Arial" font-size="13.00" fill="#334155">Debita moedas no</text>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-345.3" font-family="Arial" font-size="13.00" fill="#334155">resgate</text>
+<text xml:space="preserve" text-anchor="middle" x="726.46" y="-329.7" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- rewards&#45;&gt;students -->
+<g id="edge5" class="edge">
+<title>rewards&#45;&gt;students</title>
+<path fill="none" stroke="#175b99" d="M636.72,-378.18C656.07,-380.97 670.1,-383 670.1,-383 670.1,-383 782.81,-383 782.81,-383 782.81,-383 1036.78,-359 1036.78,-359 1036.78,-359 1117.67,-325.99 1191.63,-295.81"/>
+<polygon fill="#175b99" stroke="#175b99" points="1192.26,-298.2 1197.82,-293.29 1190.41,-293.66 1192.26,-298.2"/>
+<text xml:space="preserve" text-anchor="middle" x="922.3" y="-415.6" font-family="Arial" font-size="13.00" fill="#334155">Valida e bloqueia</text>
+<text xml:space="preserve" text-anchor="middle" x="922.3" y="-400" font-family="Arial" font-size="13.00" fill="#334155">aluno</text>
+<text xml:space="preserve" text-anchor="middle" x="922.3" y="-384.4" font-family="Arial" font-size="13.00" fill="#334155">[Java em processo]</text>
+</g>
+<!-- web -->
+<g id="node1" class="node">
+<title>web</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M213.52,-434.4C213.52,-434.4 12,-434.4 12,-434.4 6,-434.4 0,-428.4 0,-422.4 0,-422.4 0,-301.6 0,-301.6 0,-295.6 6,-289.6 12,-289.6 12,-289.6 213.52,-289.6 213.52,-289.6 219.52,-289.6 225.52,-295.6 225.52,-301.6 225.52,-301.6 225.52,-422.4 225.52,-422.4 225.52,-428.4 219.52,-434.4 213.52,-434.4"/>
+<text xml:space="preserve" text-anchor="start" x="56.27" y="-407.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Entrada web</text>
+<text xml:space="preserve" text-anchor="start" x="83.41" y="-377" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="97.42" y="-350.6" font-family="Arial" font-size="12.00" fill="#334155">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="18.12" y="-321.2" font-family="Arial" font-size="15.00" fill="#334155">Entrega a SPA e encaminha</text>
+<text xml:space="preserve" text-anchor="start" x="98.58" y="-303.2" font-family="Arial" font-size="15.00" fill="#334155">/api.</text>
+</g>
+<!-- achievements -->
+<g id="node2" class="node">
+<title>achievements</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M633.1,-213.4C633.1,-213.4 414.09,-213.4 414.09,-213.4 408.09,-213.4 402.09,-207.4 402.09,-201.4 402.09,-201.4 402.09,-80.6 402.09,-80.6 402.09,-74.6 408.09,-68.6 414.09,-68.6 414.09,-68.6 633.1,-68.6 633.1,-68.6 639.1,-68.6 645.1,-74.6 645.1,-80.6 645.1,-80.6 645.1,-201.4 645.1,-201.4 645.1,-207.4 639.1,-213.4 633.1,-213.4"/>
+<text xml:space="preserve" text-anchor="start" x="414.85" y="-186.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Conquistas e progresso</text>
+<text xml:space="preserve" text-anchor="start" x="485.9" y="-156" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="510.92" y="-129.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="459.4" y="-100.2" font-family="Arial" font-size="15.00" fill="#334155">Calcula prêmios da</text>
+<text xml:space="preserve" text-anchor="start" x="487.74" y="-82.2" font-family="Arial" font-size="15.00" fill="#334155">conclusão.</text>
+</g>
+<!-- ranking -->
+<g id="node3" class="node">
+<title>ranking</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1024.78,-154.4C1024.78,-154.4 819.81,-154.4 819.81,-154.4 813.81,-154.4 807.81,-148.4 807.81,-142.4 807.81,-142.4 807.81,-39.6 807.81,-39.6 807.81,-33.6 813.81,-27.6 819.81,-27.6 819.81,-27.6 1024.78,-27.6 1024.78,-27.6 1030.78,-27.6 1036.78,-33.6 1036.78,-39.6 1036.78,-39.6 1036.78,-142.4 1036.78,-142.4 1036.78,-148.4 1030.78,-154.4 1024.78,-154.4"/>
+<text xml:space="preserve" text-anchor="start" x="884.82" y="-127.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Ranking</text>
+<text xml:space="preserve" text-anchor="start" x="884.61" y="-97" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="909.62" y="-70.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="820.57" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">Mantém a projeção de pontos.</text>
+</g>
+<!-- wallet -->
+<g id="node4" class="node">
+<title>wallet</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1023.06,-339.4C1023.06,-339.4 821.54,-339.4 821.54,-339.4 815.54,-339.4 809.54,-333.4 809.54,-327.4 809.54,-327.4 809.54,-206.6 809.54,-206.6 809.54,-200.6 815.54,-194.6 821.54,-194.6 821.54,-194.6 1023.06,-194.6 1023.06,-194.6 1029.06,-194.6 1035.06,-200.6 1035.06,-206.6 1035.06,-206.6 1035.06,-327.4 1035.06,-327.4 1035.06,-333.4 1029.06,-339.4 1023.06,-339.4"/>
+<text xml:space="preserve" text-anchor="start" x="886.39" y="-312.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Carteira</text>
+<text xml:space="preserve" text-anchor="start" x="884.61" y="-282" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="909.62" y="-255.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="842.67" y="-226.2" font-family="Arial" font-size="15.00" fill="#334155">Controla lançamentos e</text>
+<text xml:space="preserve" text-anchor="start" x="902.28" y="-208.2" font-family="Arial" font-size="15.00" fill="#334155">saldo.</text>
+</g>
+<!-- rewards -->
+<g id="node5" class="node">
+<title>rewards</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M624.35,-425.4C624.35,-425.4 422.83,-425.4 422.83,-425.4 416.83,-425.4 410.83,-419.4 410.83,-413.4 410.83,-413.4 410.83,-310.6 410.83,-310.6 410.83,-304.6 416.83,-298.6 422.83,-298.6 422.83,-298.6 624.35,-298.6 624.35,-298.6 630.35,-298.6 636.35,-304.6 636.35,-310.6 636.35,-310.6 636.35,-413.4 636.35,-413.4 636.35,-419.4 630.35,-425.4 624.35,-425.4"/>
+<text xml:space="preserve" text-anchor="start" x="459.18" y="-398.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Recompensas</text>
+<text xml:space="preserve" text-anchor="start" x="485.9" y="-368" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="510.92" y="-341.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="433.96" y="-312.2" font-family="Arial" font-size="15.00" fill="#334155">Registra resgates e débito.</text>
+</g>
+<!-- students -->
+<g id="node6" class="node">
+<title>students</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1413.01,-310.4C1413.01,-310.4 1211.49,-310.4 1211.49,-310.4 1205.49,-310.4 1199.49,-304.4 1199.49,-298.4 1199.49,-298.4 1199.49,-195.6 1199.49,-195.6 1199.49,-189.6 1205.49,-183.6 1211.49,-183.6 1211.49,-183.6 1413.01,-183.6 1413.01,-183.6 1419.01,-183.6 1425.01,-189.6 1425.01,-195.6 1425.01,-195.6 1425.01,-298.4 1425.01,-298.4 1425.01,-304.4 1419.01,-310.4 1413.01,-310.4"/>
+<text xml:space="preserve" text-anchor="start" x="1280.06" y="-283.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Alunos</text>
+<text xml:space="preserve" text-anchor="start" x="1274.56" y="-253" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="1299.58" y="-226.6" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="1233.47" y="-197.2" font-family="Arial" font-size="15.00" fill="#334155">Mantém alunos e locks.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1492" y1="698" y2="698" stroke="#D8E0E8"/><text x="30" y="721">Carteira e recompensas permanecem na mesma transação local. O lock atual é aplicado ao aluno no Core.</text><text x="30" y="743">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

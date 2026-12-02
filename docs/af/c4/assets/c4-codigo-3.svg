@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1226" viewBox="0 0 1000 1226" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Código — indexação e RAG</title><desc id="desc">Escopo: Componente Indexação e RAG / AI Orchestrator. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="26" y="25" font-size="14">FORMA / C4 — NÍVEL 4 / DIAGRAMA DE CÓDIGO</text><text x="26" y="58" font-size="24" font-weight="bold">Código — indexação e RAG</text><text x="26" y="85" font-size="14">Escopo: Componente Indexação e RAG / AI Orchestrator · Implementado · revisão 2026-12-01</text></g><g transform="translate(50.5,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 908)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-908 881.01,-908 881.01,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-286C20,-286 843.01,-286 843.01,-286 849.01,-286 855.01,-292 855.01,-298 855.01,-298 855.01,-870 855.01,-870 855.01,-876 849.01,-882 843.01,-882 843.01,-882 20,-882 20,-882 14,-882 8,-876 8,-870 8,-870 8,-298 8,-298 8,-292 14,-286 20,-286"/>
+<text xml:space="preserve" text-anchor="middle" x="431.5" y="-863.6" font-family="Arial" font-size="16.00" fill="#175b99">Indexação e RAG</text>
+<text xml:space="preserve" text-anchor="middle" x="431.5" y="-844.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · AI Orchestrator]</text>
+</g>
+<!-- RagService&#45;&gt;InputDocument -->
+<g id="edge3" class="edge">
+<title>RagService&#45;&gt;InputDocument</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.77,-391C383.32,-391 470.42,-391 543.1,-391"/>
+<polygon fill="#175b99" stroke="#175b99" points="542.93,-393.45 549.93,-391 542.93,-388.55 542.93,-393.45"/>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-395.2" font-family="Arial" font-size="14.00" fill="#334155">recebe texto e metadados</text>
+</g>
+<!-- RagService&#45;&gt;Request -->
+<g id="edge4" class="edge">
+<title>RagService&#45;&gt;Request</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M311.77,-444.05C383.46,-471.27 470.78,-504.41 543.55,-532.03"/>
+<polygon fill="#175b99" stroke="#175b99" points="542.61,-534.29 550.03,-534.49 544.35,-529.71 542.61,-534.29"/>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-533.94" font-family="Arial" font-size="14.00" fill="#334155">recebe contexto</text>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-517.14" font-family="Arial" font-size="14.00" fill="#334155">autorizado</text>
+</g>
+<!-- RagService&#45;&gt;Answer -->
+<g id="edge5" class="edge">
+<title>RagService&#45;&gt;Answer</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M254.02,-471.57C297.08,-513.86 341,-557 341,-557 341,-557 532.65,-682 532.65,-682 532.65,-682 546.99,-688.88 567.04,-698.51"/>
+<polygon fill="#175b99" stroke="#175b99" points="565.94,-700.69 573.31,-701.51 568.06,-696.27 565.94,-700.69"/>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-682.04" font-family="Arial" font-size="14.00" fill="#334155">decodifica proposta do</text>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-665.24" font-family="Arial" font-size="14.00" fill="#334155">modelo</text>
+</g>
+<!-- RagService&#45;&gt;VectorStore -->
+<g id="edge1" class="edge">
+<title>RagService&#45;&gt;VectorStore</title>
+<path fill="none" stroke="#175b99" d="M311.77,-339.29C377.39,-315.02 456.1,-285.9 524.76,-260.5"/>
+<polygon fill="#175b99" stroke="#175b99" points="525.52,-262.83 531.24,-258.1 523.82,-258.24 525.52,-262.83"/>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-344.42" font-family="Arial" font-size="14.00" fill="#334155">grava e recupera contexto</text>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-327.62" font-family="Arial" font-size="14.00" fill="#334155">filtrado</text>
+</g>
+<!-- RagService&#45;&gt;ChatClient -->
+<g id="edge2" class="edge">
+<title>RagService&#45;&gt;ChatClient</title>
+<path fill="none" stroke="#175b99" d="M255.51,-310.65C298.09,-269.69 341,-228.4 341,-228.4 341,-228.4 532.65,-114 532.65,-114 532.65,-114 549.67,-106.8 572.55,-97.12"/>
+<polygon fill="#175b99" stroke="#175b99" points="573.28,-99.47 578.77,-94.49 571.37,-94.96 573.28,-99.47"/>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-249.4" font-family="Arial" font-size="14.00" fill="#334155">solicita proposta</text>
+<text xml:space="preserve" text-anchor="middle" x="422.33" y="-232.6" font-family="Arial" font-size="14.00" fill="#334155">fundamentada</text>
+</g>
+<!-- RagService -->
+<g id="node1" class="node">
+<title>RagService</title>
+<polygon fill="#eff5fb" stroke="none" points="30,-310.2 30,-471.8 312,-471.8 312,-310.2 30,-310.2"/>
+<text xml:space="preserve" text-anchor="start" x="121.97" y="-444.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">RagService</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-401.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;VectorStore vectors</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-383.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;ChatClient chat</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-343.2" font-family="Arial" font-size="15.00" fill="#334155">+index(input: InputDocument) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-325.2" font-family="Arial" font-size="15.00" fill="#334155">+recommend(input: Request) : Map</text>
+<polygon fill="#175b99" stroke="#175b99" points="30,-427.2 30,-427.2 312,-427.2 312,-427.2 30,-427.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="30,-369.2 30,-369.2 312,-369.2 312,-369.2 30,-369.2"/>
+<polygon fill="none" stroke="#175b99" points="30,-310.2 30,-471.8 312,-471.8 312,-310.2 30,-310.2"/>
+</g>
+<!-- InputDocument -->
+<g id="node2" class="node">
+<title>InputDocument</title>
+<polygon fill="#eff5fb" stroke="none" points="551.01,-308 551.01,-474 833.01,-474 833.01,-308 551.01,-308"/>
+<text xml:space="preserve" text-anchor="start" x="626.01" y="-446.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">InputDocument</text>
+<text xml:space="preserve" text-anchor="start" x="660.98" y="-434.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-395" font-family="Arial" font-size="15.00" fill="#334155">&#45;String id</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-377" font-family="Arial" font-size="15.00" fill="#334155">&#45;String ownerId</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-359" font-family="Arial" font-size="15.00" fill="#334155">&#45;String title</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-341" font-family="Arial" font-size="15.00" fill="#334155">&#45;String visibility</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-323" font-family="Arial" font-size="15.00" fill="#334155">&#45;String text</text>
+<polygon fill="#175b99" stroke="#175b99" points="551.01,-421 551.01,-421 833.01,-421 833.01,-421 551.01,-421"/>
+<polygon fill="none" stroke="#175b99" points="551.01,-308 551.01,-474 833.01,-474 833.01,-308 551.01,-308"/>
+</g>
+<!-- Request -->
+<g id="node3" class="node">
+<title>Request</title>
+<polygon fill="#eff5fb" stroke="none" points="551.01,-514 551.01,-662 833.01,-662 833.01,-514 551.01,-514"/>
+<text xml:space="preserve" text-anchor="start" x="656.5" y="-634.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Request</text>
+<text xml:space="preserve" text-anchor="start" x="660.98" y="-622.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-583" font-family="Arial" font-size="15.00" fill="#334155">&#45;String ownerId</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-565" font-family="Arial" font-size="15.00" fill="#334155">&#45;String question</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-547" font-family="Arial" font-size="15.00" fill="#334155">&#45;List&lt;Course&gt; courses</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-529" font-family="Arial" font-size="15.00" fill="#334155">&#45;List&lt;Map&gt; assessments</text>
+<polygon fill="#175b99" stroke="#175b99" points="551.01,-609 551.01,-609 833.01,-609 833.01,-609 551.01,-609"/>
+<polygon fill="none" stroke="#175b99" points="551.01,-514 551.01,-662 833.01,-662 833.01,-514 551.01,-514"/>
+</g>
+<!-- Answer -->
+<g id="node4" class="node">
+<title>Answer</title>
+<polygon fill="#eff5fb" stroke="none" points="551.01,-702 551.01,-814 833.01,-814 833.01,-702 551.01,-702"/>
+<text xml:space="preserve" text-anchor="start" x="659.5" y="-786.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Answer</text>
+<text xml:space="preserve" text-anchor="start" x="660.98" y="-774.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-735" font-family="Arial" font-size="15.00" fill="#334155">&#45;String answer</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-717" font-family="Arial" font-size="15.00" fill="#334155">&#45;List&lt;Long&gt; courseIds</text>
+<polygon fill="#175b99" stroke="#175b99" points="551.01,-761 551.01,-761 833.01,-761 833.01,-761 551.01,-761"/>
+<polygon fill="none" stroke="#175b99" points="551.01,-702 551.01,-814 833.01,-814 833.01,-702 551.01,-702"/>
+</g>
+<!-- VectorStore -->
+<g id="node5" class="node">
+<title>VectorStore</title>
+<polygon fill="#f0f2f5" stroke="none" points="532.65,-134 532.65,-264 851.36,-264 851.36,-134 532.65,-134"/>
+<text xml:space="preserve" text-anchor="start" x="640.99" y="-236.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">VectorStore</text>
+<text xml:space="preserve" text-anchor="start" x="602.62" y="-224.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;interface Spring AI, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="544.65" y="-185" font-family="Arial" font-size="15.00" fill="#334155">+add(documents: List&lt;Document&gt;) : void</text>
+<text xml:space="preserve" text-anchor="start" x="544.65" y="-167" font-family="Arial" font-size="15.00" fill="#334155">+similaritySearch(request: SearchRequest) :</text>
+<text xml:space="preserve" text-anchor="start" x="544.65" y="-149" font-family="Arial" font-size="15.00" fill="#334155">List&lt;Document&gt;</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="532.65,-211 532.65,-211 851.36,-211 851.36,-211 532.65,-211"/>
+<polygon fill="none" stroke="#98a2b3" points="532.65,-134 532.65,-264 851.36,-264 851.36,-134 532.65,-134"/>
+</g>
+<!-- ChatClient -->
+<g id="node6" class="node">
+<title>ChatClient</title>
+<polygon fill="#f0f2f5" stroke="none" points="551.01,0 551.01,-94 833.01,-94 833.01,0 551.01,0"/>
+<text xml:space="preserve" text-anchor="start" x="647.01" y="-66.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">ChatClient</text>
+<text xml:space="preserve" text-anchor="start" x="602.62" y="-54.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;interface Spring AI, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="563.01" y="-15" font-family="Arial" font-size="15.00" fill="#334155">+prompt() : ChatClientRequestSpec</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="551.01,-41 551.01,-41 833.01,-41 833.01,-41 551.01,-41"/>
+<polygon fill="none" stroke="#98a2b3" points="551.01,0 551.01,-94 833.01,-94 833.01,0 551.01,0"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="12" fill="#334155"><line x1="26" x2="974" y1="1056" y2="1056" stroke="#D7DEE7"/><text x="26" y="1081">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="26" y="1103">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="26" y="1125">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="26" y="1147">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text><text x="26" y="1191" fill="#526174">c4-codigo-3 · Visão de referência com colaboradores; vistas focadas em apresentacao/c4.md</text></g></svg>

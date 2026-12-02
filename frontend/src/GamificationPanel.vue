@@ -70,7 +70,7 @@ watch(() => [props.studentId, props.revision, page.value], () => { message.value
 </script>
 
 <template>
-<aside class="gamification" aria-label="Gamificação">
+<aside class="gamification" aria-label="Seu progresso e recompensas">
   <div class="sidebar-heading"><span class="course-kicker">Cada passo conta</span><h2>Seu progresso</h2></div>
   <div class="stat-grid" aria-live="polite">
     <div class="stat"><span>Pontos</span><strong data-cy="points">{{ achievements.points }}</strong><small>nota × 10 por curso</small></div>
@@ -78,7 +78,7 @@ watch(() => [props.studentId, props.revision, page.value], () => { message.value
   </div>
   <div class="personal-standing"><span>Sua posição <strong data-cy="position">{{ standing?.position ? `#${standing.position}` : '—' }}</strong></span><span>{{ earnedBadges.length }} conquistas</span></div>
   <section class="card game-card">
-    <div class="game-tabs" role="group" aria-label="Áreas da gamificação">
+    <div class="game-tabs" role="group" aria-label="Seu progresso, conquistas e recompensas">
       <button @click="tab = 'ranking'" :aria-pressed="tab === 'ranking'" data-cy="ranking-tab">Ranking</button>
       <button @click="tab = 'progress'" :aria-pressed="tab === 'progress'" data-cy="achievements-tab">Conquistas</button>
       <button @click="tab = 'rewards'" :aria-pressed="tab === 'rewards'" data-cy="rewards-tab">Recompensas</button>
@@ -114,7 +114,7 @@ watch(() => [props.studentId, props.revision, page.value], () => { message.value
     </div>
 
     <div v-if="tab === 'rewards'">
-      <p class="muted">Use suas moedas para registrar o direito a um benefício. Você pode acompanhar cada resgate no histórico abaixo.</p>
+      <p class="muted">Troque suas moedas por recompensas. Depois, acompanhe suas trocas no histórico abaixo.</p>
       <div class="reward-list"><article v-for="reward in rewards" :key="reward.code" class="reward">
         <div><span class="reward-price">{{ reward.cost }} moedas</span><h3>{{ reward.name }}</h3><p>{{ reward.description }}</p></div>
         <button class="small-button reward-button" :data-cy="`redeem-${reward.code}`" @click="redeem(reward)" :disabled="!studentId || redeeming || loading || wallet.balance < reward.cost">{{ wallet.balance < reward.cost ? 'Saldo insuficiente' : 'Resgatar' }}</button>

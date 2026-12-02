@@ -1,0 +1,37 @@
+---
+title: "Componentes — AI Orchestrator: orientação"
+---
+flowchart LR
+  core["Core<br/>[Container · Java 21 / Spring Boot 4]<br/>Regras de negócio, identidade, consentimento, documentos e pedidos de treinamento."]
+  ai_auth["Acesso de serviço<br/>[Componente · Servlet Filter / ServiceAuthentication]<br/>Valida a credencial compartilhada antes das rotas internas de IA."]
+  ai_api["API de IA<br/>[Componente · Spring MVC / AiController]<br/>Recebe pedidos autenticados de indexação, recomendação e orientação."]
+  ai_guide["Orientação e propostas<br/>[Componente · Spring AI / GuidanceService]<br/>Gera propostas e solicita gravação autorizada ao responsável por Aprendizagem."]
+  ai_tools["Adaptador de ferramentas<br/>[Componente · Spring AI / LearnerTools]<br/>Mantém contexto confiável e encaminha ferramentas ao Core."]
+  ai_chat["Cliente de geração<br/>[Componente · Spring AI / ChatClient]<br/>Solicita geração estruturada e suporta callbacks de ferramentas."]
+  ollama["Inferência local<br/>[Container · Ollama]<br/>Gera texto com qwen2.5:1.5b e embeddings com all-minilm."]
+  subgraph scope["AI Orchestrator · Container"]
+    ai_auth
+    ai_api
+    ai_guide
+    ai_tools
+    ai_chat
+  end
+  core -->|"Inicia orientação com contexto confiável [HTTP / REST]"| ai_auth
+  ai_auth -->|"Libera a chamada de serviço [Java / em processo]"| ai_api
+  ai_api -->|"Encaminha pedido e opção de salvar [Java / em processo]"| ai_guide
+  ai_guide -->|"Solicita orientação ou plano estruturado [Java / em processo]"| ai_chat
+  ai_guide -->|"Executa workflow autorizado de salvar [Java / em processo]"| ai_tools
+  ai_chat -->|"Executa callbacks de leitura [Java / Spring AI tools]"| ai_tools
+  ai_tools -->|"Invoca ferramentas com sessão e consentimento [HTTP / REST]"| core
+  ai_chat -->|"Gera resposta ou proposta de plano [HTTP / Ollama API]"| ollama
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class core context
+  class ai_auth component
+  class ai_api component
+  class ai_guide component
+  class ai_tools component
+  class ai_chat component
+  class ollama context

@@ -1,0 +1,42 @@
+classDiagram
+    direction LR
+    class RagService {
+        -VectorStore vectors
+        -ChatClient chat
+        +index(input: InputDocument) Map
+        +recommend(input: Request) Map
+    }
+    class InputDocument {
+        <<record>>
+        -String id
+        -String ownerId
+        -String title
+        -String visibility
+        -String text
+    }
+    class Request {
+        <<record>>
+        -String ownerId
+        -String question
+        -List~Course~ courses
+        -List~Map~ assessments
+    }
+    class Answer {
+        <<record>>
+        -String answer
+        -List~Long~ courseIds
+    }
+    class VectorStore {
+        <<interface Spring AI>>
+        +add(documents: List~Document~) void
+        +similaritySearch(request: SearchRequest) List~Document~
+    }
+    class ChatClient {
+        <<interface Spring AI>>
+        +prompt() ChatClientRequestSpec
+    }
+    RagService --> VectorStore : grava e recupera contexto filtrado
+    RagService --> ChatClient : solicita proposta fundamentada
+    RagService ..> InputDocument : recebe texto e metadados
+    RagService ..> Request : recebe contexto autorizado
+    RagService ..> Answer : decodifica proposta do modelo

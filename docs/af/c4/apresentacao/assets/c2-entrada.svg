@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1571" height="474" viewBox="0 0 1571 474" role="img" aria-labelledby="title desc"><title id="title">C2 — Entrada da interface pelo gateway web</title><desc id="desc">Escopo: FORMA. O frontend usa Nginx e /api. A porta 18080 também está publicada para acesso local ao Core; o proxy não substitui a autorização.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C2</text><text x="30" y="67" font-size="27" font-weight="bold">Entrada da interface pelo gateway web</text><text x="30" y="94" font-size="15">Escopo: FORMA · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 239.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-239.4 1516.78,-239.4 1516.78,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M458.59,-8C458.59,-8 1482.38,-8 1482.38,-8 1488.38,-8 1494.38,-14 1494.38,-20 1494.38,-20 1494.38,-205 1494.38,-205 1494.38,-211 1488.38,-217 1482.38,-217 1482.38,-217 458.59,-217 458.59,-217 452.59,-217 446.59,-211 446.59,-205 446.59,-205 446.59,-20 446.59,-20 446.59,-14 452.59,-8 458.59,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="970.48" y="-200.4" font-family="Arial" font-size="14.00" fill="#526174">FORMA · Sistema de software</text>
+</g>
+<!-- collaborator&#45;&gt;spa -->
+<g id="edge1" class="edge">
+<title>collaborator&#45;&gt;spa</title>
+<path fill="none" stroke="#175b99" d="M319.34,-100C365.31,-100 414.7,-100 457.9,-100"/>
+<polygon fill="#175b99" stroke="#175b99" points="457.66,-102.45 464.66,-100 457.66,-97.55 457.66,-102.45"/>
+<text xml:space="preserve" text-anchor="middle" x="391.26" y="-135.1" font-family="Arial" font-size="13.00" fill="#334155">Interage com a</text>
+<text xml:space="preserve" text-anchor="middle" x="391.26" y="-119.5" font-family="Arial" font-size="13.00" fill="#334155">interface</text>
+<text xml:space="preserve" text-anchor="middle" x="391.26" y="-103.9" font-family="Arial" font-size="13.00" fill="#334155">[Navegador / UI]</text>
+</g>
+<!-- spa&#45;&gt;web -->
+<g id="edge2" class="edge">
+<title>spa&#45;&gt;web</title>
+<path fill="none" stroke="#175b99" d="M692.69,-100C737.82,-100 789.95,-100 835.88,-100"/>
+<polygon fill="#175b99" stroke="#175b99" points="835.87,-102.45 842.87,-100 835.87,-97.55 835.87,-102.45"/>
+<text xml:space="preserve" text-anchor="middle" x="768.41" y="-135.1" font-family="Arial" font-size="13.00" fill="#334155">Obtém arquivos e</text>
+<text xml:space="preserve" text-anchor="middle" x="768.41" y="-119.5" font-family="Arial" font-size="13.00" fill="#334155">chama a API</text>
+<text xml:space="preserve" text-anchor="middle" x="768.41" y="-103.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP]</text>
+</g>
+<!-- web&#45;&gt;core -->
+<g id="edge3" class="edge">
+<title>web&#45;&gt;core</title>
+<path fill="none" stroke="#175b99" d="M1070.76,-100C1123.47,-100 1186.38,-100 1240.1,-100"/>
+<polygon fill="#175b99" stroke="#175b99" points="1239.78,-102.45 1246.78,-100 1239.78,-97.55 1239.78,-102.45"/>
+<text xml:space="preserve" text-anchor="middle" x="1159.54" y="-135.1" font-family="Arial" font-size="13.00" fill="#334155">Encaminha comandos</text>
+<text xml:space="preserve" text-anchor="middle" x="1159.54" y="-119.5" font-family="Arial" font-size="13.00" fill="#334155">e consultas</text>
+<text xml:space="preserve" text-anchor="middle" x="1159.54" y="-103.9" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- collaborator -->
+<g id="node1" class="node">
+<title>collaborator</title>
+<ellipse fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" cx="159.47" cy="-100" rx="159.47" ry="83.72"/>
+<text xml:space="preserve" text-anchor="start" x="102.99" y="-132.5" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Colaborador</text>
+<text xml:space="preserve" text-anchor="start" x="136.12" y="-101.8" font-family="Arial" font-size="12.00" fill="#334155">[Pessoa]</text>
+<text xml:space="preserve" text-anchor="start" x="88.6" y="-72.4" font-family="Arial" font-size="15.00" fill="#334155">Desenvolve a própria</text>
+<text xml:space="preserve" text-anchor="start" x="116.94" y="-54.4" font-family="Arial" font-size="15.00" fill="#334155">capacitação.</text>
+</g>
+<!-- spa -->
+<g id="node2" class="node">
+<title>spa</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M680.11,-163.4C680.11,-163.4 478.59,-163.4 478.59,-163.4 472.59,-163.4 466.59,-157.4 466.59,-151.4 466.59,-151.4 466.59,-48.6 466.59,-48.6 466.59,-42.6 472.59,-36.6 478.59,-36.6 478.59,-36.6 680.11,-36.6 680.11,-36.6 686.11,-36.6 692.11,-42.6 692.11,-48.6 692.11,-48.6 692.11,-151.4 692.11,-151.4 692.11,-157.4 686.11,-163.4 680.11,-163.4"/>
+<text xml:space="preserve" text-anchor="start" x="515.5" y="-136.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Frontend Web</text>
+<text xml:space="preserve" text-anchor="start" x="550" y="-106" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="563.67" y="-79.6" font-family="Arial" font-size="12.00" fill="#334155">Vue 3</text>
+<text xml:space="preserve" text-anchor="start" x="495.13" y="-50.2" font-family="Arial" font-size="15.00" fill="#334155">Interface de capacitação.</text>
+</g>
+<!-- web -->
+<g id="node3" class="node">
+<title>web</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1058.23,-172.4C1058.23,-172.4 856.71,-172.4 856.71,-172.4 850.71,-172.4 844.71,-166.4 844.71,-160.4 844.71,-160.4 844.71,-39.6 844.71,-39.6 844.71,-33.6 850.71,-27.6 856.71,-27.6 856.71,-27.6 1058.23,-27.6 1058.23,-27.6 1064.23,-27.6 1070.23,-33.6 1070.23,-39.6 1070.23,-39.6 1070.23,-160.4 1070.23,-160.4 1070.23,-166.4 1064.23,-172.4 1058.23,-172.4"/>
+<text xml:space="preserve" text-anchor="start" x="900.98" y="-145.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Entrada web</text>
+<text xml:space="preserve" text-anchor="start" x="928.12" y="-115" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="942.13" y="-88.6" font-family="Arial" font-size="12.00" fill="#334155">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="862.82" y="-59.2" font-family="Arial" font-size="15.00" fill="#334155">Entrega a SPA e encaminha</text>
+<text xml:space="preserve" text-anchor="start" x="943.29" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">/api.</text>
+</g>
+<!-- core -->
+<g id="node4" class="node">
+<title>core</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M1462.38,-172.4C1462.38,-172.4 1260.86,-172.4 1260.86,-172.4 1254.86,-172.4 1248.86,-166.4 1248.86,-160.4 1248.86,-160.4 1248.86,-39.6 1248.86,-39.6 1248.86,-33.6 1254.86,-27.6 1260.86,-27.6 1260.86,-27.6 1462.38,-27.6 1462.38,-27.6 1468.38,-27.6 1474.38,-33.6 1474.38,-39.6 1474.38,-39.6 1474.38,-160.4 1474.38,-160.4 1474.38,-166.4 1468.38,-172.4 1462.38,-172.4"/>
+<text xml:space="preserve" text-anchor="start" x="1339.97" y="-145.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Core</text>
+<text xml:space="preserve" text-anchor="start" x="1332.27" y="-115" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1330.26" y="-88.6" font-family="Arial" font-size="12.00" fill="#334155">Spring Boot</text>
+<text xml:space="preserve" text-anchor="start" x="1290.74" y="-59.2" font-family="Arial" font-size="15.00" fill="#334155">Executa as regras de</text>
+<text xml:space="preserve" text-anchor="start" x="1333.26" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">negócio.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1541" y1="404" y2="404" stroke="#D8E0E8"/><text x="30" y="427">O frontend usa Nginx e /api. A porta 18080 também está publicada para acesso local ao Core; o proxy não substitui a autorização.</text><text x="30" y="449">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

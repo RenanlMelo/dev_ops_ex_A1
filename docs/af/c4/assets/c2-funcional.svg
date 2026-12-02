@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1291" height="1775" viewBox="0 0 1291 1775" role="img" aria-labelledby="title desc">
+<title id="title">Containers da FORMA — visão funcional</title><desc id="desc">Escopo: FORMA. Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados. Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#17324D"><text x="26" y="25" font-size="11" letter-spacing="2">FORMA / ARQUITETURA DE SOFTWARE</text><text x="26" y="58" font-size="24" font-weight="bold">Containers da FORMA — visão funcional</text><text x="26" y="85" font-size="13">Escopo: FORMA · Implementado · revisão 2026-12-01 · v1.2</text></g>
+<g transform="translate(0,108)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1539.29)">
+<title>c2_funcional</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-1539.29 1273,-1539.29 1273,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#8591a0" stroke-dasharray="5,2" d="M20,-8C20,-8 1235,-8 1235,-8 1241,-8 1247,-14 1247,-20 1247,-20 1247,-1295.38 1247,-1295.38 1247,-1301.38 1241,-1307.38 1235,-1307.38 1235,-1307.38 20,-1307.38 20,-1307.38 14,-1307.38 8,-1301.38 8,-1295.38 8,-1295.38 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="126.25" y="-1288.98" font-family="Arial" font-size="16.00" fill="#364152">FORMA · Sistema de software</text>
+</g>
+<!-- collaborator&#45;&gt;spa -->
+<g id="edge1" class="edge">
+<title>collaborator&#45;&gt;spa</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M809,-1368.38C809,-1335.69 809,-1297.38 809,-1264.05"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="811.45,-1264.36 809,-1257.36 806.55,-1264.36 811.45,-1264.36"/>
+<text xml:space="preserve" text-anchor="middle" x="868.31" y="-1331.88" font-family="Arial" font-size="11.00" fill="#334155">Interage com a interface</text>
+<text xml:space="preserve" text-anchor="middle" x="868.31" y="-1318.68" font-family="Arial" font-size="11.00" fill="#334155">[Navegador / UI]</text>
+</g>
+<!-- spa&#45;&gt;web -->
+<g id="edge2" class="edge">
+<title>spa&#45;&gt;web</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M809,-1107.44C809,-1080.69 809,-1050.26 809,-1022.82"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="811.45,-1023.07 809,-1016.07 806.55,-1023.07 811.45,-1023.07"/>
+<text xml:space="preserve" text-anchor="middle" x="875.03" y="-1070.84" font-family="Arial" font-size="11.00" fill="#334155">Obtém arquivos e chama a</text>
+<text xml:space="preserve" text-anchor="middle" x="875.03" y="-1057.64" font-family="Arial" font-size="11.00" fill="#334155">API</text>
+<text xml:space="preserve" text-anchor="middle" x="875.03" y="-1044.44" font-family="Arial" font-size="11.00" fill="#334155">[HTTP]</text>
+</g>
+<!-- web&#45;&gt;core -->
+<g id="edge3" class="edge">
+<title>web&#45;&gt;core</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M809,-866.4C809,-839.65 809,-809.22 809,-781.78"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="811.45,-782.03 809,-775.03 806.55,-782.03 811.45,-782.03"/>
+<text xml:space="preserve" text-anchor="middle" x="868.01" y="-829.8" font-family="Arial" font-size="11.00" fill="#334155">Encaminha comandos e</text>
+<text xml:space="preserve" text-anchor="middle" x="868.01" y="-816.6" font-family="Arial" font-size="11.00" fill="#334155">consultas</text>
+<text xml:space="preserve" text-anchor="middle" x="868.01" y="-803.4" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- core&#45;&gt;ml -->
+<g id="edge5" class="edge">
+<title>core&#45;&gt;ml</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M806.96,-625.12C806.54,-610.05 806.23,-598.66 806.23,-598.66 806.23,-598.66 806.23,-559.06 806.23,-559.06 806.23,-559.06 813.71,-537.77 822.56,-512.59"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="824.78,-513.66 824.79,-506.25 820.16,-512.04 824.78,-513.66"/>
+<text xml:space="preserve" text-anchor="middle" x="864.61" y="-588.76" font-family="Arial" font-size="11.00" fill="#334155">Solicita classificação de</text>
+<text xml:space="preserve" text-anchor="middle" x="864.61" y="-575.56" font-family="Arial" font-size="11.00" fill="#334155">competências</text>
+<text xml:space="preserve" text-anchor="middle" x="864.61" y="-562.36" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / JSON]</text>
+</g>
+<!-- core&#45;&gt;ai -->
+<g id="edge6" class="edge">
+<title>core&#45;&gt;ai</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M922.21,-653.04C987.98,-626.7 1058,-598.66 1058,-598.66 1058,-598.66 1069.92,-559.64 1082.23,-519.33"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1084.51,-520.27 1084.21,-512.86 1079.82,-518.84 1084.51,-520.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1133.21" y="-588.76" font-family="Arial" font-size="11.00" fill="#334155">Solicita indexação, RAG e</text>
+<text xml:space="preserve" text-anchor="middle" x="1133.21" y="-575.56" font-family="Arial" font-size="11.00" fill="#334155">orientação</text>
+<text xml:space="preserve" text-anchor="middle" x="1133.21" y="-562.36" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / JSON]</text>
+</g>
+<!-- core&#45;&gt;broker -->
+<g id="edge10" class="edge">
+<title>core&#45;&gt;broker</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" stroke-dasharray="5,2" d="M695.81,-660.82C610.62,-632.55 508.47,-598.66 508.47,-598.66 508.47,-598.66 461.97,-553.9 417.11,-510.73"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="419.03,-509.17 412.29,-506.08 415.63,-512.7 419.03,-509.17"/>
+<text xml:space="preserve" text-anchor="middle" x="575.74" y="-588.76" font-family="Arial" font-size="11.00" fill="#334155">Publica pedidos e consome</text>
+<text xml:space="preserve" text-anchor="middle" x="575.74" y="-575.56" font-family="Arial" font-size="11.00" fill="#334155">resultados</text>
+<text xml:space="preserve" text-anchor="middle" x="575.74" y="-562.36" font-family="Arial" font-size="11.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- core&#45;&gt;coredb -->
+<g id="edge4" class="edge">
+<title>core&#45;&gt;coredb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M704.33,-625.12C682.79,-610.05 666.53,-598.66 666.53,-598.66 666.53,-598.66 654.79,-572 640.69,-539.98"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="642.99,-539.13 637.93,-533.71 638.51,-541.11 642.99,-539.13"/>
+<text xml:space="preserve" text-anchor="middle" x="732.26" y="-588.76" font-family="Arial" font-size="11.00" fill="#334155">Persiste negócio,</text>
+<text xml:space="preserve" text-anchor="middle" x="732.26" y="-575.56" font-family="Arial" font-size="11.00" fill="#334155">documentos, jobs e outbox</text>
+<text xml:space="preserve" text-anchor="middle" x="732.26" y="-562.36" font-family="Arial" font-size="11.00" fill="#334155">[JDBC + JPA / SQL]</text>
+</g>
+<!-- ml&#45;&gt;models -->
+<g id="edge13" class="edge">
+<title>ml&#45;&gt;models</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M756.91,-356.49C737.07,-341.06 722,-329.33 722,-329.33 722,-329.33 587.84,-256.85 483.55,-200.5"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="484.89,-198.43 477.56,-197.26 482.56,-202.74 484.89,-198.43"/>
+<text xml:space="preserve" text-anchor="middle" x="734.39" y="-292.43" font-family="Arial" font-size="11.00" fill="#334155">Consulta versão e carrega</text>
+<text xml:space="preserve" text-anchor="middle" x="734.39" y="-279.23" font-family="Arial" font-size="11.00" fill="#334155">artefato</text>
+<text xml:space="preserve" text-anchor="middle" x="734.39" y="-266.03" font-family="Arial" font-size="11.00" fill="#334155">[joblib / SQLite]</text>
+</g>
+<!-- ai&#45;&gt;core -->
+<g id="edge7" class="edge">
+<title>ai&#45;&gt;core</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1013.31,-511.27C982.35,-537.02 955.84,-559.06 955.84,-559.06 955.84,-559.06 927,-598.66 927,-598.66 927,-598.66 916.69,-607.38 902.16,-619.66"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="900.72,-617.66 896.96,-624.05 903.89,-621.4 900.72,-617.66"/>
+<text xml:space="preserve" text-anchor="middle" x="1002.92" y="-588.76" font-family="Arial" font-size="11.00" fill="#334155">Invoca ferramentas</text>
+<text xml:space="preserve" text-anchor="middle" x="1002.92" y="-575.56" font-family="Arial" font-size="11.00" fill="#334155">autorizadas</text>
+<text xml:space="preserve" text-anchor="middle" x="1002.92" y="-562.36" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / REST]</text>
+</g>
+<!-- ai&#45;&gt;ollama -->
+<g id="edge9" class="edge">
+<title>ai&#45;&gt;ollama</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1035.66,-350.05C994.73,-305.58 944.12,-250.63 904.37,-207.45"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="906.25,-205.88 899.71,-202.39 902.65,-209.2 906.25,-205.88"/>
+<text xml:space="preserve" text-anchor="middle" x="1039.54" y="-292.43" font-family="Arial" font-size="11.00" fill="#334155">Gera respostas e</text>
+<text xml:space="preserve" text-anchor="middle" x="1039.54" y="-279.23" font-family="Arial" font-size="11.00" fill="#334155">embeddings</text>
+<text xml:space="preserve" text-anchor="middle" x="1039.54" y="-266.03" font-family="Arial" font-size="11.00" fill="#334155">[HTTP / Ollama API]</text>
+</g>
+<!-- ai&#45;&gt;vectordb -->
+<g id="edge8" class="edge">
+<title>ai&#45;&gt;vectordb</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M1105.48,-350.05C1104.05,-317.58 1102.37,-279.51 1100.82,-244.52"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="1103.28,-244.72 1100.53,-237.83 1098.39,-244.94 1103.28,-244.72"/>
+<text xml:space="preserve" text-anchor="middle" x="1172.06" y="-292.43" font-family="Arial" font-size="11.00" fill="#334155">Mantém e consulta contexto</text>
+<text xml:space="preserve" text-anchor="middle" x="1172.06" y="-279.23" font-family="Arial" font-size="11.00" fill="#334155">documental</text>
+<text xml:space="preserve" text-anchor="middle" x="1172.06" y="-266.03" font-family="Arial" font-size="11.00" fill="#334155">[JDBC / pgvector]</text>
+</g>
+<!-- worker&#45;&gt;broker -->
+<g id="edge11" class="edge">
+<title>worker&#45;&gt;broker</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" stroke-dasharray="5,2" d="M187.83,-625.46C195.15,-591.75 202.25,-559.06 202.25,-559.06 202.25,-559.06 225.6,-536.65 252.72,-510.63"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="254.37,-512.44 257.73,-505.83 250.98,-508.91 254.37,-512.44"/>
+<text xml:space="preserve" text-anchor="middle" x="270.12" y="-588.76" font-family="Arial" font-size="11.00" fill="#334155">Consome pedidos e publica</text>
+<text xml:space="preserve" text-anchor="middle" x="270.12" y="-575.56" font-family="Arial" font-size="11.00" fill="#334155">resultados</text>
+<text xml:space="preserve" text-anchor="middle" x="270.12" y="-562.36" font-family="Arial" font-size="11.00" fill="#334155">[AMQP]</text>
+</g>
+<!-- worker&#45;&gt;models -->
+<g id="edge12" class="edge">
+<title>worker&#45;&gt;models</title>
+<path fill="none" stroke="#5b6775" stroke-width="1.1" d="M131.94,-625.43C107.4,-580.74 80.66,-532.06 80.66,-532.06 80.66,-532.06 80.66,-329.33 80.66,-329.33 80.66,-329.33 166.01,-270.7 242.86,-217.9"/>
+<polygon fill="#5b6775" stroke="#5b6775" stroke-width="1.1" points="244.03,-220.07 248.42,-214.08 241.26,-216.03 244.03,-220.07"/>
+<text xml:space="preserve" text-anchor="middle" x="143.33" y="-440.6" font-family="Arial" font-size="11.00" fill="#334155">Grava artefato e promove</text>
+<text xml:space="preserve" text-anchor="middle" x="143.33" y="-427.4" font-family="Arial" font-size="11.00" fill="#334155">versão ativa</text>
+<text xml:space="preserve" text-anchor="middle" x="143.33" y="-414.2" font-family="Arial" font-size="11.00" fill="#334155">[joblib / SQLite]</text>
+</g>
+<!-- collaborator -->
+<g id="node1" class="node">
+<title>collaborator</title>
+<ellipse fill="#08427b" stroke="#1c5d99" stroke-width="1.1" cx="809" cy="-1445.03" rx="159.47" ry="76.25"/>
+<text xml:space="preserve" text-anchor="start" x="761.44" y="-1474.23" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Colaborador</text>
+<text xml:space="preserve" text-anchor="start" x="787.6" y="-1445.43" font-family="Arial" font-size="11.00" fill="#ffffff">[Pessoa]</text>
+<text xml:space="preserve" text-anchor="start" x="716.95" y="-1419.23" font-family="Arial" font-size="12.00" fill="#ffffff">Avalia competências e desenvolve</text>
+<text xml:space="preserve" text-anchor="start" x="738.95" y="-1404.83" font-family="Arial" font-size="12.00" fill="#ffffff">seu plano de capacitação.</text>
+</g>
+<!-- spa -->
+<g id="node2" class="node">
+<title>spa</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="921.76,-1255.18 696.24,-1255.18 696.24,-1107.74 921.76,-1107.74 921.76,-1255.18"/>
+<text xml:space="preserve" text-anchor="start" x="755.23" y="-1230.46" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Frontend Web</text>
+<text xml:space="preserve" text-anchor="start" x="782.1" y="-1201.66" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="764.37" y="-1176.46" font-family="Arial" font-size="11.00" fill="#ffffff">Vue 3 / JavaScript</text>
+<text xml:space="preserve" text-anchor="start" x="741.63" y="-1150.26" font-family="Arial" font-size="12.00" fill="#ffffff">Interface de capacitação,</text>
+<text xml:space="preserve" text-anchor="start" x="734.62" y="-1135.86" font-family="Arial" font-size="12.00" fill="#ffffff">avaliações, fontes, planos e</text>
+<text xml:space="preserve" text-anchor="start" x="759.3" y="-1121.46" font-family="Arial" font-size="12.00" fill="#ffffff">acompanhamento.</text>
+</g>
+<!-- web -->
+<g id="node3" class="node">
+<title>web</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="921.76,-1014.14 696.24,-1014.14 696.24,-866.7 921.76,-866.7 921.76,-1014.14"/>
+<text xml:space="preserve" text-anchor="start" x="764.98" y="-989.42" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Web Server</text>
+<text xml:space="preserve" text-anchor="start" x="782.1" y="-960.62" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="794.94" y="-935.42" font-family="Arial" font-size="11.00" fill="#ffffff">Nginx</text>
+<text xml:space="preserve" text-anchor="start" x="728.62" y="-909.22" font-family="Arial" font-size="12.00" fill="#ffffff">Entrega os arquivos da SPA e</text>
+<text xml:space="preserve" text-anchor="start" x="722.61" y="-894.82" font-family="Arial" font-size="12.00" fill="#ffffff">encaminha as chamadas /api ao</text>
+<text xml:space="preserve" text-anchor="start" x="794.33" y="-880.42" font-family="Arial" font-size="12.00" fill="#ffffff">Core.</text>
+</g>
+<!-- core -->
+<g id="node4" class="node">
+<title>core</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="921.76,-773.1 696.24,-773.1 696.24,-625.66 921.76,-625.66 921.76,-773.1"/>
+<text xml:space="preserve" text-anchor="start" x="790.77" y="-748.38" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Core</text>
+<text xml:space="preserve" text-anchor="start" x="782.1" y="-719.58" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="751.82" y="-694.38" font-family="Arial" font-size="11.00" fill="#ffffff">Java 21 / Spring Boot 4</text>
+<text xml:space="preserve" text-anchor="start" x="725.94" y="-668.18" font-family="Arial" font-size="12.00" fill="#ffffff">Regras de negócio, identidade,</text>
+<text xml:space="preserve" text-anchor="start" x="728.95" y="-653.78" font-family="Arial" font-size="12.00" fill="#ffffff">consentimento, documentos e</text>
+<text xml:space="preserve" text-anchor="start" x="744.62" y="-639.38" font-family="Arial" font-size="12.00" fill="#ffffff">pedidos de treinamento.</text>
+</g>
+<!-- ml -->
+<g id="node5" class="node">
+<title>ml</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="963.76,-504.42 738.24,-504.42 738.24,-356.98 963.76,-356.98 963.76,-504.42"/>
+<text xml:space="preserve" text-anchor="start" x="823.89" y="-479.7" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">ML API</text>
+<text xml:space="preserve" text-anchor="start" x="824.1" y="-450.9" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="778.86" y="-425.7" font-family="Arial" font-size="11.00" fill="#ffffff">Python / FastAPI / scikit&#45;learn</text>
+<text xml:space="preserve" text-anchor="start" x="760.29" y="-399.5" font-family="Arial" font-size="12.00" fill="#ffffff">Classifica competências usando a</text>
+<text xml:space="preserve" text-anchor="start" x="778.96" y="-385.1" font-family="Arial" font-size="12.00" fill="#ffffff">versão ativa do modelo em</text>
+<text xml:space="preserve" text-anchor="start" x="826" y="-370.7" font-family="Arial" font-size="12.00" fill="#ffffff">memória.</text>
+</g>
+<!-- ai -->
+<g id="node6" class="node">
+<title>ai</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="1221.76,-511.02 996.24,-511.02 996.24,-350.38 1221.76,-350.38 1221.76,-511.02"/>
+<text xml:space="preserve" text-anchor="start" x="1050.32" y="-486.3" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">AI Orchestrator</text>
+<text xml:space="preserve" text-anchor="start" x="1082.1" y="-457.5" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="1035.93" y="-432.3" font-family="Arial" font-size="11.00" fill="#ffffff">Java 21 / Spring Boot / Spring</text>
+<text xml:space="preserve" text-anchor="start" x="1103.8" y="-419.1" font-family="Arial" font-size="11.00" fill="#ffffff">AI</text>
+<text xml:space="preserve" text-anchor="start" x="1010.27" y="-392.9" font-family="Arial" font-size="12.00" fill="#ffffff">Indexa documentos e coordena RAG</text>
+<text xml:space="preserve" text-anchor="start" x="1031.63" y="-378.5" font-family="Arial" font-size="12.00" fill="#ffffff">e orientação por ferramentas</text>
+<text xml:space="preserve" text-anchor="start" x="1076.31" y="-364.1" font-family="Arial" font-size="12.00" fill="#ffffff">autorizadas.</text>
+</g>
+<!-- worker -->
+<g id="node7" class="node">
+<title>worker</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="284.76,-773.1 59.24,-773.1 59.24,-625.66 284.76,-625.66 284.76,-773.1"/>
+<text xml:space="preserve" text-anchor="start" x="110.66" y="-748.38" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Training Worker</text>
+<text xml:space="preserve" text-anchor="start" x="145.1" y="-719.58" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="109.34" y="-694.38" font-family="Arial" font-size="11.00" fill="#ffffff">Python / pika / scikit&#45;learn</text>
+<text xml:space="preserve" text-anchor="start" x="80.95" y="-668.18" font-family="Arial" font-size="12.00" fill="#ffffff">Processa pedidos de treinamento,</text>
+<text xml:space="preserve" text-anchor="start" x="99.62" y="-653.78" font-family="Arial" font-size="12.00" fill="#ffffff">avalia e publica versões de</text>
+<text xml:space="preserve" text-anchor="start" x="147.65" y="-639.38" font-family="Arial" font-size="12.00" fill="#ffffff">modelos.</text>
+</g>
+<!-- broker -->
+<g id="node8" class="node">
+<title>broker</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="447.76,-504.42 222.24,-504.42 222.24,-356.98 447.76,-356.98 447.76,-504.42"/>
+<text xml:space="preserve" text-anchor="start" x="249.64" y="-479.7" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Broker de treinamento</text>
+<text xml:space="preserve" text-anchor="start" x="308.1" y="-450.9" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="310.24" y="-425.7" font-family="Arial" font-size="11.00" fill="#ffffff">RabbitMQ</text>
+<text xml:space="preserve" text-anchor="start" x="249.61" y="-399.5" font-family="Arial" font-size="12.00" fill="#ffffff">Mensageria durável de pedidos,</text>
+<text xml:space="preserve" text-anchor="start" x="267.96" y="-385.1" font-family="Arial" font-size="12.00" fill="#ffffff">resultados, retentativas e</text>
+<text xml:space="preserve" text-anchor="start" x="317.32" y="-370.7" font-family="Arial" font-size="12.00" fill="#ffffff">falhas.</text>
+</g>
+<!-- ollama -->
+<g id="node9" class="node">
+<title>ollama</title>
+<polygon fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" points="950.76,-200.89 725.24,-200.89 725.24,-67.84 950.76,-67.84 950.76,-200.89"/>
+<text xml:space="preserve" text-anchor="start" x="779.76" y="-176.16" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Inferência local</text>
+<text xml:space="preserve" text-anchor="start" x="811.1" y="-147.37" font-family="Arial" font-size="11.00" fill="#ffffff">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="820.58" y="-122.17" font-family="Arial" font-size="11.00" fill="#ffffff">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="754.28" y="-95.97" font-family="Arial" font-size="12.00" fill="#ffffff">Gera texto com qwen2.5:1.5b e</text>
+<text xml:space="preserve" text-anchor="start" x="763.64" y="-81.57" font-family="Arial" font-size="12.00" fill="#ffffff">embeddings com all&#45;minilm.</text>
+</g>
+<!-- coredb -->
+<g id="node10" class="node">
+<title>coredb</title>
+<path fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" d="M705.76,-513.63C705.76,-523.8 655.22,-532.06 593,-532.06 530.78,-532.06 480.24,-523.8 480.24,-513.63 480.24,-513.63 480.24,-347.76 480.24,-347.76 480.24,-337.59 530.78,-329.33 593,-329.33 655.22,-329.33 705.76,-337.59 705.76,-347.76 705.76,-347.76 705.76,-513.63 705.76,-513.63"/>
+<path fill="none" stroke="#1c5d99" stroke-width="1.1" d="M705.76,-513.63C705.76,-503.46 655.22,-495.2 593,-495.2 530.78,-495.2 480.24,-503.46 480.24,-513.63"/>
+<text xml:space="preserve" text-anchor="start" x="524.54" y="-479.7" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Dados de negócio</text>
+<text xml:space="preserve" text-anchor="start" x="541.94" y="-450.9" font-family="Arial" font-size="11.00" fill="#ffffff">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="540.11" y="-425.7" font-family="Arial" font-size="11.00" fill="#ffffff">PostgreSQL / af_core</text>
+<text xml:space="preserve" text-anchor="start" x="506.3" y="-399.5" font-family="Arial" font-size="12.00" fill="#ffffff">Persiste cadastros, gamificação,</text>
+<text xml:space="preserve" text-anchor="start" x="526.63" y="-385.1" font-family="Arial" font-size="12.00" fill="#ffffff">avaliações, documentos,</text>
+<text xml:space="preserve" text-anchor="start" x="510.28" y="-370.7" font-family="Arial" font-size="12.00" fill="#ffffff">consentimentos, jobs e outbox.</text>
+</g>
+<!-- vectordb -->
+<g id="node11" class="node">
+<title>vectordb</title>
+<path fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" d="M1208.76,-217.3C1208.76,-227.47 1158.22,-235.73 1096,-235.73 1033.78,-235.73 983.24,-227.47 983.24,-217.3 983.24,-217.3 983.24,-51.43 983.24,-51.43 983.24,-41.26 1033.78,-33 1096,-33 1158.22,-33 1208.76,-41.26 1208.76,-51.43 1208.76,-51.43 1208.76,-217.3 1208.76,-217.3"/>
+<path fill="none" stroke="#1c5d99" stroke-width="1.1" d="M1208.76,-217.3C1208.76,-207.13 1158.22,-198.87 1096,-198.87 1033.78,-198.87 983.24,-207.13 983.24,-217.3"/>
+<text xml:space="preserve" text-anchor="start" x="1023.54" y="-183.37" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Índice documental</text>
+<text xml:space="preserve" text-anchor="start" x="1044.94" y="-154.56" font-family="Arial" font-size="11.00" fill="#ffffff">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="1023.85" y="-129.37" font-family="Arial" font-size="11.00" fill="#ffffff">PostgreSQL / pgvector / af_ai</text>
+<text xml:space="preserve" text-anchor="start" x="1005.95" y="-103.17" font-family="Arial" font-size="12.00" fill="#ffffff">Armazena trechos, metadados de</text>
+<text xml:space="preserve" text-anchor="start" x="1026.29" y="-88.77" font-family="Arial" font-size="12.00" fill="#ffffff">acesso e embeddings dos</text>
+<text xml:space="preserve" text-anchor="start" x="1061.65" y="-74.36" font-family="Arial" font-size="12.00" fill="#ffffff">documentos.</text>
+</g>
+<!-- models -->
+<g id="node12" class="node">
+<title>models</title>
+<path fill="#1168bd" stroke="#1c5d99" stroke-width="1.1" d="M475.79,-217.3C475.79,-227.47 425.23,-235.73 363,-235.73 300.77,-235.73 250.21,-227.47 250.21,-217.3 250.21,-217.3 250.21,-51.43 250.21,-51.43 250.21,-41.26 300.77,-33 363,-33 425.23,-33 475.79,-41.26 475.79,-51.43 475.79,-51.43 475.79,-217.3 475.79,-217.3"/>
+<path fill="none" stroke="#1c5d99" stroke-width="1.1" d="M475.79,-217.3C475.79,-207.13 425.23,-198.87 363,-198.87 300.77,-198.87 250.21,-207.13 250.21,-217.3"/>
+<text xml:space="preserve" text-anchor="start" x="262.97" y="-183.37" font-family="Arial" font-weight="bold" font-size="16.00" fill="#ffffff">Registry e artefatos de ML</text>
+<text xml:space="preserve" text-anchor="start" x="311.94" y="-154.56" font-family="Arial" font-size="11.00" fill="#ffffff">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="303.39" y="-129.37" font-family="Arial" font-size="11.00" fill="#ffffff">SQLite / joblib / arquivos</text>
+<text xml:space="preserve" text-anchor="start" x="274.29" y="-103.17" font-family="Arial" font-size="12.00" fill="#ffffff">Mantém resultados idempotentes</text>
+<text xml:space="preserve" text-anchor="start" x="298.97" y="-88.77" font-family="Arial" font-size="12.00" fill="#ffffff">de treino, versão ativa e</text>
+<text xml:space="preserve" text-anchor="start" x="308.3" y="-74.36" font-family="Arial" font-size="12.00" fill="#ffffff">artefatos do modelo.</text>
+</g>
+</g>
+</g>
+<g font-family="Arial, sans-serif" font-size="12" fill="#334155"><line x1="26" x2="1265" y1="1687" y2="1687" stroke="#D7DEE7"/><text x="26" y="1710">Azul: elemento em foco · cinza: dependência fora do zoom · tipo explícito no bloco · cilindro: dados</text><text x="26" y="1733">Seta: cliente/dependente → dependência · tracejada: relação AMQP · borda tracejada: limite do escopo</text><text x="26" y="1756" fill="#526174">c2-funcional · Fontes versionadas: tools/model.mjs e source/c4-codigo-*.mmd</text></g></svg>

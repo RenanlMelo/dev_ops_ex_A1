@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="696" viewBox="0 0 1180 696" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Ferramentas autorizadas do agente</title><desc id="desc">Componente: Adaptador de ferramentas · Container: AI Orchestrator. LearnerTools limita chamadas, propaga o contexto confiável e invoca o Core. Ser uma classe interna de GuidanceService não altera sua responsabilidade no C3.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Ferramentas autorizadas do agente</text><text x="30" y="94" font-size="15">Componente: Adaptador de ferramentas · Container: AI Orchestrator · Implementação atual · 2026-12-01</text></g><g transform="translate(131.5,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 376)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-376 899.09,-376 899.09,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-8C20,-8 375.79,-8 375.79,-8 381.79,-8 387.79,-14 387.79,-20 387.79,-20 387.79,-338 387.79,-338 387.79,-344 381.79,-350 375.79,-350 375.79,-350 20,-350 20,-350 14,-350 8,-344 8,-338 8,-338 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="197.9" y="-331.6" font-family="Arial" font-size="16.00" fill="#175b99">Adaptador de ferramentas</text>
+<text xml:space="preserve" text-anchor="middle" x="197.9" y="-312.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · AI Orchestrator]</text>
+</g>
+<!-- LearnerTools&#45;&gt;Request -->
+<g id="edge1" class="edge">
+<title>LearnerTools&#45;&gt;Request</title>
+<path fill="none" stroke="#175b99" d="M365.75,-173.61C437.68,-181.2 521.1,-190 590.82,-197.35"/>
+<polygon fill="#175b99" stroke="#175b99" points="590.53,-199.79 597.75,-198.09 591.05,-194.91 590.53,-199.79"/>
+<text xml:space="preserve" text-anchor="middle" x="482.94" y="-198.76" font-family="Arial" font-size="14.00" fill="#334155">contexto confiavel</text>
+</g>
+<!-- LearnerTools&#45;&gt;RestClient -->
+<g id="edge2" class="edge">
+<title>LearnerTools&#45;&gt;RestClient</title>
+<path fill="none" stroke="#175b99" d="M365.75,-138.39C437.68,-130.8 521.1,-122 590.82,-114.65"/>
+<polygon fill="#175b99" stroke="#175b99" points="591.05,-117.09 597.75,-113.91 590.53,-112.21 591.05,-117.09"/>
+<text xml:space="preserve" text-anchor="middle" x="482.94" y="-138.48" font-family="Arial" font-size="14.00" fill="#334155">chama ferramentas do Core</text>
+</g>
+<!-- Request -->
+<g id="node1" class="node">
+<title>Request</title>
+<polygon fill="#f0f2f5" stroke="none" points="599.09,-186 599.09,-240 881.09,-240 881.09,-186 599.09,-186"/>
+<text xml:space="preserve" text-anchor="start" x="704.59" y="-212.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Request</text>
+<text xml:space="preserve" text-anchor="start" x="683.06" y="-200.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;record, contexto&gt;&gt;</text>
+<polygon fill="none" stroke="#98a2b3" points="599.09,-186 599.09,-240 881.09,-240 881.09,-186 599.09,-186"/>
+</g>
+<!-- LearnerTools -->
+<g id="node2" class="node">
+<title>LearnerTools</title>
+<polygon fill="#eff5fb" stroke="none" points="30,-30.2 30,-281.8 365.79,-281.8 365.79,-30.2 30,-30.2"/>
+<text xml:space="preserve" text-anchor="start" x="140.88" y="-254.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">LearnerTools</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-211.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;RestClient core</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-193.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;Request context</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-175.2" font-family="Arial" font-size="15.00" fill="#334155">~AtomicInteger calls</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-157.2" font-family="Arial" font-size="15.00" fill="#334155">~boolean saved</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-117.2" font-family="Arial" font-size="15.00" fill="#334155">+assessments() : String</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-99.2" font-family="Arial" font-size="15.00" fill="#334155">+courses() : String</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-81.2" font-family="Arial" font-size="15.00" fill="#334155">+plan(courseIds: List&lt;Long&gt;, description:</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-63.2" font-family="Arial" font-size="15.00" fill="#334155">String) : String</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-45.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;invoke(name: String, arguments: Map) : String</text>
+<polygon fill="#175b99" stroke="#175b99" points="30,-237.2 30,-237.2 365.79,-237.2 365.79,-237.2 30,-237.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="30,-143.2 30,-143.2 365.79,-143.2 365.79,-143.2 30,-143.2"/>
+<polygon fill="none" stroke="#175b99" points="30,-30.2 30,-281.8 365.79,-281.8 365.79,-30.2 30,-30.2"/>
+</g>
+<!-- RestClient -->
+<g id="node3" class="node">
+<title>RestClient</title>
+<polygon fill="#f0f2f5" stroke="none" points="599.09,-52 599.09,-146 881.09,-146 881.09,-52 599.09,-52"/>
+<text xml:space="preserve" text-anchor="start" x="695.59" y="-118.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">RestClient</text>
+<text xml:space="preserve" text-anchor="start" x="658.04" y="-106.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;interface Spring, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="611.09" y="-67" font-family="Arial" font-size="15.00" fill="#334155">+post() : RequestBodyUriSpec</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="599.09,-93 599.09,-93 881.09,-93 881.09,-93 599.09,-93"/>
+<polygon fill="none" stroke="#98a2b3" points="599.09,-52 599.09,-146 881.09,-146 881.09,-52 599.09,-52"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="544" y2="544" stroke="#D8E0E8"/><text x="30" y="567">LearnerTools limita chamadas, propaga o contexto confiável e invoca o Core. Ser uma classe interna de GuidanceService não altera sua</text><text x="30" y="586">responsabilidade no C3.</text><text x="30" y="608">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="629">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="650">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="671">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

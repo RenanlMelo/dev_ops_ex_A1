@@ -1,0 +1,75 @@
+---
+title: "Implantação — ambiente local Docker Compose"
+---
+flowchart TB
+  spa["Frontend Web<br/>[Container · Vue 3 / JavaScript]<br/>Interface de capacitação, avaliações, fontes, planos e acompanhamento."]
+  web["Web Server<br/>[Container · Nginx]<br/>Entrega os arquivos da SPA e encaminha as chamadas /api ao Core."]
+  core["Core<br/>[Container · Java 21 / Spring Boot 4]<br/>Regras de negócio, identidade, consentimento, documentos e pedidos de treinamento."]
+  ml["ML API<br/>[Container · Python / FastAPI / scikit-learn]<br/>Classifica competências usando a versão ativa do modelo em memória."]
+  ai["AI Orchestrator<br/>[Container · Java 21 / Spring Boot / Spring AI]<br/>Indexa documentos e coordena RAG e orientação por ferramentas autorizadas."]
+  worker["Training Worker<br/>[Container · Python / pika / scikit-learn]<br/>Processa pedidos de treinamento, avalia e publica versões de modelos."]
+  broker["Broker de treinamento<br/>[Container · RabbitMQ]<br/>Mensageria durável de pedidos, resultados, retentativas e falhas."]
+  ollama["Inferência local<br/>[Container · Ollama]<br/>Gera texto com qwen2.5:1.5b e embeddings com all-minilm."]
+  init["Preparação dos modelos<br/>[Job de inicialização · Ollama CLI / ollama-init]<br/>Verifica modelos locais, baixa os faltantes e encerra após concluir."]
+  coredb[("Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Persiste cadastros, gamificação, avaliações, documentos, consentimentos, jobs e outbox.")]
+  vectordb[("Índice documental<br/>[Container de dados · PostgreSQL / pgvector / af_ai]<br/>Armazena trechos, metadados de acesso e embeddings dos documentos.")]
+  models[("Registry e artefatos de ML<br/>[Container de dados · SQLite / joblib / arquivos]<br/>Mantém resultados idempotentes de treino, versão ativa e artefatos do modelo.")]
+  prometheus["Métricas<br/>[Container · Prometheus]<br/>Coleta indicadores HTTP de Core, ML API e AI Orchestrator."]
+  grafana["Dashboards<br/>[Container · Grafana]<br/>Apresenta disponibilidade, latência e erros dos serviços."]
+  subgraph host["Computador local · ambiente de desenvolvimento"]
+    subgraph browser["Navegador · Frontend Web"]
+      spa
+    end
+    subgraph docker["Docker Desktop / Linux containers · projeto dev_ops_af"]
+      web
+      core
+      ml
+      ai
+      worker
+      broker
+      ollama
+      init
+      prometheus
+      grafana
+      models
+      subgraph postgres["Container postgres:5432 · um processo PostgreSQL"]
+        coredb
+        vectordb
+      end
+    end
+  end
+  spa -->|"Acessa frontend: porta publicada 18082 [HTTP]"| web
+  web -->|"Encaminha /api para app:8080 [HTTP / REST]"| core
+  core -->|"Chama ml:8000 [HTTP / JSON]"| ml
+  core -->|"Chama ai:8080 [HTTP / JSON]"| ai
+  ai -->|"Invoca app:8080/af/tools [HTTP / REST]"| core
+  core -->|"Usa banco af_core em postgres:5432 [SQL]"| coredb
+  ai -->|"Usa banco af_ai em postgres:5432 [SQL / pgvector]"| vectordb
+  core -.->|"Publica e consome em rabbitmq:5672 [AMQP]"| broker
+  worker -.->|"Publica e consome em rabbitmq:5672 [AMQP]"| broker
+  ai -->|"Gera em ollama:11434 [HTTP]"| ollama
+  init -->|"Prepara modelos no início [HTTP / CLI]"| ollama
+  worker -->|"Grava no volume af-models [Arquivos / SQLite]"| models
+  ml -->|"Lê o volume af-models [Arquivos / SQLite]"| models
+  grafana -->|"Consulta prometheus:9090 [HTTP / PromQL]"| prometheus
+  prometheus -->|"Coleta app:8080 [HTTP / scrape]"| core
+  prometheus -->|"Coleta ai:8080 [HTTP / scrape]"| ai
+  prometheus -->|"Coleta ml:8000 [HTTP / scrape]"| ml
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class spa focus
+  class web focus
+  class core focus
+  class ml focus
+  class ai focus
+  class worker focus
+  class broker focus
+  class ollama focus
+  class init focus
+  class coredb focus
+  class vectordb focus
+  class models focus
+  class prometheus focus
+  class grafana focus

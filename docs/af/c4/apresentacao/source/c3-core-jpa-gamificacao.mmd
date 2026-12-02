@@ -1,0 +1,19 @@
+---
+title: "Persistência dos módulos de gamificação"
+---
+flowchart TB
+  achievements["Conquistas e progresso<br/>[Componente · Java / JPA]<br/>Calcula prêmios da conclusão."]
+  ranking["Ranking<br/>[Componente · Java / JPA]<br/>Mantém a projeção de pontos."]
+  wallet["Carteira<br/>[Componente · Java / JPA]<br/>Controla lançamentos e saldo."]
+  rewards["Recompensas<br/>[Componente · Java / JPA]<br/>Registra resgates e débito."]
+  coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+  subgraph scope["Core · Container"]
+    achievements
+    ranking
+    wallet
+    rewards
+  end
+  achievements -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  ranking -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  wallet -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  rewards -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb

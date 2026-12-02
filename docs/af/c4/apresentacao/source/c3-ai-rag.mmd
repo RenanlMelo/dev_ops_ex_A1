@@ -1,0 +1,22 @@
+---
+title: "RAG, vetores e geração com contexto"
+---
+flowchart LR
+  ai_rag["Indexação e RAG<br/>[Componente · Spring AI]<br/>Recupera contexto autorizado."]
+  ai_vectors["Adapter vetorial<br/>[Componente · PgVectorStore]<br/>Busca e grava os chunks."]
+  ai_embeddings["Embeddings<br/>[Componente · EmbeddingModel]<br/>Obtém vetores de texto."]
+  ai_chat["Cliente de geração<br/>[Componente · ChatClient]<br/>Solicita texto e propostas."]
+  vectordb["Índice documental<br/>[Container de dados · PostgreSQL / pgvector]<br/>Chunks, vetores e metadados."]
+  ollama["Ollama<br/>[Container · Ollama]<br/>Geração e embeddings locais."]
+  subgraph scope["AI Orchestrator · Container"]
+    ai_rag
+    ai_vectors
+    ai_embeddings
+    ai_chat
+  end
+  ai_rag -->|"Grava chunks ou busca contexto filtrado [Java / em processo]"| ai_vectors
+  ai_vectors -->|"Solicita vetores de texto e consulta [Java / em processo]"| ai_embeddings
+  ai_rag -->|"Gera recomendação com fontes recuperadas [Java / em processo]"| ai_chat
+  ai_vectors -->|"Grava e consulta embeddings e metadados [JDBC / pgvector]"| vectordb
+  ai_embeddings -->|"Obtém embeddings via all-minilm [HTTP / Ollama API]"| ollama
+  ai_chat -->|"Solicita geração via qwen2.5:1.5b [HTTP / Ollama API]"| ollama

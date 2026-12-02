@@ -1,0 +1,44 @@
+classDiagram
+    direction LR
+    class AfController {
+        -AfTrainingService training
+        ~train(request: HttpServletRequest) ResponseEntity
+        ~jobs(request: HttpServletRequest) Object
+        ~job(request: HttpServletRequest, id: String) Object
+    }
+    class AfTrainingService {
+        -AfStore store
+        +create(user: AfIdentity.User) Map
+        ~jobs(user: AfIdentity.User) List
+        ~job(user: AfIdentity.User, id: String) Map
+        +result(event: Map) void
+    }
+    class AfMessaging {
+        -AfStore store
+        -RabbitTemplate rabbit
+        -AfTrainingService training
+        ~afQueues() Declarables
+        +publish() void
+        +result(message: Message) void
+    }
+    class AfStore {
+        +jdbc() JdbcTemplate
+        +list(sql, args) List
+        +encode(value) String
+        +decode(value) Map
+    }
+    class RabbitTemplate {
+        <<biblioteca>>
+        +send(exchange, routingKey, message, correlation) void
+    }
+    class CorrelationData {
+        <<biblioteca>>
+        +getFuture() CompletableFuture
+        +getReturned() ReturnedMessage
+    }
+    AfController --> AfTrainingService : cria e consulta pedidos
+    AfTrainingService --> AfStore : job e outbox na mesma transacao
+    AfMessaging --> AfStore : consulta pendentes e marca entrega
+    AfMessaging --> RabbitTemplate : publica pedido
+    AfMessaging ..> CorrelationData : aguarda confirmacao e verifica retorno
+    AfMessaging --> AfTrainingService : encaminha evento de resultado

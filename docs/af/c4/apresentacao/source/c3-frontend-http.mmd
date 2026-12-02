@@ -1,0 +1,21 @@
+---
+title: "Um cliente HTTP para as áreas da interface"
+---
+flowchart LR
+  ui_af["Área da AF<br/>[Componente · Vue / AfApp.vue]<br/>Apresenta os fluxos da AF."]
+  ui_courses["Área de cursos<br/>[Componente · Vue / App.vue]<br/>Busca e andamento dos cursos."]
+  ui_game["Painel de gamificação<br/>[Componente · Vue / GamificationPanel]<br/>Ranking, moedas e resgates."]
+  ui_http["Cliente HTTP<br/>[Componente · JavaScript / Fetch]<br/>Propaga Bearer e trata erros."]
+  web["Entrada web<br/>[Container · Nginx]<br/>Entrega a SPA e encaminha /api."]
+  subgraph scope["Frontend Web · Container"]
+    ui_af
+    ui_courses
+    ui_game
+    ui_http
+  end
+  ui_af -->|"Renderiza a área anterior para ADMIN [Vue / composição]"| ui_courses
+  ui_courses -->|"Renderiza o painel de progresso [Vue / composição]"| ui_game
+  ui_af -->|"Executa operações autenticadas [JavaScript / chamadas]"| ui_http
+  ui_courses -->|"Consulta e conclui cursos [JavaScript / chamadas]"| ui_http
+  ui_game -->|"Consulta e resgata recompensas [JavaScript / chamadas]"| ui_http
+  ui_http -->|"Chama /api com Bearer [HTTP / JSON ou multipart]"| web

@@ -1,0 +1,55 @@
+---
+title: "C4 — Nível 4 | Código — Motor compartilhado de machine learning"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: ML API; componente: Runtime de inferência
+    namespace ml_runtime {
+    class engine_py["engine.py"] {
+        <<module>>
+        MODEL_DIR
+        FEATURES
+        _cached
+        initialize()
+        train(job_id)
+        current()
+        registry()
+        classify(scores)
+    }
+    }
+    class app_py["app.py"] {
+        <<module>>
+        lifespan(application)
+        classify(body)
+    }
+    class worker_py["worker.py"] {
+        <<module>>
+        consume(channel, method, properties, body)
+    }
+    class DecisionTreeClassifier {
+        <<scikit-learn>>
+        fit(x_train, y_train)
+        predict(x)
+        predict_proba(x)
+    }
+    class SQLiteConnection {
+        <<sqlite3 library>>
+        execute(sql, parameters)
+    }
+    class Joblib {
+        <<library module>>
+        dump(model, filename)
+        load(filename)
+    }
+    app_py ..> engine_py : inicializa e classifica
+    worker_py ..> engine_py : executa train
+    engine_py ..> DecisionTreeClassifier : treino e inferencia
+    engine_py ..> SQLiteConnection : idempotencia e versao ativa
+    engine_py ..> Joblib : persiste e carrega artefato
+    style app_py fill:#F0F2F5,stroke:#98A2B3
+    style worker_py fill:#F0F2F5,stroke:#98A2B3
+    style engine_py fill:#EFF5FB,stroke:#175B99
+    style DecisionTreeClassifier fill:#F0F2F5,stroke:#98A2B3
+    style SQLiteConnection fill:#F0F2F5,stroke:#98A2B3
+    style Joblib fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."

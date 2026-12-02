@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="718" viewBox="0 0 1180 718" role="img" aria-labelledby="title desc"><title id="title">C3 — Persistência dos módulos de aprendizagem</title><desc id="desc">Escopo: Core. Cada módulo tem repositories JPA próprios; não há um repository genérico compartilhado.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C3</text><text x="30" y="67" font-size="27" font-weight="bold">Persistência dos módulos de aprendizagem</text><text x="30" y="94" font-size="15">Escopo: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(168.5,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 483.75)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-483.75 828.4,-483.75 828.4,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-269.75C20,-269.75 794,-269.75 794,-269.75 800,-269.75 806,-275.75 806,-281.75 806,-281.75 806,-449.35 806,-449.35 806,-455.35 800,-461.35 794,-461.35 794,-461.35 20,-461.35 20,-461.35 14,-461.35 8,-455.35 8,-449.35 8,-449.35 8,-281.75 8,-281.75 8,-275.75 14,-269.75 20,-269.75"/>
+<text xml:space="preserve" text-anchor="middle" x="407" y="-444.75" font-family="Arial" font-size="14.00" fill="#526174">Core · Container</text>
+</g>
+<!-- students&#45;&gt;coredb -->
+<g id="edge1" class="edge">
+<title>students&#45;&gt;coredb</title>
+<path fill="none" stroke="#175b99" d="M200.87,-289.56C241.24,-247.36 287.17,-199.35 287.17,-199.35 287.17,-199.35 297.34,-189.91 311.76,-176.53"/>
+<polygon fill="#175b99" stroke="#175b99" points="313.14,-178.59 316.61,-172.04 309.81,-175 313.14,-178.59"/>
+<text xml:space="preserve" text-anchor="middle" x="342.08" y="-250.05" font-family="Arial" font-size="13.00" fill="#334155">Persiste e consulta</text>
+<text xml:space="preserve" text-anchor="middle" x="342.08" y="-234.45" font-family="Arial" font-size="13.00" fill="#334155">dados próprios do</text>
+<text xml:space="preserve" text-anchor="middle" x="342.08" y="-218.85" font-family="Arial" font-size="13.00" fill="#334155">módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="342.08" y="-203.25" font-family="Arial" font-size="13.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- courses&#45;&gt;coredb -->
+<g id="edge2" class="edge">
+<title>courses&#45;&gt;coredb</title>
+<path fill="none" stroke="#175b99" d="M407,-289.26C407,-257.49 407,-218.29 407,-182.96"/>
+<polygon fill="#175b99" stroke="#175b99" points="409.45,-183.06 407,-176.06 404.55,-183.06 409.45,-183.06"/>
+<text xml:space="preserve" text-anchor="middle" x="461.92" y="-250.05" font-family="Arial" font-size="13.00" fill="#334155">Persiste e consulta</text>
+<text xml:space="preserve" text-anchor="middle" x="461.92" y="-234.45" font-family="Arial" font-size="13.00" fill="#334155">dados próprios do</text>
+<text xml:space="preserve" text-anchor="middle" x="461.92" y="-218.85" font-family="Arial" font-size="13.00" fill="#334155">módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="461.92" y="-203.25" font-family="Arial" font-size="13.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- enrollments&#45;&gt;coredb -->
+<g id="edge3" class="edge">
+<title>enrollments&#45;&gt;coredb</title>
+<path fill="none" stroke="#175b99" d="M613.19,-289.56C572.88,-247.36 527,-199.35 527,-199.35 527,-199.35 516.81,-189.91 502.37,-176.53"/>
+<polygon fill="#175b99" stroke="#175b99" points="504.32,-175 497.52,-172.04 500.99,-178.59 504.32,-175"/>
+<text xml:space="preserve" text-anchor="middle" x="637.55" y="-250.05" font-family="Arial" font-size="13.00" fill="#334155">Persiste e consulta</text>
+<text xml:space="preserve" text-anchor="middle" x="637.55" y="-234.45" font-family="Arial" font-size="13.00" fill="#334155">dados próprios do</text>
+<text xml:space="preserve" text-anchor="middle" x="637.55" y="-218.85" font-family="Arial" font-size="13.00" fill="#334155">módulo</text>
+<text xml:space="preserve" text-anchor="middle" x="637.55" y="-203.25" font-family="Arial" font-size="13.00" fill="#334155">[JPA / SQL]</text>
+</g>
+<!-- students -->
+<g id="node1" class="node">
+<title>students</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M241.76,-416.55C241.76,-416.55 40.24,-416.55 40.24,-416.55 34.24,-416.55 28.24,-410.55 28.24,-404.55 28.24,-404.55 28.24,-301.75 28.24,-301.75 28.24,-295.75 34.24,-289.75 40.24,-289.75 40.24,-289.75 241.76,-289.75 241.76,-289.75 247.76,-289.75 253.76,-295.75 253.76,-301.75 253.76,-301.75 253.76,-404.55 253.76,-404.55 253.76,-410.55 247.76,-416.55 241.76,-416.55"/>
+<text xml:space="preserve" text-anchor="start" x="108.81" y="-389.85" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Alunos</text>
+<text xml:space="preserve" text-anchor="start" x="103.31" y="-359.15" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="128.33" y="-332.75" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="62.22" y="-303.35" font-family="Arial" font-size="15.00" fill="#334155">Mantém alunos e locks.</text>
+</g>
+<!-- courses -->
+<g id="node2" class="node">
+<title>courses</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M507.76,-416.55C507.76,-416.55 306.24,-416.55 306.24,-416.55 300.24,-416.55 294.24,-410.55 294.24,-404.55 294.24,-404.55 294.24,-301.75 294.24,-301.75 294.24,-295.75 300.24,-289.75 306.24,-289.75 306.24,-289.75 507.76,-289.75 507.76,-289.75 513.76,-289.75 519.76,-295.75 519.76,-301.75 519.76,-301.75 519.76,-404.55 519.76,-404.55 519.76,-410.55 513.76,-416.55 507.76,-416.55"/>
+<text xml:space="preserve" text-anchor="start" x="324.65" y="-389.85" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Catálogo e cursos</text>
+<text xml:space="preserve" text-anchor="start" x="369.31" y="-359.15" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="394.33" y="-332.75" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="315.71" y="-303.35" font-family="Arial" font-size="15.00" fill="#334155">Fornece cursos e seus IDs.</text>
+</g>
+<!-- enrollments -->
+<g id="node3" class="node">
+<title>enrollments</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M773.76,-416.55C773.76,-416.55 572.24,-416.55 572.24,-416.55 566.24,-416.55 560.24,-410.55 560.24,-404.55 560.24,-404.55 560.24,-301.75 560.24,-301.75 560.24,-295.75 566.24,-289.75 572.24,-289.75 572.24,-289.75 773.76,-289.75 773.76,-289.75 779.76,-289.75 785.76,-295.75 785.76,-301.75 785.76,-301.75 785.76,-404.55 785.76,-404.55 785.76,-410.55 779.76,-416.55 773.76,-416.55"/>
+<text xml:space="preserve" text-anchor="start" x="623.37" y="-389.85" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Matrículas</text>
+<text xml:space="preserve" text-anchor="start" x="635.31" y="-359.15" font-family="Arial" font-size="12.00" fill="#334155">[Componente]</text>
+<text xml:space="preserve" text-anchor="start" x="660.33" y="-332.75" font-family="Arial" font-size="12.00" fill="#334155">Java</text>
+<text xml:space="preserve" text-anchor="start" x="586.71" y="-303.35" font-family="Arial" font-size="15.00" fill="#334155">Inscreve e conclui cursos.</text>
+</g>
+<!-- coredb -->
+<g id="node4" class="node">
+<title>coredb</title>
+<path fill="#f0f2f5" stroke="#98a2b3" stroke-width="1.2" d="M519.76,-158.5C519.76,-167.25 469.22,-174.35 407,-174.35 344.78,-174.35 294.24,-167.25 294.24,-158.5 294.24,-158.5 294.24,-15.85 294.24,-15.85 294.24,-7.1 344.78,0 407,0 469.22,0 519.76,-7.1 519.76,-15.85 519.76,-15.85 519.76,-158.5 519.76,-158.5"/>
+<path fill="none" stroke="#98a2b3" stroke-width="1.2" d="M519.76,-158.5C519.76,-149.75 469.22,-142.65 407,-142.65 344.78,-142.65 294.24,-149.75 294.24,-158.5"/>
+<text xml:space="preserve" text-anchor="start" x="325.71" y="-123.88" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Dados de negócio</text>
+<text xml:space="preserve" text-anchor="start" x="351.29" y="-93.17" font-family="Arial" font-size="12.00" fill="#334155">[Container de dados]</text>
+<text xml:space="preserve" text-anchor="start" x="374.32" y="-66.77" font-family="Arial" font-size="12.00" fill="#334155">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="start" x="313.2" y="-37.37" font-family="Arial" font-size="15.00" fill="#334155">Avaliações e demais dados.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="648" y2="648" stroke="#D8E0E8"/><text x="30" y="671">Cada módulo tem repositories JPA próprios; não há um repository genérico compartilhado.</text><text x="30" y="693">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

@@ -1,0 +1,26 @@
+---
+title: "Coordenação e consentimento de Aprendizagem"
+---
+flowchart LR
+  core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+  core_agents["Coordenação do agente<br/>[Componente · Java / AfAgentService]<br/>Encaminha a ferramenta."]
+  core_learning["Avaliação de competências<br/>[Componente · Java / AfLearningService]<br/>Consulta scores e classifica."]
+  core_consents["Consentimento<br/>[Componente · Java / AfLearningConsentService]<br/>Autoriza o uso do recurso."]
+  core_gateways["Cliente de ML<br/>[Componente · RestClient / AfGateways]<br/>Encaminha os scores."]
+  ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+  core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+  subgraph scope["Core · Container"]
+    core_api
+    core_agents
+    core_learning
+    core_consents
+    core_gateways
+    core_store
+  end
+  core_api -->|"Encaminha orientação e ferramentas [Java / em processo]"| core_agents
+  core_api -->|"Concede ou revoga consentimento e consulta auditoria [Java / em processo]"| core_consents
+  core_agents -->|"Solicita leitura delegada [Java / em processo]"| core_learning
+  core_agents -->|"Valida consentimento antes de orientar [Java / em processo]"| core_consents
+  core_consents -->|"Verifica consentimento e persiste auditoria [Java / em processo]"| core_store
+  core_agents -->|"Solicita orientação autorizada [Java / em processo]"| core_gateways
+  core_gateways -->|"Envia contexto autorizado [HTTP / JSON]"| ai

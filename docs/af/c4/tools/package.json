@@ -1,0 +1,19 @@
+{
+  "name": "forma-architecture-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node render.mjs",
+    "check": "node render.mjs --check",
+    "build:variations": "node render-variants.mjs",
+    "check:variations": "node render-variants.mjs --check",
+    "build:presentation": "node presentation.mjs",
+    "check:presentation": "node presentation.mjs --check"
+  },
+  "dependencies": {
+    "@viz-js/viz": "3.25.0",
+    "jsdom": "26.1.0",
+    "mermaid": "11.12.0"
+  }
+}

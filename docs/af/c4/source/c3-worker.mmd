@@ -1,0 +1,33 @@
+---
+title: "Componentes — Training Worker"
+---
+flowchart LR
+  broker["Broker de treinamento<br/>[Container · RabbitMQ]<br/>Mensageria durável de pedidos, resultados, retentativas e falhas."]
+  worker_transport["Integração AMQP<br/>[Componente · pika / worker.main e topology]<br/>Mantém conexão, declara filas e configura confirmação e prefetch."]
+  worker_consumer["Consumo e tentativas<br/>[Componente · Python / worker.consume]<br/>Valida pedidos e coordena ACK, treino, retries e DLQ."]
+  worker_train["Treino e versionamento<br/>[Componente · scikit-learn / engine.train]<br/>Treina, mede holdout e publica artefatos com registry idempotente."]
+  worker_events["Publicação de resultados<br/>[Componente · pika / worker.result e publish]<br/>Emite eventos versionados persistentes com confirmação do broker."]
+  models[("Registry e artefatos de ML<br/>[Container de dados · SQLite / joblib / arquivos]<br/>Mantém resultados idempotentes de treino, versão ativa e artefatos do modelo.")]
+  subgraph scope["Training Worker · Container"]
+    worker_transport
+    worker_consumer
+    worker_train
+    worker_events
+  end
+  worker_transport -.->|"Declara filas e mantém consumo [AMQP]"| broker
+  worker_transport -->|"Registra callback de entrega [Python / pika]"| worker_consumer
+  worker_consumer -->|"Executa treino idempotente [Python / chamadas]"| worker_train
+  worker_consumer -->|"Solicita andamento e resultado [Python / chamadas]"| worker_events
+  worker_events -.->|"Publica evento persistente confirmado [AMQP]"| broker
+  worker_consumer -.->|"Reconhece ou rejeita o pedido [AMQP]"| broker
+  worker_train -->|"Persiste artefato e promove versão [SQLite / joblib]"| models
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class broker context
+  class worker_transport component
+  class worker_consumer component
+  class worker_train component
+  class worker_events component
+  class models context

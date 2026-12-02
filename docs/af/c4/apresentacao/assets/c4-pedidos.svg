@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1391" height="655" viewBox="0 0 1391 655" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Pedidos e resultados de treinamento</title><desc id="desc">Componente: Pedidos de treinamento · Container: Core. AfTrainingService grava pedido e outbox na mesma transação e aplica resultados monotônicos. A publicação no RabbitMQ pertence a AfMessaging.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Pedidos e resultados de treinamento</text><text x="30" y="94" font-size="15">Componente: Pedidos de treinamento · Container: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 354)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-354 1333.32,-354 1333.32,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M510.93,-47C510.93,-47 838.79,-47 838.79,-47 844.79,-47 850.79,-53 850.79,-59 850.79,-59 850.79,-305 850.79,-305 850.79,-311 844.79,-317 838.79,-317 838.79,-317 510.93,-317 510.93,-317 504.93,-317 498.93,-311 498.93,-305 498.93,-305 498.93,-59 498.93,-59 498.93,-53 504.93,-47 510.93,-47"/>
+<text xml:space="preserve" text-anchor="middle" x="674.86" y="-298.6" font-family="Arial" font-size="16.00" fill="#175b99">Pedidos de treinamento</text>
+<text xml:space="preserve" text-anchor="middle" x="674.86" y="-279.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · Core]</text>
+</g>
+<!-- AfController&#45;&gt;AfTrainingService -->
+<g id="edge1" class="edge">
+<title>AfController&#45;&gt;AfTrainingService</title>
+<path fill="none" stroke="#175b99" d="M318.62,-224.03C380.24,-212.75 450.78,-199.84 512.68,-188.5"/>
+<polygon fill="#175b99" stroke="#175b99" points="513.03,-190.93 519.48,-187.26 512.15,-186.11 513.03,-190.93"/>
+<text xml:space="preserve" text-anchor="middle" x="419.33" y="-221.38" font-family="Arial" font-size="14.00" fill="#334155">cria e consulta pedidos</text>
+</g>
+<!-- AfTrainingService&#45;&gt;AfStore -->
+<g id="edge2" class="edge">
+<title>AfTrainingService&#45;&gt;AfStore</title>
+<path fill="none" stroke="#175b99" d="M828.49,-159C891.09,-159 963.28,-159 1025.38,-159"/>
+<polygon fill="#175b99" stroke="#175b99" points="1025.16,-161.45 1032.16,-159 1025.16,-156.55 1025.16,-161.45"/>
+<text xml:space="preserve" text-anchor="middle" x="931.56" y="-180" font-family="Arial" font-size="14.00" fill="#334155">job e outbox na mesma</text>
+<text xml:space="preserve" text-anchor="middle" x="931.56" y="-163.2" font-family="Arial" font-size="14.00" fill="#334155">transacao</text>
+</g>
+<!-- AfMessaging&#45;&gt;AfTrainingService -->
+<g id="edge3" class="edge">
+<title>AfMessaging&#45;&gt;AfTrainingService</title>
+<path fill="none" stroke="#175b99" d="M300.34,-90.62C366.12,-102.66 444.89,-117.08 513.1,-129.57"/>
+<polygon fill="#175b99" stroke="#175b99" points="512.55,-131.96 519.87,-130.81 513.43,-127.14 512.55,-131.96"/>
+<text xml:space="preserve" text-anchor="middle" x="419.33" y="-144.18" font-family="Arial" font-size="14.00" fill="#334155">encaminha evento de</text>
+<text xml:space="preserve" text-anchor="middle" x="419.33" y="-127.38" font-family="Arial" font-size="14.00" fill="#334155">resultado</text>
+</g>
+<!-- AfController -->
+<g id="node1" class="node">
+<title>AfController</title>
+<polygon fill="#f0f2f5" stroke="none" points="0,-170 0,-336 318.73,-336 318.73,-170 0,-170"/>
+<text xml:space="preserve" text-anchor="start" x="106.87" y="-308.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfController</text>
+<text xml:space="preserve" text-anchor="start" x="122.67" y="-296.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-257" font-family="Arial" font-size="15.00" fill="#334155">~train(request: HttpServletRequest) :</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-239" font-family="Arial" font-size="15.00" fill="#334155">ResponseEntity</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-221" font-family="Arial" font-size="15.00" fill="#334155">~jobs(request: HttpServletRequest) : Object</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-203" font-family="Arial" font-size="15.00" fill="#334155">~job(request: HttpServletRequest, id: String)</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-185" font-family="Arial" font-size="15.00" fill="#334155">: Object</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="0,-283 0,-283 318.73,-283 318.73,-283 0,-283"/>
+<polygon fill="none" stroke="#98a2b3" points="0,-170 0,-336 318.73,-336 318.73,-170 0,-170"/>
+</g>
+<!-- AfTrainingService -->
+<g id="node2" class="node">
+<title>AfTrainingService</title>
+<polygon fill="#eff5fb" stroke="none" points="520.93,-69.2 520.93,-248.8 828.79,-248.8 828.79,-69.2 520.93,-69.2"/>
+<text xml:space="preserve" text-anchor="start" x="597.84" y="-221.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfTrainingService</text>
+<text xml:space="preserve" text-anchor="start" x="532.93" y="-178.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;AfStore store</text>
+<text xml:space="preserve" text-anchor="start" x="532.93" y="-138.2" font-family="Arial" font-size="15.00" fill="#334155">+create(user: AfIdentity.User) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="532.93" y="-120.2" font-family="Arial" font-size="15.00" fill="#334155">~jobs(user: AfIdentity.User) : List</text>
+<text xml:space="preserve" text-anchor="start" x="532.93" y="-102.2" font-family="Arial" font-size="15.00" fill="#334155">~job(user: AfIdentity.User, id: String) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="532.93" y="-84.2" font-family="Arial" font-size="15.00" fill="#334155">+result(event: Map) : void</text>
+<polygon fill="#175b99" stroke="#175b99" points="520.93,-204.2 520.93,-204.2 828.79,-204.2 828.79,-204.2 520.93,-204.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="520.93,-164.2 520.93,-164.2 828.79,-164.2 828.79,-164.2 520.93,-164.2"/>
+<polygon fill="none" stroke="#175b99" points="520.93,-69.2 520.93,-248.8 828.79,-248.8 828.79,-69.2 520.93,-69.2"/>
+</g>
+<!-- AfMessaging -->
+<g id="node3" class="node">
+<title>AfMessaging</title>
+<polygon fill="#f0f2f5" stroke="none" points="18.36,0 18.36,-130 300.36,-130 300.36,0 18.36,0"/>
+<text xml:space="preserve" text-anchor="start" x="103.35" y="-102.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfMessaging</text>
+<text xml:space="preserve" text-anchor="start" x="122.67" y="-90.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="30.36" y="-51" font-family="Arial" font-size="15.00" fill="#334155">~afQueues() : Declarables</text>
+<text xml:space="preserve" text-anchor="start" x="30.36" y="-33" font-family="Arial" font-size="15.00" fill="#334155">+publish() : void</text>
+<text xml:space="preserve" text-anchor="start" x="30.36" y="-15" font-family="Arial" font-size="15.00" fill="#334155">+result(message: Message) : void</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="18.36,-77 18.36,-77 300.36,-77 300.36,-77 18.36,-77"/>
+<polygon fill="none" stroke="#98a2b3" points="18.36,0 18.36,-130 300.36,-130 300.36,0 18.36,0"/>
+</g>
+<!-- AfStore -->
+<g id="node4" class="node">
+<title>AfStore</title>
+<polygon fill="#f0f2f5" stroke="none" points="1033.32,-85 1033.32,-233 1315.32,-233 1315.32,-85 1033.32,-85"/>
+<text xml:space="preserve" text-anchor="start" x="1141.82" y="-205.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfStore</text>
+<text xml:space="preserve" text-anchor="start" x="1137.62" y="-193.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="1045.32" y="-154" font-family="Arial" font-size="15.00" fill="#334155">+jdbc() : JdbcTemplate</text>
+<text xml:space="preserve" text-anchor="start" x="1045.32" y="-136" font-family="Arial" font-size="15.00" fill="#334155">+list(sql, args) : List</text>
+<text xml:space="preserve" text-anchor="start" x="1045.32" y="-118" font-family="Arial" font-size="15.00" fill="#334155">+encode(value) : String</text>
+<text xml:space="preserve" text-anchor="start" x="1045.32" y="-100" font-family="Arial" font-size="15.00" fill="#334155">+decode(value) : Map</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="1033.32,-180 1033.32,-180 1315.32,-180 1315.32,-180 1033.32,-180"/>
+<polygon fill="none" stroke="#98a2b3" points="1033.32,-85 1033.32,-233 1315.32,-233 1315.32,-85 1033.32,-85"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1361" y1="522" y2="522" stroke="#D8E0E8"/><text x="30" y="545">AfTrainingService grava pedido e outbox na mesma transação e aplica resultados monotônicos. A publicação no RabbitMQ pertence a AfMessaging.</text><text x="30" y="567">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="588">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="609">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="630">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

@@ -1,0 +1,23 @@
+---
+title: "Monitoramento dos serviços"
+---
+flowchart LR
+  operator["Operador do ambiente<br/>[Pessoa]<br/>Acompanha disponibilidade e indicadores de execução."]
+  grafana["Grafana<br/>[Container · Grafana]<br/>Apresenta os dashboards."]
+  prometheus["Prometheus<br/>[Container · Prometheus]<br/>Coleta indicadores HTTP."]
+  core["Core<br/>[Container · Spring Boot]<br/>Executa as regras de negócio."]
+  ai["AI Orchestrator<br/>[Container · Spring AI / Java]<br/>RAG e agente autorizado."]
+  ml["ML API<br/>[Container · FastAPI / scikit-learn]<br/>Classifica competências."]
+  subgraph scope["FORMA · Sistema de software"]
+    grafana
+    prometheus
+    core
+    ai
+    ml
+  end
+  operator -->|"Consulta os painéis [HTTP / UI]"| grafana
+  operator -->|"Inspeciona targets e séries [HTTP / UI]"| prometheus
+  grafana -->|"Consulta séries temporais [HTTP / PromQL]"| prometheus
+  prometheus -->|"Coleta /actuator/prometheus [HTTP / scrape]"| core
+  prometheus -->|"Coleta /actuator/prometheus [HTTP / scrape]"| ai
+  prometheus -->|"Coleta /metrics [HTTP / scrape]"| ml

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="623" viewBox="0 0 1180 623" role="img" aria-labelledby="title desc"><title id="title">C2 — Preparação dos modelos locais</title><desc id="desc">Escopo: FORMA. ollama-init é um job transitório: verifica ou baixa os modelos e termina antes de liberar o início da IA.. Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C2</text><text x="30" y="67" font-size="27" font-weight="bold">Preparação dos modelos locais</text><text x="30" y="94" font-size="15">Escopo: FORMA · Implementação atual · 2026-12-01</text></g><g transform="translate(223.5,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 388.4)">
+<title>view</title>
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-388.4 718.58,-388.4 718.58,14.4 -14.4,14.4"/>
+<g id="clust1" class="cluster">
+<title>cluster_scope</title>
+<path fill="white" stroke="#b6c2cf" stroke-dasharray="5,2" d="M20,-8C20,-8 684.18,-8 684.18,-8 690.18,-8 696.18,-14 696.18,-20 696.18,-20 696.18,-354 696.18,-354 696.18,-360 690.18,-366 684.18,-366 684.18,-366 20,-366 20,-366 14,-366 8,-360 8,-354 8,-354 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="352.09" y="-349.4" font-family="Arial" font-size="14.00" fill="#526174">FORMA · Sistema de software</text>
+</g>
+<!-- init&#45;&gt;ollama -->
+<g id="edge2" class="edge">
+<title>init&#45;&gt;ollama</title>
+<path fill="none" stroke="#175b99" d="M279.85,-111.03C330.28,-119.11 388.26,-128.39 438.4,-136.42"/>
+<polygon fill="#175b99" stroke="#175b99" points="437.9,-138.82 445.2,-137.51 438.68,-133.98 437.9,-138.82"/>
+<text xml:space="preserve" text-anchor="middle" x="363.34" y="-168.22" font-family="Arial" font-size="13.00" fill="#334155">Prepara modelos no</text>
+<text xml:space="preserve" text-anchor="middle" x="363.34" y="-152.62" font-family="Arial" font-size="13.00" fill="#334155">início</text>
+<text xml:space="preserve" text-anchor="middle" x="363.34" y="-137.02" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / CLI]</text>
+</g>
+<!-- ai&#45;&gt;ollama -->
+<g id="edge1" class="edge">
+<title>ai&#45;&gt;ollama</title>
+<path fill="none" stroke="#175b99" d="M267.01,-229.79C320.35,-216.39 384.22,-200.34 438.75,-186.64"/>
+<polygon fill="#175b99" stroke="#175b99" points="439.07,-189.09 445.26,-185 437.88,-184.33 439.07,-189.09"/>
+<text xml:space="preserve" text-anchor="middle" x="363.34" y="-254.24" font-family="Arial" font-size="13.00" fill="#334155">Gera respostas e</text>
+<text xml:space="preserve" text-anchor="middle" x="363.34" y="-238.64" font-family="Arial" font-size="13.00" fill="#334155">embeddings</text>
+<text xml:space="preserve" text-anchor="middle" x="363.34" y="-223.04" font-family="Arial" font-size="13.00" fill="#334155">[HTTP / Ollama API]</text>
+</g>
+<!-- init -->
+<g id="node1" class="node">
+<title>init</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M267.47,-154.4C267.47,-154.4 40,-154.4 40,-154.4 34,-154.4 28,-148.4 28,-142.4 28,-142.4 28,-39.6 28,-39.6 28,-33.6 34,-27.6 40,-27.6 40,-27.6 267.47,-27.6 267.47,-27.6 273.47,-27.6 279.47,-33.6 279.47,-39.6 279.47,-39.6 279.47,-142.4 279.47,-142.4 279.47,-148.4 273.47,-154.4 267.47,-154.4"/>
+<text xml:space="preserve" text-anchor="start" x="40.76" y="-127.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Preparação dos modelos</text>
+<text xml:space="preserve" text-anchor="start" x="98.04" y="-97" font-family="Arial" font-size="12.00" fill="#334155">[Job de inicialização]</text>
+<text xml:space="preserve" text-anchor="start" x="123.73" y="-70.6" font-family="Arial" font-size="12.00" fill="#334155">Ollama CLI</text>
+<text xml:space="preserve" text-anchor="start" x="62.43" y="-41.2" font-family="Arial" font-size="15.00" fill="#334155">Verifica ou baixa e encerra.</text>
+</g>
+<!-- ollama -->
+<g id="node2" class="node">
+<title>ollama</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M664.18,-219.4C664.18,-219.4 459.21,-219.4 459.21,-219.4 453.21,-219.4 447.21,-213.4 447.21,-207.4 447.21,-207.4 447.21,-104.6 447.21,-104.6 447.21,-98.6 453.21,-92.6 459.21,-92.6 459.21,-92.6 664.18,-92.6 664.18,-92.6 670.18,-92.6 676.18,-98.6 676.18,-104.6 676.18,-104.6 676.18,-207.4 676.18,-207.4 676.18,-213.4 670.18,-219.4 664.18,-219.4"/>
+<text xml:space="preserve" text-anchor="start" x="530.01" y="-192.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="532.35" y="-162" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="542.69" y="-135.6" font-family="Arial" font-size="12.00" fill="#334155">Ollama</text>
+<text xml:space="preserve" text-anchor="start" x="459.97" y="-106.2" font-family="Arial" font-size="15.00" fill="#334155">Geração e embeddings locais.</text>
+</g>
+<!-- ai -->
+<g id="node3" class="node">
+<title>ai</title>
+<path fill="#eff5fb" stroke="#175b99" stroke-width="1.2" d="M254.49,-321.4C254.49,-321.4 52.97,-321.4 52.97,-321.4 46.97,-321.4 40.97,-315.4 40.97,-309.4 40.97,-309.4 40.97,-206.6 40.97,-206.6 40.97,-200.6 46.97,-194.6 52.97,-194.6 52.97,-194.6 254.49,-194.6 254.49,-194.6 260.49,-194.6 266.49,-200.6 266.49,-206.6 266.49,-206.6 266.49,-309.4 266.49,-309.4 266.49,-315.4 260.49,-321.4 254.49,-321.4"/>
+<text xml:space="preserve" text-anchor="start" x="84.05" y="-294.7" font-family="Arial" font-weight="bold" font-size="19.00" fill="#334155">AI Orchestrator</text>
+<text xml:space="preserve" text-anchor="start" x="124.39" y="-264" font-family="Arial" font-size="12.00" fill="#334155">[Container]</text>
+<text xml:space="preserve" text-anchor="start" x="111.38" y="-237.6" font-family="Arial" font-size="12.00" fill="#334155">Spring AI / Java</text>
+<text xml:space="preserve" text-anchor="start" x="67.01" y="-208.2" font-family="Arial" font-size="15.00" fill="#334155">RAG e agente autorizado.</text>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="553" y2="553" stroke="#D8E0E8"/><text x="30" y="576">ollama-init é um job transitório: verifica ou baixa os modelos e termina antes de liberar o início da IA.</text><text x="30" y="598">Azul: escopo em foco · cinza: contexto · tracejado: AMQP / borda do escopo · setas: cliente → dependência</text></g></svg>

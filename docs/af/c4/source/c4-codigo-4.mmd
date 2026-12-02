@@ -1,0 +1,45 @@
+classDiagram
+    direction TB
+    class GuidanceService {
+        -ChatClient chat
+        -RestClient core
+        +guide(request: Request) Map
+    }
+    class Request {
+        <<record>>
+        -String authorization
+        -String consentId
+        -String requestId
+        -String question
+        -boolean savePlan
+    }
+    class Plan {
+        <<record>>
+        -List~Long~ courseIds
+        -String description
+    }
+    class LearnerTools {
+        -RestClient core
+        -Request context
+        ~AtomicInteger calls
+        ~boolean saved
+        +assessments() String
+        +courses() String
+        +plan(courseIds: List~Long~, description: String) String
+        -invoke(name: String, arguments: Map) String
+    }
+    class ChatClient {
+        <<interface Spring AI>>
+        +prompt() ChatClientRequestSpec
+    }
+    class RestClient {
+        <<interface Spring>>
+        +post() RequestBodyUriSpec
+    }
+    GuidanceService --> ChatClient : solicita orientação e proposta estruturada
+    GuidanceService --> RestClient : fornece cliente de ferramentas
+    GuidanceService ..> Request : recebe contexto e intenção do usuário
+    GuidanceService ..> Plan : gera proposta estruturada
+    GuidanceService ..> LearnerTools : cria contexto por requisicao
+    LearnerTools --> Request : contexto confiavel
+    LearnerTools --> RestClient : chama ferramentas do Core

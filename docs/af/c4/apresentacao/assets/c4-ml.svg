@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1346" height="754" viewBox="0 0 1346 754" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Motor compartilhado de machine learning</title><desc id="desc">Componente: Runtime de inferência · Container: ML API. O foco é engine.py, implementação do runtime de ML. app.py e worker.py são clientes em processos distintos; cada processo carrega sua cópia do módulo.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Motor compartilhado de machine learning</text><text x="30" y="94" font-size="15">Componente: Runtime de inferência · Container: ML API · Implementação atual · 2026-12-01</text></g><g transform="translate(20,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 434)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-434 1287.79,-434 1287.79,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M495.93,-56C495.93,-56 797.93,-56 797.93,-56 803.93,-56 809.93,-62 809.93,-68 809.93,-68 809.93,-376 809.93,-376 809.93,-382 803.93,-388 797.93,-388 797.93,-388 495.93,-388 495.93,-388 489.93,-388 483.93,-382 483.93,-376 483.93,-376 483.93,-68 483.93,-68 483.93,-62 489.93,-56 495.93,-56"/>
+<text xml:space="preserve" text-anchor="middle" x="646.93" y="-369.6" font-family="Arial" font-size="16.00" fill="#175b99">Runtime de inferência</text>
+<text xml:space="preserve" text-anchor="middle" x="646.93" y="-350.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · ML API]</text>
+</g>
+<!-- app_py&#45;&gt;engine_py -->
+<g id="edge1" class="edge">
+<title>app_py&#45;&gt;engine_py</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M301.53,-249.51C363,-240.5 435.28,-229.9 497.7,-220.74"/>
+<polygon fill="#175b99" stroke="#175b99" points="497.98,-223.18 504.55,-219.74 497.27,-218.33 497.98,-223.18"/>
+<text xml:space="preserve" text-anchor="middle" x="413.3" y="-246.11" font-family="Arial" font-size="14.00" fill="#334155">inicializa e classifica</text>
+</g>
+<!-- worker_py&#45;&gt;engine_py -->
+<g id="edge2" class="edge">
+<title>worker_py&#45;&gt;engine_py</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M321.35,-150.73C378.2,-159.18 441.95,-168.66 497.8,-176.97"/>
+<polygon fill="#175b99" stroke="#175b99" points="497.2,-179.36 504.48,-177.96 497.92,-174.51 497.2,-179.36"/>
+<text xml:space="preserve" text-anchor="middle" x="413.3" y="-177.86" font-family="Arial" font-size="14.00" fill="#334155">executa train</text>
+</g>
+<!-- engine_py&#45;&gt;DecisionTreeClassifier -->
+<g id="edge3" class="edge">
+<title>engine_py&#45;&gt;DecisionTreeClassifier</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M787.7,-243.27C848.19,-262.43 919.04,-284.88 980.37,-304.3"/>
+<polygon fill="#175b99" stroke="#175b99" points="979.33,-306.54 986.74,-306.32 980.81,-301.87 979.33,-306.54"/>
+<text xml:space="preserve" text-anchor="middle" x="888.36" y="-297.28" font-family="Arial" font-size="14.00" fill="#334155">treino e inferencia</text>
+</g>
+<!-- engine_py&#45;&gt;SQLiteConnection -->
+<g id="edge4" class="edge">
+<title>engine_py&#45;&gt;SQLiteConnection</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M787.7,-199C848.07,-199 918.75,-199 979.99,-199"/>
+<polygon fill="#175b99" stroke="#175b99" points="979.67,-201.45 986.67,-199 979.67,-196.55 979.67,-201.45"/>
+<text xml:space="preserve" text-anchor="middle" x="888.36" y="-220" font-family="Arial" font-size="14.00" fill="#334155">idempotencia e versao</text>
+<text xml:space="preserve" text-anchor="middle" x="888.36" y="-203.2" font-family="Arial" font-size="14.00" fill="#334155">ativa</text>
+</g>
+<!-- engine_py&#45;&gt;Joblib -->
+<g id="edge5" class="edge">
+<title>engine_py&#45;&gt;Joblib</title>
+<path fill="none" stroke="#175b99" stroke-dasharray="5,2" d="M787.7,-157.35C848.19,-139.32 919.04,-118.21 980.37,-99.93"/>
+<polygon fill="#175b99" stroke="#175b99" points="980.73,-102.38 986.73,-98.04 979.33,-97.69 980.73,-102.38"/>
+<text xml:space="preserve" text-anchor="middle" x="888.36" y="-165.51" font-family="Arial" font-size="14.00" fill="#334155">persiste e carrega</text>
+<text xml:space="preserve" text-anchor="middle" x="888.36" y="-148.71" font-family="Arial" font-size="14.00" fill="#334155">artefato</text>
+</g>
+<!-- app_py -->
+<g id="node1" class="node">
+<title>app_py</title>
+<polygon fill="#f0f2f5" stroke="none" points="19.83,-214 19.83,-326 301.83,-326 301.83,-214 19.83,-214"/>
+<text xml:space="preserve" text-anchor="start" x="131.83" y="-298.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">app.py</text>
+<text xml:space="preserve" text-anchor="start" x="101.12" y="-286.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;module, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="31.83" y="-247" font-family="Arial" font-size="15.00" fill="#334155">lifespan(application)</text>
+<text xml:space="preserve" text-anchor="start" x="31.83" y="-229" font-family="Arial" font-size="15.00" fill="#334155">classify(body)</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="19.83,-273 19.83,-273 301.83,-273 301.83,-273 19.83,-273"/>
+<polygon fill="none" stroke="#98a2b3" points="19.83,-214 19.83,-326 301.83,-326 301.83,-214 19.83,-214"/>
+</g>
+<!-- worker_py -->
+<g id="node2" class="node">
+<title>worker_py</title>
+<polygon fill="#f0f2f5" stroke="none" points="0,-80 0,-174 321.66,-174 321.66,-80 0,-80"/>
+<text xml:space="preserve" text-anchor="start" x="118.31" y="-146.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">worker.py</text>
+<text xml:space="preserve" text-anchor="start" x="101.12" y="-134.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;module, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="12" y="-95" font-family="Arial" font-size="15.00" fill="#334155">consume(channel, method, properties, body)</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="0,-121 0,-121 321.66,-121 321.66,-121 0,-121"/>
+<polygon fill="none" stroke="#98a2b3" points="0,-80 0,-174 321.66,-174 321.66,-80 0,-80"/>
+</g>
+<!-- engine_py -->
+<g id="node3" class="node">
+<title>engine_py</title>
+<polygon fill="#eff5fb" stroke="none" points="505.93,-78 505.93,-320 787.93,-320 787.93,-78 505.93,-78"/>
+<text xml:space="preserve" text-anchor="start" x="604.92" y="-292.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">engine.py</text>
+<text xml:space="preserve" text-anchor="start" x="613.24" y="-280.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;module&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-241" font-family="Arial" font-size="15.00" fill="#334155">MODEL_DIR</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-223" font-family="Arial" font-size="15.00" fill="#334155">FEATURES</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-205" font-family="Arial" font-size="15.00" fill="#334155">_cached</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-165" font-family="Arial" font-size="15.00" fill="#334155">initialize()</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-147" font-family="Arial" font-size="15.00" fill="#334155">train(job_id)</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-129" font-family="Arial" font-size="15.00" fill="#334155">current()</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-111" font-family="Arial" font-size="15.00" fill="#334155">registry()</text>
+<text xml:space="preserve" text-anchor="start" x="517.93" y="-93" font-family="Arial" font-size="15.00" fill="#334155">classify(scores)</text>
+<polygon fill="#175b99" stroke="#175b99" points="505.93,-267 505.93,-267 787.93,-267 787.93,-267 505.93,-267"/>
+<polygon fill="#175b99" stroke="#175b99" points="505.93,-191 505.93,-191 787.93,-191 787.93,-191 505.93,-191"/>
+<polygon fill="none" stroke="#175b99" points="505.93,-78 505.93,-320 787.93,-320 787.93,-78 505.93,-78"/>
+</g>
+<!-- DecisionTreeClassifier -->
+<g id="node4" class="node">
+<title>DecisionTreeClassifier</title>
+<polygon fill="#f0f2f5" stroke="none" points="987.79,-286 987.79,-416 1269.79,-416 1269.79,-286 987.79,-286"/>
+<text xml:space="preserve" text-anchor="start" x="1031.75" y="-388.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">DecisionTreeClassifier</text>
+<text xml:space="preserve" text-anchor="start" x="1060.09" y="-376.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;scikit&#45;learn, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="999.79" y="-337" font-family="Arial" font-size="15.00" fill="#334155">fit(x_train, y_train)</text>
+<text xml:space="preserve" text-anchor="start" x="999.79" y="-319" font-family="Arial" font-size="15.00" fill="#334155">predict(x)</text>
+<text xml:space="preserve" text-anchor="start" x="999.79" y="-301" font-family="Arial" font-size="15.00" fill="#334155">predict_proba(x)</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="987.79,-363 987.79,-363 1269.79,-363 1269.79,-363 987.79,-363"/>
+<polygon fill="none" stroke="#98a2b3" points="987.79,-286 987.79,-416 1269.79,-416 1269.79,-286 987.79,-286"/>
+</g>
+<!-- SQLiteConnection -->
+<g id="node5" class="node">
+<title>SQLiteConnection</title>
+<polygon fill="#f0f2f5" stroke="none" points="987.79,-152 987.79,-246 1269.79,-246 1269.79,-152 987.79,-152"/>
+<text xml:space="preserve" text-anchor="start" x="1050.29" y="-218.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">SQLiteConnection</text>
+<text xml:space="preserve" text-anchor="start" x="1053.42" y="-206.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;sqlite3 library, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="999.79" y="-167" font-family="Arial" font-size="15.00" fill="#334155">execute(sql, parameters)</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="987.79,-193 987.79,-193 1269.79,-193 1269.79,-193 987.79,-193"/>
+<polygon fill="none" stroke="#98a2b3" points="987.79,-152 987.79,-246 1269.79,-246 1269.79,-152 987.79,-152"/>
+</g>
+<!-- Joblib -->
+<g id="node6" class="node">
+<title>Joblib</title>
+<polygon fill="#f0f2f5" stroke="none" points="987.79,0 987.79,-112 1269.79,-112 1269.79,0 987.79,0"/>
+<text xml:space="preserve" text-anchor="start" x="1102.29" y="-84.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">Joblib</text>
+<text xml:space="preserve" text-anchor="start" x="1051.08" y="-72.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;library module, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="999.79" y="-33" font-family="Arial" font-size="15.00" fill="#334155">dump(model, filename)</text>
+<text xml:space="preserve" text-anchor="start" x="999.79" y="-15" font-family="Arial" font-size="15.00" fill="#334155">load(filename)</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="987.79,-59 987.79,-59 1269.79,-59 1269.79,-59 987.79,-59"/>
+<polygon fill="none" stroke="#98a2b3" points="987.79,0 987.79,-112 1269.79,-112 1269.79,0 987.79,0"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1316" y1="602" y2="602" stroke="#D8E0E8"/><text x="30" y="625">O foco é engine.py, implementação do runtime de ML. app.py e worker.py são clientes em processos distintos; cada processo carrega sua cópia do</text><text x="30" y="644">módulo.</text><text x="30" y="666">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="687">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="708">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="729">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

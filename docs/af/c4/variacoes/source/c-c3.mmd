@@ -1,0 +1,21 @@
+---
+title: "Classificação dentro do Core"
+---
+flowchart LR
+    core_api["API da AF<br/>[Componente · Spring MVC / AfController]<br/>Recebe a operação HTTP."]
+    core_learning["Avaliação de competências<br/>[Componente · Java / AfLearningService]<br/>Consulta scores e classifica."]
+    core_gateways["Cliente de ML<br/>[Componente · RestClient / AfGateways]<br/>Encaminha os scores."]
+    core_store["Persistência da AF<br/>[Componente · Spring JDBC / AfStore]<br/>Executa consultas e gravações."]
+    ml["ML API<br/>[Container · FastAPI / scikit-learn]<br/>Classifica competências."]
+    coredb["Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Avaliações e demais dados."]
+    subgraph scope["Container Core · componentes do fluxo"]
+        core_api
+        core_learning
+        core_gateways
+        core_store
+    end
+    core_api -->|"Classifica"| core_learning
+    core_learning -->|"Envia scores"| core_gateways
+    core_gateways -->|"Classifica [HTTP / JSON]"| ml
+    core_learning -->|"Lê avaliação própria"| core_store
+    core_store -->|"Consulta [JDBC / SQL]"| coredb

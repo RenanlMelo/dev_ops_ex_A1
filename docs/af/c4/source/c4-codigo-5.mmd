@@ -1,0 +1,62 @@
+classDiagram
+    direction TB
+    class app_py["app.py"] {
+        <<module>>
+        lifespan(application)
+        authorized(x_af_service_key)
+        classify(body)
+        health()
+        metrics()
+    }
+    class Scores {
+        <<Pydantic model>>
+        float java
+        float sql
+        float devops
+    }
+    class Classification {
+        <<Pydantic model>>
+        Literal1 schemaVersion
+        Scores scores
+    }
+    class worker_py["worker.py"] {
+        <<module>>
+        topology(channel)
+        publish(channel, key, event, headers)
+        result(channel, job, status, version, values)
+        consume(channel, method, properties, body)
+        main()
+    }
+    class engine_py["engine.py"] {
+        <<module>>
+        MODEL_DIR
+        FEATURES
+        _cached
+        initialize()
+        train(job_id)
+        current()
+        registry()
+        classify(scores)
+    }
+    class DecisionTreeClassifier {
+        <<scikit-learn>>
+        fit(x_train, y_train)
+        predict(x)
+        predict_proba(x)
+    }
+    class SQLiteConnection {
+        <<sqlite3 library>>
+        execute(sql, parameters)
+    }
+    class Joblib {
+        <<library module>>
+        dump(model, filename)
+        load(filename)
+    }
+    Classification --> Scores : contém atributos validados
+    app_py ..> Classification : valida corpo
+    app_py ..> engine_py : inicializa e classifica
+    worker_py ..> engine_py : executa train
+    engine_py ..> DecisionTreeClassifier : treino e inferencia
+    engine_py ..> SQLiteConnection : idempotencia e versao ativa
+    engine_py ..> Joblib : persiste e carrega artefato

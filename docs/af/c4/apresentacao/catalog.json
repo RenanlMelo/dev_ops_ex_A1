@@ -1,0 +1,1661 @@
+[
+  {
+    "id": "c1-contexto",
+    "level": "C1",
+    "title": "Uma plataforma, dois papéis",
+    "scope": "forma",
+    "ids": [
+      "collaborator",
+      "administrator",
+      "forma"
+    ],
+    "edges": [
+      {
+        "from": "collaborator",
+        "to": "forma"
+      },
+      {
+        "from": "administrator",
+        "to": "forma"
+      }
+    ],
+    "note": "As figuras são pessoas. Colaborador e Administrador usam a mesma aplicação, com permissões diferentes."
+  },
+  {
+    "id": "c2-aplicacoes",
+    "level": "C2",
+    "title": "Aplicações e caminhos principais",
+    "scope": "forma",
+    "ids": [
+      "spa",
+      "web",
+      "core",
+      "ml",
+      "ai",
+      "ollama",
+      "broker",
+      "worker"
+    ],
+    "edges": [
+      {
+        "from": "spa",
+        "to": "web"
+      },
+      {
+        "from": "web",
+        "to": "core"
+      },
+      {
+        "from": "core",
+        "to": "ml"
+      },
+      {
+        "from": "core",
+        "to": "ai"
+      },
+      {
+        "from": "ai",
+        "to": "ollama"
+      },
+      {
+        "from": "core",
+        "to": "broker"
+      },
+      {
+        "from": "worker",
+        "to": "broker"
+      }
+    ],
+    "note": "Recorte das aplicações. Bancos, armazenamento e observabilidade estão nas vistas completas do C2."
+  },
+  {
+    "id": "c2-entrada",
+    "level": "C2",
+    "title": "Entrada da interface pelo gateway web",
+    "scope": "forma",
+    "ids": [
+      "collaborator",
+      "spa",
+      "web",
+      "core"
+    ],
+    "edges": [
+      {
+        "from": "collaborator",
+        "to": "spa",
+        "label": "Interage com a interface",
+        "technology": "Navegador / UI",
+        "async": false
+      },
+      {
+        "from": "spa",
+        "to": "web",
+        "label": "Obtém arquivos e chama a API",
+        "technology": "HTTP",
+        "async": false
+      },
+      {
+        "from": "web",
+        "to": "core",
+        "label": "Encaminha comandos e consultas",
+        "technology": "HTTP / REST",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O frontend usa Nginx e /api. A porta 18080 também está publicada para acesso local ao Core; o proxy não substitui a autorização."
+  },
+  {
+    "id": "c2-dados",
+    "level": "C2",
+    "title": "Persistência e ferramentas entre aplicações",
+    "scope": "forma",
+    "ids": [
+      "core",
+      "ai",
+      "ml",
+      "worker",
+      "coredb",
+      "vectordb",
+      "models"
+    ],
+    "edges": [
+      {
+        "from": "core",
+        "to": "coredb",
+        "label": "Persiste negócio, documentos, jobs e outbox",
+        "technology": "JDBC + JPA / SQL",
+        "async": false
+      },
+      {
+        "from": "ai",
+        "to": "core",
+        "label": "Invoca ferramentas autorizadas",
+        "technology": "HTTP / REST",
+        "async": false
+      },
+      {
+        "from": "ai",
+        "to": "vectordb",
+        "label": "Mantém e consulta contexto documental",
+        "technology": "JDBC / pgvector",
+        "async": false
+      },
+      {
+        "from": "worker",
+        "to": "models",
+        "label": "Grava artefato e promove versão ativa",
+        "technology": "joblib / SQLite",
+        "async": false
+      },
+      {
+        "from": "ml",
+        "to": "models",
+        "label": "Consulta versão e carrega artefato",
+        "technology": "joblib / SQLite",
+        "async": false
+      }
+    ],
+    "direction": "TB",
+    "note": "Bancos af_core e af_ai são separados no mesmo PostgreSQL local; o registry ML é compartilhado entre inferência e worker."
+  },
+  {
+    "id": "c2-observabilidade",
+    "level": "C2",
+    "title": "Monitoramento dos serviços",
+    "scope": "forma",
+    "ids": [
+      "operator",
+      "grafana",
+      "prometheus",
+      "core",
+      "ai",
+      "ml"
+    ],
+    "edges": [
+      {
+        "from": "operator",
+        "to": "grafana",
+        "label": "Consulta os painéis",
+        "technology": "HTTP / UI",
+        "async": false
+      },
+      {
+        "from": "operator",
+        "to": "prometheus",
+        "label": "Inspeciona targets e séries",
+        "technology": "HTTP / UI",
+        "async": false
+      },
+      {
+        "from": "grafana",
+        "to": "prometheus",
+        "label": "Consulta séries temporais",
+        "technology": "HTTP / PromQL",
+        "async": false
+      },
+      {
+        "from": "prometheus",
+        "to": "core",
+        "label": "Coleta /actuator/prometheus",
+        "technology": "HTTP / scrape",
+        "async": false
+      },
+      {
+        "from": "prometheus",
+        "to": "ai",
+        "label": "Coleta /actuator/prometheus",
+        "technology": "HTTP / scrape",
+        "async": false
+      },
+      {
+        "from": "prometheus",
+        "to": "ml",
+        "label": "Coleta /metrics",
+        "technology": "HTTP / scrape",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "Operador é uma atividade técnica. Não é um terceiro perfil de login da aplicação."
+  },
+  {
+    "id": "c2-inicializacao",
+    "level": "C2",
+    "title": "Preparação dos modelos locais",
+    "scope": "forma",
+    "ids": [
+      "init",
+      "ollama",
+      "ai"
+    ],
+    "edges": [
+      {
+        "from": "ai",
+        "to": "ollama",
+        "label": "Gera respostas e embeddings",
+        "technology": "HTTP / Ollama API",
+        "async": false
+      },
+      {
+        "from": "init",
+        "to": "ollama",
+        "label": "Prepara modelos no início",
+        "technology": "HTTP / CLI",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "ollama-init é um job transitório: verifica ou baixa os modelos e termina antes de liberar o início da IA."
+  },
+  {
+    "id": "c3-core-planos",
+    "level": "C3",
+    "title": "Quem autoriza e salva o plano",
+    "scope": "core",
+    "ids": [
+      "core_api",
+      "core_agents",
+      "core_plans",
+      "core_consents",
+      "courses",
+      "core_store"
+    ],
+    "edges": [
+      {
+        "from": "core_api",
+        "to": "core_agents"
+      },
+      {
+        "from": "core_agents",
+        "to": "core_plans"
+      },
+      {
+        "from": "core_plans",
+        "to": "core_consents"
+      },
+      {
+        "from": "core_plans",
+        "to": "courses"
+      },
+      {
+        "from": "core_plans",
+        "to": "core_store"
+      }
+    ],
+    "note": "Escopo: Core. Dependências selecionadas do fluxo; autenticação da requisição é pressuposta e permanece no Core."
+  },
+  {
+    "id": "c3-frontend-composicao",
+    "level": "C3",
+    "title": "Frontend e composição das áreas",
+    "scope": "spa",
+    "ids": [
+      "collaborator",
+      "ui_af",
+      "ui_courses",
+      "ui_game"
+    ],
+    "edges": [
+      {
+        "from": "collaborator",
+        "to": "ui_af",
+        "label": "Usa os fluxos de capacitação",
+        "technology": "Navegador / UI",
+        "async": false
+      },
+      {
+        "from": "ui_af",
+        "to": "ui_courses",
+        "label": "Renderiza a área anterior para ADMIN",
+        "technology": "Vue / composição",
+        "async": false
+      },
+      {
+        "from": "ui_courses",
+        "to": "ui_game",
+        "label": "Renderiza o painel de progresso",
+        "technology": "Vue / composição",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "AfApp.vue e App.vue fazem parte da mesma SPA. A área anterior é exibida para ADMIN."
+  },
+  {
+    "id": "c3-frontend-http",
+    "level": "C3",
+    "title": "Um cliente HTTP para as áreas da interface",
+    "scope": "spa",
+    "ids": [
+      "ui_af",
+      "ui_courses",
+      "ui_game",
+      "ui_http",
+      "web"
+    ],
+    "edges": [
+      {
+        "from": "ui_af",
+        "to": "ui_courses",
+        "label": "Renderiza a área anterior para ADMIN",
+        "technology": "Vue / composição",
+        "async": false
+      },
+      {
+        "from": "ui_courses",
+        "to": "ui_game",
+        "label": "Renderiza o painel de progresso",
+        "technology": "Vue / composição",
+        "async": false
+      },
+      {
+        "from": "ui_af",
+        "to": "ui_http",
+        "label": "Executa operações autenticadas",
+        "technology": "JavaScript / chamadas",
+        "async": false
+      },
+      {
+        "from": "ui_courses",
+        "to": "ui_http",
+        "label": "Consulta e conclui cursos",
+        "technology": "JavaScript / chamadas",
+        "async": false
+      },
+      {
+        "from": "ui_game",
+        "to": "ui_http",
+        "label": "Consulta e resgata recompensas",
+        "technology": "JavaScript / chamadas",
+        "async": false
+      },
+      {
+        "from": "ui_http",
+        "to": "web",
+        "label": "Chama /api com Bearer",
+        "technology": "HTTP / JSON ou multipart",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O cliente propaga a sessão e trata JSON, multipart e erros. A autorização efetiva permanece no backend."
+  },
+  {
+    "id": "c3-core-identidade",
+    "level": "C3",
+    "title": "Identidade e entrada da API",
+    "scope": "core",
+    "ids": [
+      "web",
+      "ai",
+      "core_auth",
+      "core_api",
+      "core_store",
+      "coredb"
+    ],
+    "edges": [
+      {
+        "from": "web",
+        "to": "core_auth",
+        "label": "Encaminha as requisições AF",
+        "technology": "HTTP / REST",
+        "async": false
+      },
+      {
+        "from": "ai",
+        "to": "core_auth",
+        "label": "Solicita ferramentas com sessão delegada",
+        "technology": "HTTP / REST",
+        "async": false
+      },
+      {
+        "from": "core_auth",
+        "to": "core_store",
+        "label": "Valida sessão e recupera identidade",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_auth",
+        "to": "core_api",
+        "label": "Libera a requisição autenticada",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_store",
+        "to": "coredb",
+        "label": "Executa SQL da AF",
+        "technology": "JDBC / SQL",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O filtro autentica a sessão antes de liberar as operações; as políticas dos recursos continuam em seus componentes."
+  },
+  {
+    "id": "c3-core-avaliacao",
+    "level": "C3",
+    "title": "Avaliação, catálogo e classificação",
+    "scope": "core",
+    "ids": [
+      "core_api",
+      "core_learning",
+      "courses",
+      "core_store",
+      "core_gateways",
+      "ml",
+      "coredb",
+      "core_consents"
+    ],
+    "edges": [
+      {
+        "from": "core_api",
+        "to": "core_learning",
+        "label": "Encaminha avaliação e classificação",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_learning",
+        "to": "courses",
+        "label": "Lê cursos disponíveis",
+        "technology": "Java / CourseCatalog",
+        "async": false
+      },
+      {
+        "from": "core_learning",
+        "to": "core_store",
+        "label": "Persiste e consulta avaliações",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_learning",
+        "to": "core_consents",
+        "label": "Autoriza leitura delegada",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_learning",
+        "to": "core_gateways",
+        "label": "Solicita classificação ou recomendação",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_store",
+        "to": "coredb",
+        "label": "Executa SQL da AF",
+        "technology": "JDBC / SQL",
+        "async": false
+      },
+      {
+        "from": "core_gateways",
+        "to": "ml",
+        "label": "Envia scores sem dados pessoais",
+        "technology": "HTTP / JSON",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "Scores são calculados no servidor. Leituras delegadas usam consentimento; falha do ML não apaga a avaliação."
+  },
+  {
+    "id": "c3-core-orientacao",
+    "level": "C3",
+    "title": "Coordenação e consentimento de Aprendizagem",
+    "scope": "core",
+    "ids": [
+      "core_api",
+      "core_agents",
+      "core_learning",
+      "core_consents",
+      "core_gateways",
+      "ai",
+      "core_store"
+    ],
+    "edges": [
+      {
+        "from": "core_api",
+        "to": "core_agents",
+        "label": "Encaminha orientação e ferramentas",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_api",
+        "to": "core_consents",
+        "label": "Concede ou revoga consentimento e consulta auditoria",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_agents",
+        "to": "core_learning",
+        "label": "Solicita leitura delegada",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_agents",
+        "to": "core_consents",
+        "label": "Valida consentimento antes de orientar",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_consents",
+        "to": "core_store",
+        "label": "Verifica consentimento e persiste auditoria",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_agents",
+        "to": "core_gateways",
+        "label": "Solicita orientação autorizada",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_gateways",
+        "to": "ai",
+        "label": "Envia contexto autorizado",
+        "technology": "HTTP / JSON",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "A coordenação não acessa tabelas. O proprietário do recurso aplica consentimento, validade, revogação e auditoria."
+  },
+  {
+    "id": "c3-core-planos-consulta",
+    "level": "C3",
+    "title": "Consulta dos planos do proprietário",
+    "scope": "core",
+    "ids": [
+      "core_api",
+      "core_plans",
+      "core_store",
+      "coredb"
+    ],
+    "edges": [
+      {
+        "from": "core_api",
+        "to": "core_plans",
+        "label": "Consulta planos próprios",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_plans",
+        "to": "core_store",
+        "label": "Persiste e consulta planos próprios",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_store",
+        "to": "coredb",
+        "label": "Executa SQL da AF",
+        "technology": "JDBC / SQL",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "A consulta usa a identidade autenticada e filtra owner_id. O plano não é armazenado no serviço de IA."
+  },
+  {
+    "id": "c3-core-documentos",
+    "level": "C3",
+    "title": "Conteúdo documental e indexação",
+    "scope": "core",
+    "ids": [
+      "core_api",
+      "core_docs",
+      "core_store",
+      "core_gateways",
+      "ai",
+      "coredb"
+    ],
+    "edges": [
+      {
+        "from": "core_store",
+        "to": "coredb",
+        "label": "Executa SQL da AF",
+        "technology": "JDBC / SQL",
+        "async": false
+      },
+      {
+        "from": "core_gateways",
+        "to": "ai",
+        "label": "Envia contexto autorizado",
+        "technology": "HTTP / JSON",
+        "async": false
+      },
+      {
+        "from": "core_api",
+        "to": "core_docs",
+        "label": "Recebe documento ou reindexação",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_docs",
+        "to": "core_store",
+        "label": "Grava texto, metadados e status",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_docs",
+        "to": "core_gateways",
+        "label": "Solicita indexação do texto",
+        "technology": "Java / em processo",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "Texto e metadados ficam persistidos como PENDING se a indexação estiver indisponível."
+  },
+  {
+    "id": "c3-core-treinamento",
+    "level": "C3",
+    "title": "Pedidos, outbox e resultados de treinamento",
+    "scope": "core",
+    "ids": [
+      "core_api",
+      "core_training",
+      "core_messaging",
+      "core_store",
+      "broker",
+      "coredb"
+    ],
+    "edges": [
+      {
+        "from": "core_store",
+        "to": "coredb",
+        "label": "Executa SQL da AF",
+        "technology": "JDBC / SQL",
+        "async": false
+      },
+      {
+        "from": "core_api",
+        "to": "core_training",
+        "label": "Cria e acompanha pedidos",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_training",
+        "to": "core_store",
+        "label": "Grava job e outbox atomicamente",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_messaging",
+        "to": "core_store",
+        "label": "Lê pendências e confirma entrega",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_messaging",
+        "to": "core_training",
+        "label": "Aplica resultado recebido",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "core_messaging",
+        "to": "broker",
+        "label": "Publica pedidos e escuta resultados",
+        "technology": "AMQP",
+        "async": true
+      }
+    ],
+    "direction": "LR",
+    "note": "Job e outbox são atômicos. Publicação confirmada e estados monotônicos tratam falhas e mensagens repetidas."
+  },
+  {
+    "id": "c3-core-cursos",
+    "level": "C3",
+    "title": "Alunos, cursos e conclusão de matrículas",
+    "scope": "core",
+    "ids": [
+      "web",
+      "enrollments",
+      "students",
+      "courses",
+      "achievements"
+    ],
+    "edges": [
+      {
+        "from": "web",
+        "to": "enrollments",
+        "label": "Encaminha matrículas e conclusões",
+        "technology": "HTTP / REST",
+        "async": false
+      },
+      {
+        "from": "enrollments",
+        "to": "students",
+        "label": "Consulta e bloqueia aluno",
+        "technology": "Java / StudentLookup e StudentLock",
+        "async": false
+      },
+      {
+        "from": "enrollments",
+        "to": "courses",
+        "label": "Consulta curso",
+        "technology": "Java / CourseLookup",
+        "async": false
+      },
+      {
+        "from": "enrollments",
+        "to": "achievements",
+        "label": "Registra conclusão",
+        "technology": "Java / CompletionAwardCommand",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "As chamadas entre módulos são contratos Java em processo; ainda não são eventos entre serviços extraídos."
+  },
+  {
+    "id": "c3-core-gamificacao",
+    "level": "C3",
+    "title": "Ranking, carteira e recompensas",
+    "scope": "core",
+    "ids": [
+      "web",
+      "achievements",
+      "ranking",
+      "wallet",
+      "rewards",
+      "students"
+    ],
+    "edges": [
+      {
+        "from": "web",
+        "to": "rewards",
+        "label": "Encaminha consultas e resgates",
+        "technology": "HTTP / REST",
+        "async": false
+      },
+      {
+        "from": "achievements",
+        "to": "wallet",
+        "label": "Credita moedas de aprovação",
+        "technology": "Java / WalletOperations",
+        "async": false
+      },
+      {
+        "from": "achievements",
+        "to": "ranking",
+        "label": "Atualiza projeção de pontos",
+        "technology": "Java / Scoreboard",
+        "async": false
+      },
+      {
+        "from": "rewards",
+        "to": "wallet",
+        "label": "Debita moedas no resgate",
+        "technology": "Java / WalletOperations",
+        "async": false
+      },
+      {
+        "from": "rewards",
+        "to": "students",
+        "label": "Valida e bloqueia aluno",
+        "technology": "Java / StudentLookup e StudentLock",
+        "async": false
+      },
+      {
+        "from": "ranking",
+        "to": "students",
+        "label": "Obtém nomes e identidade",
+        "technology": "Java / StudentDirectory e StudentLookup",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "Carteira e recompensas permanecem na mesma transação local. O lock atual é aplicado ao aluno no Core."
+  },
+  {
+    "id": "c3-core-jpa-cursos",
+    "level": "C3",
+    "title": "Persistência dos módulos de aprendizagem",
+    "scope": "core",
+    "ids": [
+      "students",
+      "courses",
+      "enrollments",
+      "coredb"
+    ],
+    "edges": [
+      {
+        "from": "students",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      },
+      {
+        "from": "courses",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      },
+      {
+        "from": "enrollments",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      }
+    ],
+    "direction": "TB",
+    "note": "Cada módulo tem repositories JPA próprios; não há um repository genérico compartilhado."
+  },
+  {
+    "id": "c3-core-jpa-gamificacao",
+    "level": "C3",
+    "title": "Persistência dos módulos de gamificação",
+    "scope": "core",
+    "ids": [
+      "achievements",
+      "ranking",
+      "wallet",
+      "rewards",
+      "coredb"
+    ],
+    "edges": [
+      {
+        "from": "achievements",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      },
+      {
+        "from": "ranking",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      },
+      {
+        "from": "wallet",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      },
+      {
+        "from": "rewards",
+        "to": "coredb",
+        "label": "Persiste e consulta dados próprios do módulo",
+        "technology": "JPA / SQL",
+        "async": false
+      }
+    ],
+    "direction": "TB",
+    "note": "O processo e o banco ainda são os do Core. A extração futura deve preservar a atomicidade do resgate."
+  },
+  {
+    "id": "c3-ai-entrada",
+    "level": "C3",
+    "title": "Acesso e encaminhamento da API de IA",
+    "scope": "ai",
+    "ids": [
+      "core",
+      "ai_auth",
+      "ai_api",
+      "ai_rag",
+      "ai_guide"
+    ],
+    "edges": [
+      {
+        "from": "core",
+        "to": "ai_auth",
+        "label": "Envia documento ou pergunta autorizada",
+        "technology": "HTTP / REST",
+        "async": false
+      },
+      {
+        "from": "ai_auth",
+        "to": "ai_api",
+        "label": "Libera a chamada com chave válida",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_api",
+        "to": "ai_rag",
+        "label": "Encaminha indexação ou recomendação",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_api",
+        "to": "ai_guide",
+        "label": "Encaminha pedido e opção de salvar",
+        "technology": "Java / em processo",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O filtro de serviço valida a chave compartilhada antes das rotas internas."
+  },
+  {
+    "id": "c3-ai-rag",
+    "level": "C3",
+    "title": "RAG, vetores e geração com contexto",
+    "scope": "ai",
+    "ids": [
+      "ai_rag",
+      "ai_vectors",
+      "ai_embeddings",
+      "ai_chat",
+      "vectordb",
+      "ollama"
+    ],
+    "edges": [
+      {
+        "from": "ai_rag",
+        "to": "ai_vectors",
+        "label": "Grava chunks ou busca contexto filtrado",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_vectors",
+        "to": "ai_embeddings",
+        "label": "Solicita vetores de texto e consulta",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_rag",
+        "to": "ai_chat",
+        "label": "Gera recomendação com fontes recuperadas",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_vectors",
+        "to": "vectordb",
+        "label": "Grava e consulta embeddings e metadados",
+        "technology": "JDBC / pgvector",
+        "async": false
+      },
+      {
+        "from": "ai_embeddings",
+        "to": "ollama",
+        "label": "Obtém embeddings via all-minilm",
+        "technology": "HTTP / Ollama API",
+        "async": false
+      },
+      {
+        "from": "ai_chat",
+        "to": "ollama",
+        "label": "Solicita geração via qwen2.5:1.5b",
+        "technology": "HTTP / Ollama API",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O filtro público ou proprietário é aplicado antes de enviar o contexto ao modelo. Fontes vêm dos registros recuperados."
+  },
+  {
+    "id": "c3-ai-orientacao",
+    "level": "C3",
+    "title": "Agente e ferramentas autorizadas",
+    "scope": "ai",
+    "ids": [
+      "ai_guide",
+      "ai_tools",
+      "ai_chat",
+      "core",
+      "ollama"
+    ],
+    "edges": [
+      {
+        "from": "ai_chat",
+        "to": "ollama",
+        "label": "Solicita geração via qwen2.5:1.5b",
+        "technology": "HTTP / Ollama API",
+        "async": false
+      },
+      {
+        "from": "ai_guide",
+        "to": "ai_chat",
+        "label": "Solicita orientação ou plano estruturado",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_guide",
+        "to": "ai_tools",
+        "label": "Executa workflow autorizado de salvar",
+        "technology": "Java / em processo",
+        "async": false
+      },
+      {
+        "from": "ai_chat",
+        "to": "ai_tools",
+        "label": "Executa callbacks de leitura",
+        "technology": "Java / Spring AI tools",
+        "async": false
+      },
+      {
+        "from": "ai_tools",
+        "to": "core",
+        "label": "Invoca ferramentas com sessão e consentimento",
+        "technology": "HTTP / REST",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "Leituras usam tool calling; salvar exige savePlan e a autorização de Aprendizagem no Core."
+  },
+  {
+    "id": "c3-ml",
+    "level": "C3",
+    "title": "Inferência e telemetria do classificador",
+    "scope": "ml",
+    "ids": [
+      "core",
+      "ml_api",
+      "ml_runtime",
+      "ml_metrics",
+      "models",
+      "prometheus"
+    ],
+    "edges": [
+      {
+        "from": "prometheus",
+        "to": "core",
+        "label": "Coleta /actuator/prometheus",
+        "technology": "HTTP / scrape",
+        "async": false
+      },
+      {
+        "from": "core",
+        "to": "ml_api",
+        "label": "Envia contrato de classificação com chave",
+        "technology": "HTTP / JSON",
+        "async": false
+      },
+      {
+        "from": "ml_api",
+        "to": "ml_runtime",
+        "label": "Inicializa ou consulta o modelo",
+        "technology": "Python / chamadas",
+        "async": false
+      },
+      {
+        "from": "ml_api",
+        "to": "ml_metrics",
+        "label": "Registra tempo de inferência",
+        "technology": "Python / Histogram",
+        "async": false
+      },
+      {
+        "from": "ml_runtime",
+        "to": "models",
+        "label": "Lê registry e artefato da versão ativa",
+        "technology": "SQLite / joblib",
+        "async": false
+      },
+      {
+        "from": "prometheus",
+        "to": "ml_metrics",
+        "label": "Coleta /metrics",
+        "technology": "HTTP / scrape",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O modelo ativo é mantido em memória. Treinamento não é executado no processo da API."
+  },
+  {
+    "id": "c3-worker",
+    "level": "C3",
+    "title": "Consumo, treinamento e resultados",
+    "scope": "worker",
+    "ids": [
+      "broker",
+      "worker_transport",
+      "worker_consumer",
+      "worker_train",
+      "worker_events",
+      "models"
+    ],
+    "edges": [
+      {
+        "from": "worker_transport",
+        "to": "broker",
+        "label": "Declara filas e mantém consumo",
+        "technology": "AMQP",
+        "async": true
+      },
+      {
+        "from": "worker_transport",
+        "to": "worker_consumer",
+        "label": "Registra callback de entrega",
+        "technology": "Python / pika",
+        "async": false
+      },
+      {
+        "from": "worker_consumer",
+        "to": "worker_train",
+        "label": "Executa treino idempotente",
+        "technology": "Python / chamadas",
+        "async": false
+      },
+      {
+        "from": "worker_consumer",
+        "to": "worker_events",
+        "label": "Solicita andamento e resultado",
+        "technology": "Python / chamadas",
+        "async": false
+      },
+      {
+        "from": "worker_events",
+        "to": "broker",
+        "label": "Publica evento persistente confirmado",
+        "technology": "AMQP",
+        "async": true
+      },
+      {
+        "from": "worker_consumer",
+        "to": "broker",
+        "label": "Reconhece ou rejeita o pedido",
+        "technology": "AMQP",
+        "async": true
+      },
+      {
+        "from": "worker_train",
+        "to": "models",
+        "label": "Persiste artefato e promove versão",
+        "technology": "SQLite / joblib",
+        "async": false
+      }
+    ],
+    "direction": "LR",
+    "note": "O worker confirma resultados antes do ACK e reutiliza treinos já concluídos na reentrega."
+  },
+  {
+    "id": "c4-coordenacao",
+    "title": "Coordenação do agente",
+    "scope": "core_agents",
+    "sourceFile": "c4-codigo-1.mmd",
+    "focus": [
+      "AfAgentService"
+    ],
+    "include": [
+      "AfAgentService",
+      "AfLearningService",
+      "AfStudyPlanService",
+      "AfLearningConsentService",
+      "AfGateways"
+    ],
+    "contracts": {
+      "AfLearningService": [
+        "delegatedRead"
+      ],
+      "AfStudyPlanService": [
+        "create"
+      ],
+      "AfLearningConsentService": [
+        "require"
+      ],
+      "AfGateways": [
+        "ai"
+      ]
+    },
+    "note": "AfAgentService coordena as chamadas. Aprendizagem, planos, consentimento e clientes HTTP são componentes colaboradores do Core.",
+    "level": "C4",
+    "ids": [
+      "AfLearningService",
+      "AfAgentService",
+      "AfLearningConsentService",
+      "AfStudyPlanService",
+      "AfGateways"
+    ],
+    "codeEdges": [
+      {
+        "from": "AfAgentService",
+        "to": "AfLearningService"
+      },
+      {
+        "from": "AfAgentService",
+        "to": "AfStudyPlanService"
+      },
+      {
+        "from": "AfAgentService",
+        "to": "AfLearningConsentService"
+      },
+      {
+        "from": "AfAgentService",
+        "to": "AfGateways"
+      }
+    ]
+  },
+  {
+    "id": "c4-planos",
+    "title": "Planos de aprendizagem",
+    "scope": "core_plans",
+    "sourceFile": "c4-codigo-1.mmd",
+    "focus": [
+      "AfStudyPlanService"
+    ],
+    "include": [
+      "AfStudyPlanService",
+      "AfLearningConsentService",
+      "CourseCatalog",
+      "AfStore"
+    ],
+    "contracts": {
+      "AfLearningConsentService": [
+        "execute"
+      ],
+      "CourseCatalog": [
+        "list"
+      ],
+      "AfStore": [
+        "list",
+        "one",
+        "jdbc",
+        "encode"
+      ]
+    },
+    "note": "AfStudyPlanService solicita autorização, valida o catálogo e persiste o plano. Consentimento, catálogo e persistência ficam fora desta fronteira.",
+    "level": "C4",
+    "ids": [
+      "AfLearningConsentService",
+      "AfStudyPlanService",
+      "AfStore",
+      "CourseCatalog"
+    ],
+    "codeEdges": [
+      {
+        "from": "AfStudyPlanService",
+        "to": "AfLearningConsentService"
+      },
+      {
+        "from": "AfStudyPlanService",
+        "to": "CourseCatalog"
+      },
+      {
+        "from": "AfStudyPlanService",
+        "to": "AfStore"
+      }
+    ]
+  },
+  {
+    "id": "c4-consentimento",
+    "title": "Consentimento e auditoria",
+    "scope": "core_consents",
+    "sourceFile": "c4-codigo-1.mmd",
+    "focus": [
+      "AfLearningConsentService"
+    ],
+    "include": [
+      "AfLearningConsentService",
+      "AfLearningService",
+      "User",
+      "AfStore"
+    ],
+    "note": "AfLearningConsentService confere proprietário, validade e escopos e registra a execução. User é o record AfIdentity.User, usado como contexto de identidade.",
+    "level": "C4",
+    "ids": [
+      "User",
+      "AfLearningService",
+      "AfLearningConsentService",
+      "AfStore"
+    ],
+    "codeEdges": [
+      {
+        "from": "AfLearningService",
+        "to": "AfLearningConsentService"
+      },
+      {
+        "from": "AfLearningConsentService",
+        "to": "AfStore"
+      },
+      {
+        "from": "AfLearningConsentService",
+        "to": "User"
+      }
+    ]
+  },
+  {
+    "id": "c4-pedidos",
+    "title": "Pedidos e resultados de treinamento",
+    "scope": "core_training",
+    "sourceFile": "c4-codigo-2.mmd",
+    "focus": [
+      "AfTrainingService"
+    ],
+    "include": [
+      "AfTrainingService",
+      "AfController",
+      "AfMessaging",
+      "AfStore"
+    ],
+    "note": "AfTrainingService grava pedido e outbox na mesma transação e aplica resultados monotônicos. A publicação no RabbitMQ pertence a AfMessaging.",
+    "level": "C4",
+    "ids": [
+      "AfController",
+      "AfTrainingService",
+      "AfMessaging",
+      "AfStore"
+    ],
+    "codeEdges": [
+      {
+        "from": "AfController",
+        "to": "AfTrainingService"
+      },
+      {
+        "from": "AfTrainingService",
+        "to": "AfStore"
+      },
+      {
+        "from": "AfMessaging",
+        "to": "AfTrainingService"
+      }
+    ]
+  },
+  {
+    "id": "c4-treinamento",
+    "title": "Publicação da outbox e consumo de resultados",
+    "scope": "core_messaging",
+    "sourceFile": "c4-codigo-2.mmd",
+    "focus": [
+      "AfMessaging"
+    ],
+    "include": [
+      "AfMessaging",
+      "AfTrainingService",
+      "AfStore",
+      "RabbitTemplate",
+      "CorrelationData"
+    ],
+    "note": "AfMessaging publica com confirmação e encaminha resultados ao serviço de treinamento. RabbitTemplate e CorrelationData são tipos da biblioteca Spring AMQP.",
+    "level": "C4",
+    "ids": [
+      "AfTrainingService",
+      "AfMessaging",
+      "AfStore",
+      "RabbitTemplate",
+      "CorrelationData"
+    ],
+    "codeEdges": [
+      {
+        "from": "AfMessaging",
+        "to": "AfStore"
+      },
+      {
+        "from": "AfMessaging",
+        "to": "RabbitTemplate"
+      },
+      {
+        "from": "AfMessaging",
+        "to": "CorrelationData"
+      },
+      {
+        "from": "AfMessaging",
+        "to": "AfTrainingService"
+      }
+    ]
+  },
+  {
+    "id": "c4-rag",
+    "title": "Indexação e recuperação com fontes",
+    "scope": "ai_rag",
+    "sourceFile": "c4-codigo-3.mmd",
+    "focus": [
+      "RagService",
+      "InputDocument",
+      "Request",
+      "Answer"
+    ],
+    "note": "Os records exibidos são tipos internos de RagService. VectorStore e ChatClient são contratos Spring AI consumidos pelo componente.",
+    "level": "C4",
+    "ids": [
+      "RagService",
+      "InputDocument",
+      "Request",
+      "Answer",
+      "VectorStore",
+      "ChatClient"
+    ],
+    "codeEdges": [
+      {
+        "from": "RagService",
+        "to": "VectorStore"
+      },
+      {
+        "from": "RagService",
+        "to": "ChatClient"
+      },
+      {
+        "from": "RagService",
+        "to": "InputDocument"
+      },
+      {
+        "from": "RagService",
+        "to": "Request"
+      },
+      {
+        "from": "RagService",
+        "to": "Answer"
+      }
+    ]
+  },
+  {
+    "id": "c4-orientacao",
+    "title": "Orientação e proposta de plano",
+    "scope": "ai_guide",
+    "sourceFile": "c4-codigo-4.mmd",
+    "focus": [
+      "GuidanceService",
+      "Request",
+      "Plan"
+    ],
+    "note": "GuidanceService e seus records implementam a orientação. LearnerTools é um tipo Java interno, mas representa o componente Ferramentas separado no C3.",
+    "level": "C4",
+    "ids": [
+      "GuidanceService",
+      "Request",
+      "Plan",
+      "LearnerTools",
+      "ChatClient",
+      "RestClient"
+    ],
+    "codeEdges": [
+      {
+        "from": "GuidanceService",
+        "to": "ChatClient"
+      },
+      {
+        "from": "GuidanceService",
+        "to": "RestClient"
+      },
+      {
+        "from": "GuidanceService",
+        "to": "Request"
+      },
+      {
+        "from": "GuidanceService",
+        "to": "Plan"
+      },
+      {
+        "from": "GuidanceService",
+        "to": "LearnerTools"
+      },
+      {
+        "from": "LearnerTools",
+        "to": "Request"
+      }
+    ]
+  },
+  {
+    "id": "c4-ferramentas",
+    "title": "Ferramentas autorizadas do agente",
+    "scope": "ai_tools",
+    "sourceFile": "c4-codigo-4.mmd",
+    "focus": [
+      "LearnerTools"
+    ],
+    "include": [
+      "LearnerTools",
+      "Request",
+      "RestClient"
+    ],
+    "note": "LearnerTools limita chamadas, propaga o contexto confiável e invoca o Core. Ser uma classe interna de GuidanceService não altera sua responsabilidade no C3.",
+    "level": "C4",
+    "ids": [
+      "Request",
+      "LearnerTools",
+      "RestClient"
+    ],
+    "codeEdges": [
+      {
+        "from": "LearnerTools",
+        "to": "Request"
+      },
+      {
+        "from": "LearnerTools",
+        "to": "RestClient"
+      }
+    ]
+  },
+  {
+    "id": "c4-ml-api",
+    "title": "Entrada e validação da classificação",
+    "scope": "ml_api",
+    "sourceFile": "c4-codigo-5.mmd",
+    "focus": [
+      "app_py",
+      "Scores",
+      "Classification"
+    ],
+    "include": [
+      "app_py",
+      "Scores",
+      "Classification",
+      "engine_py"
+    ],
+    "contracts": {
+      "engine_py": [
+        "initialize",
+        "classify"
+      ]
+    },
+    "note": "app.py valida o corpo com Pydantic e encaminha a inferência ao motor. Os blocos Python representam módulos, modelos e funções reais, não classes Java.",
+    "level": "C4",
+    "ids": [
+      "app_py",
+      "Scores",
+      "Classification",
+      "engine_py"
+    ],
+    "codeEdges": [
+      {
+        "from": "Classification",
+        "to": "Scores"
+      },
+      {
+        "from": "app_py",
+        "to": "Classification"
+      },
+      {
+        "from": "app_py",
+        "to": "engine_py"
+      }
+    ]
+  },
+  {
+    "id": "c4-ml",
+    "title": "Motor compartilhado de machine learning",
+    "scope": "ml_runtime",
+    "sourceFile": "c4-codigo-5.mmd",
+    "focus": [
+      "engine_py"
+    ],
+    "include": [
+      "engine_py",
+      "app_py",
+      "worker_py",
+      "DecisionTreeClassifier",
+      "SQLiteConnection",
+      "Joblib"
+    ],
+    "contracts": {
+      "app_py": [
+        "lifespan",
+        "classify"
+      ],
+      "worker_py": [
+        "consume"
+      ]
+    },
+    "note": "O foco é engine.py, implementação do runtime de ML. app.py e worker.py são clientes em processos distintos; cada processo carrega sua cópia do módulo.",
+    "level": "C4",
+    "ids": [
+      "app_py",
+      "worker_py",
+      "engine_py",
+      "DecisionTreeClassifier",
+      "SQLiteConnection",
+      "Joblib"
+    ],
+    "codeEdges": [
+      {
+        "from": "app_py",
+        "to": "engine_py"
+      },
+      {
+        "from": "worker_py",
+        "to": "engine_py"
+      },
+      {
+        "from": "engine_py",
+        "to": "DecisionTreeClassifier"
+      },
+      {
+        "from": "engine_py",
+        "to": "SQLiteConnection"
+      },
+      {
+        "from": "engine_py",
+        "to": "Joblib"
+      }
+    ]
+  },
+  {
+    "id": "c4-frontend",
+    "level": "C4",
+    "title": "Funções da área da AF",
+    "scope": "ui_af",
+    "focus": [
+      "AF",
+      "LOGIN",
+      "LEARN",
+      "DOC",
+      "AGENT",
+      "TRAIN",
+      "RUN"
+    ],
+    "note": "São arquivos e funções Vue/JavaScript, não classes Java. LegacyApp é o alias de importação de App.vue."
+  }
+]

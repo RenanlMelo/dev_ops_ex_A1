@@ -1,0 +1,52 @@
+---
+title: "Componentes — Core: módulos da AC1 e AC2"
+---
+flowchart TB
+  web["Web Server<br/>[Container · Nginx]<br/>Entrega os arquivos da SPA e encaminha as chamadas /api ao Core."]
+  students["Alunos<br/>[Componente · Java / Spring Data JPA]<br/>Mantém colaboradores, consultas de identidade e locks de aluno."]
+  courses["Catálogo e cursos<br/>[Componente · Java / Spring Data JPA]<br/>Mantém cursos e fornece catálogo por contratos públicos Java."]
+  enrollments["Matrículas<br/>[Componente · Java / Spring Data JPA]<br/>Controla inscrições, conclusão e área de aprendizado."]
+  achievements["Conquistas e progresso<br/>[Componente · Java / Spring Data JPA]<br/>Calcula pontos, aprovações e badges e coordena os prêmios de conclusão."]
+  ranking["Ranking<br/>[Componente · Java / Spring Data JPA]<br/>Atualiza e consulta a projeção de classificação dos alunos."]
+  wallet["Carteira<br/>[Componente · Java / Spring Data JPA]<br/>Controla créditos, débitos e saldo de moedas com idempotência."]
+  rewards["Recompensas<br/>[Componente · Java / Spring Data JPA]<br/>Oferece catálogo e registra resgates com débito de moedas."]
+  coredb[("Dados de negócio<br/>[Container de dados · PostgreSQL / af_core]<br/>Persiste cadastros, gamificação, avaliações, documentos, consentimentos, jobs e outbox.")]
+  subgraph scope["Core · Container"]
+    students
+    courses
+    enrollments
+    achievements
+    ranking
+    wallet
+    rewards
+  end
+  web -->|"Encaminha matrículas e conclusões [HTTP / REST]"| enrollments
+  web -->|"Encaminha consultas e resgates [HTTP / REST]"| rewards
+  enrollments -->|"Consulta e bloqueia aluno [Java / StudentLookup e StudentLock]"| students
+  enrollments -->|"Consulta curso [Java / CourseLookup]"| courses
+  enrollments -->|"Registra conclusão [Java / CompletionAwardCommand]"| achievements
+  achievements -->|"Credita moedas de aprovação [Java / WalletOperations]"| wallet
+  achievements -->|"Atualiza projeção de pontos [Java / Scoreboard]"| ranking
+  rewards -->|"Debita moedas no resgate [Java / WalletOperations]"| wallet
+  rewards -->|"Valida e bloqueia aluno [Java / StudentLookup e StudentLock]"| students
+  ranking -->|"Obtém nomes e identidade [Java / StudentDirectory e StudentLookup]"| students
+  students -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  courses -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  enrollments -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  achievements -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  ranking -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  wallet -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  rewards -->|"Persiste e consulta dados próprios do módulo [JPA / SQL]"| coredb
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class web context
+  class students component
+  class courses component
+  class enrollments component
+  class achievements component
+  class ranking component
+  class wallet component
+  class rewards component
+  class coredb context

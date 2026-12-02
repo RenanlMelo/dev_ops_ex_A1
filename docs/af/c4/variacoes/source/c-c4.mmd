@@ -1,0 +1,16 @@
+classDiagram
+    direction LR
+    class AfLearningService["AfLearningService"] {
+        ~assess(user, answers)
+        ~classify(user, id, persist)
+    }
+    class AfGateways["AfGateways"] {
+        ~classify(scores)
+    }
+    class AfStore["AfStore"] {
+        +one(sql, args)
+        +jdbc()
+        +encode(value)
+    }
+    AfLearningService --> AfGateways : classify(scores)
+    AfLearningService --> AfStore : one() / jdbc()

@@ -1,99 +1,156 @@
-name: dev_ops_ac1
-
+name: dev_ops_af
 services:
   app:
     build: ./backend
-    image: dev_ops_ac1:latest
-    ports:
-      - "${SERVER_PORT:-8080}:8080"
     environment:
-      SERVER_PORT: ${SERVER_PORT:-8080}
-      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:h2:file:./data/demodb;AUTO_SERVER=TRUE}
-      SPRING_DATASOURCE_DRIVER_CLASS_NAME: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:-org.h2.Driver}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-sa}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
-      SPRING_H2_CONSOLE_ENABLED: ${SPRING_H2_CONSOLE_ENABLED:-true}
-    volumes:
-      - dev-ops-ac1-data:/app/data
-
-  frontend:
-    build: ./frontend
-    platform: linux/amd64
-    ports:
-      - "${FRONTEND_PORT:-8082}:80"
+      JAVA_TOOL_OPTIONS: -Xmx384m
+      AF_ENABLED: "true"
+      AF_PROTECT_LEGACY: "true"
+      AF_DEMO_ENABLED: "true"
+      AF_MESSAGING_ENABLED: "true"
+      AF_DEMO_PASSWORD: ${AF_DEMO_PASSWORD:-Af2026!}
+      AF_SERVICE_KEY: ${AF_SERVICE_KEY:-af-local-service-key}
+      AF_ML_URL: http://ml:8000
+      AF_AI_URL: http://ai:8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/af_core
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_USERNAME: af_core
+      SPRING_DATASOURCE_PASSWORD: ${AF_CORE_PASSWORD:-af-local-core}
+      SPRING_JPA_SHOW_SQL: "false"
+      SPRING_H2_CONSOLE_ENABLED: "false"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: af
+      SPRING_RABBITMQ_PASSWORD: ${AF_RABBIT_PASSWORD:-af-local-rabbit}
+    ports: ["${AF_API_PORT:-18080}:8080"]
     depends_on:
-      - app
-
-  postgres:
-    image: postgres:16-alpine
-    platform: linux/amd64
-    environment:
-      POSTGRES_DB: devopsac1
-      POSTGRES_USER: devopsac1
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or Jenkins credentials}
-    ports:
-      - "5432:5432"
-    volumes:
-      - dev-ops-ac1-postgres-data:/var/lib/postgresql/data
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U devopsac1"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
       interval: 10s
       timeout: 5s
-      retries: 5
-
-  pgadmin:
-    image: dpage/pgadmin4
-    platform: linux/amd64
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@admin.com}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env or Jenkins credentials}
-    ports:
-      - "${PGADMIN_PORT:-5051}:80"
+      retries: 20
+      start_period: 40s
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["${AF_FRONTEND_PORT:-18082}:80"]
     depends_on:
-      - postgres
+      app: {condition: service_healthy}
+    restart: unless-stopped
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_USER: af_admin
+      POSTGRES_PASSWORD: ${AF_DB_ADMIN_PASSWORD:-af-local-admin}
+      AF_CORE_PASSWORD: ${AF_CORE_PASSWORD:-af-local-core}
+      AF_AI_PASSWORD: ${AF_AI_PASSWORD:-af-local-ai}
     volumes:
-      - dev-ops-ac1-pgadmin-data:/var/lib/pgadmin
-
+      - af-postgres:/var/lib/postgresql/data
+      - ./infra/postgres/init.sh:/docker-entrypoint-initdb.d/01-af.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U af_admin -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: af
+      RABBITMQ_DEFAULT_PASS: ${AF_RABBIT_PASSWORD:-af-local-rabbit}
+    volumes: ["af-rabbit:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+  ml:
+    build: ./services/ml
+    environment:
+      AF_SERVICE_KEY: ${AF_SERVICE_KEY:-af-local-service-key}
+    volumes: ["af-models:/models"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  training-worker:
+    build: ./services/ml
+    command: ["python", "worker.py"]
+    environment:
+      RABBITMQ_URL: amqp://af:${AF_RABBIT_PASSWORD:-af-local-rabbit}@rabbitmq:5672/%2F
+    volumes: ["af-models:/models"]
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      ml: {condition: service_healthy}
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama:0.12.3
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KEEP_ALIVE: 2m
+    volumes: ["af-ollama:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  ollama-init:
+    image: ollama/ollama:0.12.3
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      CHAT_MODEL: ${AF_CHAT_MODEL:-qwen2.5:1.5b}
+    entrypoint: ["/bin/sh", "-ec", "ollama show \"$$CHAT_MODEL\" >/dev/null 2>&1 || ollama pull \"$$CHAT_MODEL\"; ollama show all-minilm >/dev/null 2>&1 || ollama pull all-minilm"]
+    depends_on:
+      ollama: {condition: service_healthy}
+    restart: on-failure
+  ai:
+    build:
+      context: .
+      dockerfile: services/ai-orchestrator/Dockerfile
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx384m
+      AI_DATABASE_URL: jdbc:postgresql://postgres:5432/af_ai
+      AI_DATABASE_USER: af_ai
+      AI_DATABASE_PASSWORD: ${AF_AI_PASSWORD:-af-local-ai}
+      AF_SERVICE_KEY: ${AF_SERVICE_KEY:-af-local-service-key}
+      OLLAMA_CHAT_MODEL: ${AF_CHAT_MODEL:-qwen2.5:1.5b}
+    depends_on:
+      postgres: {condition: service_healthy}
+      ollama-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    restart: unless-stopped
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.5.0
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - dev-ops-ac1-prometheus-data:/prometheus
-    ports:
-      - "${PROMETHEUS_PORT:-9090}:9090"
-    depends_on:
-      - app
-
+      - ./prometheus/af.yml:/etc/prometheus/prometheus.yml:ro
+      - af-prometheus:/prometheus
+    ports: ["${AF_PROMETHEUS_PORT:-19090}:9090"]
+    restart: unless-stopped
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:12.1.1
     environment:
-      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env or Jenkins credentials}
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${AF_GRAFANA_PASSWORD:-af-local-grafana}
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
-      - dev-ops-ac1-grafana-data:/var/lib/grafana
-    ports:
-      - "${GRAFANA_PORT:-3002}:3000"
-    depends_on:
-      - prometheus
-
-  cypress:
-    image: cypress/included:14.5.4
-    profiles: ["e2e"]
-    working_dir: /e2e
-    environment:
-      CYPRESS_BASE_URL: http://frontend
-    volumes:
-      - ./frontend:/e2e
-    depends_on:
-      - frontend
-    entrypoint: ["cypress", "run"]
-
+      - af-grafana:/var/lib/grafana
+    ports: ["${AF_GRAFANA_PORT:-13002}:3000"]
+    restart: unless-stopped
 volumes:
-  dev-ops-ac1-data:
-  dev-ops-ac1-postgres-data:
-  dev-ops-ac1-pgadmin-data:
-  dev-ops-ac1-prometheus-data:
-  dev-ops-ac1-grafana-data:
+  af-postgres:
+  af-rabbit:
+  af-models:
+  af-ollama:
+  af-prometheus:
+  af-grafana:

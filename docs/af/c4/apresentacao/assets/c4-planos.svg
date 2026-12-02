@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="771" viewBox="0 0 1180 771" role="img" aria-labelledby="title desc"><title id="title">C4 — Nível 4 | Diagrama de código — Planos de aprendizagem</title><desc id="desc">Componente: Planos de Aprendizagem · Container: Core. AfStudyPlanService solicita autorização, valida o catálogo e persiste o plano. Consentimento, catálogo e persistência ficam fora desta fronteira.. Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca. Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência. + público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções. Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#17324D"><text x="30" y="30" font-size="14" fill="#175B99">FORMA / A · Apresentação completa / C4 — Nível 4</text><text x="30" y="67" font-size="27" font-weight="bold">Código — Planos de aprendizagem</text><text x="30" y="94" font-size="15">Componente: Planos de Aprendizagem · Container: Core · Implementação atual · 2026-12-01</text></g><g transform="translate(158,120)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 470)">
+<title>code</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-470 846.23,-470 846.23,18 -18,18"/>
+<g id="clust1" class="cluster">
+<title>cluster_component</title>
+<path fill="white" stroke="#175b99" stroke-dasharray="5,2" d="M20,-69C20,-69 343.29,-69 343.29,-69 349.29,-69 355.29,-75 355.29,-81 355.29,-81 355.29,-381 355.29,-381 355.29,-387 349.29,-393 343.29,-393 343.29,-393 20,-393 20,-393 14,-393 8,-387 8,-381 8,-381 8,-81 8,-81 8,-75 14,-69 20,-69"/>
+<text xml:space="preserve" text-anchor="middle" x="181.64" y="-374.6" font-family="Arial" font-size="16.00" fill="#175b99">Planos de Aprendizagem</text>
+<text xml:space="preserve" text-anchor="middle" x="181.64" y="-355.4" font-family="Arial" font-size="16.00" fill="#175b99">[Componente C3 · Core]</text>
+</g>
+<!-- AfStudyPlanService&#45;&gt;AfLearningConsentService -->
+<g id="edge1" class="edge">
+<title>AfStudyPlanService&#45;&gt;AfLearningConsentService</title>
+<path fill="none" stroke="#175b99" d="M333.03,-261.95C395.09,-284.21 466.91,-309.97 529.18,-332.31"/>
+<polygon fill="#175b99" stroke="#175b99" points="528.27,-334.59 535.69,-334.65 529.93,-329.98 528.27,-334.59"/>
+<text xml:space="preserve" text-anchor="middle" x="435.65" y="-344.99" font-family="Arial" font-size="14.00" fill="#334155">solicita autorização de</text>
+<text xml:space="preserve" text-anchor="middle" x="435.65" y="-328.19" font-family="Arial" font-size="14.00" fill="#334155">gravação</text>
+</g>
+<!-- AfStudyPlanService&#45;&gt;AfStore -->
+<g id="edge3" class="edge">
+<title>AfStudyPlanService&#45;&gt;AfStore</title>
+<path fill="none" stroke="#175b99" d="M333.03,-208C396.47,-208 470.12,-208 533.33,-208"/>
+<polygon fill="#175b99" stroke="#175b99" points="533.26,-210.45 540.26,-208 533.26,-205.55 533.26,-210.45"/>
+<text xml:space="preserve" text-anchor="middle" x="435.65" y="-229" font-family="Arial" font-size="14.00" fill="#334155">persiste e consulta</text>
+<text xml:space="preserve" text-anchor="middle" x="435.65" y="-212.2" font-family="Arial" font-size="14.00" fill="#334155">planos próprios</text>
+</g>
+<!-- AfStudyPlanService&#45;&gt;CourseCatalog -->
+<g id="edge2" class="edge">
+<title>AfStudyPlanService&#45;&gt;CourseCatalog</title>
+<path fill="none" stroke="#175b99" d="M333.03,-159.48C396.6,-138.97 470.42,-115.15 533.72,-94.72"/>
+<polygon fill="#175b99" stroke="#175b99" points="534.43,-97.07 540.34,-92.59 532.92,-92.41 534.43,-97.07"/>
+<text xml:space="preserve" text-anchor="middle" x="435.65" y="-150.86" font-family="Arial" font-size="14.00" fill="#334155">consulta cursos válidos</text>
+</g>
+<!-- AfLearningConsentService -->
+<g id="node1" class="node">
+<title>AfLearningConsentService</title>
+<polygon fill="#f0f2f5" stroke="none" points="537.02,-322 537.02,-452 828.23,-452 828.23,-322 537.02,-322"/>
+<text xml:space="preserve" text-anchor="start" x="567.1" y="-424.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfLearningConsentService</text>
+<text xml:space="preserve" text-anchor="start" x="645.93" y="-412.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="549.02" y="-373" font-family="Arial" font-size="15.00" fill="#334155">~execute(user: AfIdentity.User, consent:</text>
+<text xml:space="preserve" text-anchor="start" x="549.02" y="-355" font-family="Arial" font-size="15.00" fill="#334155">String, requestId: String, tool: String,</text>
+<text xml:space="preserve" text-anchor="start" x="549.02" y="-337" font-family="Arial" font-size="15.00" fill="#334155">action: Supplier&lt;T&gt;) : T</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="537.02,-399 537.02,-399 828.23,-399 828.23,-399 537.02,-399"/>
+<polygon fill="none" stroke="#98a2b3" points="537.02,-322 537.02,-452 828.23,-452 828.23,-322 537.02,-322"/>
+</g>
+<!-- AfStudyPlanService -->
+<g id="node2" class="node">
+<title>AfStudyPlanService</title>
+<polygon fill="#eff5fb" stroke="none" points="30,-91.2 30,-324.8 333.29,-324.8 333.29,-91.2 30,-91.2"/>
+<text xml:space="preserve" text-anchor="start" x="96.11" y="-297.6" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfStudyPlanService</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-254.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;AfStore store</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-236.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;CourseCatalog courses</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-218.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;AfLearningConsentService consents</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-178.2" font-family="Arial" font-size="15.00" fill="#334155">~create(user: AfIdentity.User, consent:</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-160.2" font-family="Arial" font-size="15.00" fill="#334155">String, requestId: String, args: Map) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-142.2" font-family="Arial" font-size="15.00" fill="#334155">&#45;persist(user: AfIdentity.User, requestId:</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-124.2" font-family="Arial" font-size="15.00" fill="#334155">String, args: Map) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="42" y="-106.2" font-family="Arial" font-size="15.00" fill="#334155">~list(user: AfIdentity.User) : List</text>
+<polygon fill="#175b99" stroke="#175b99" points="30,-280.2 30,-280.2 333.29,-280.2 333.29,-280.2 30,-280.2"/>
+<polygon fill="#175b99" stroke="#175b99" points="30,-204.2 30,-204.2 333.29,-204.2 333.29,-204.2 30,-204.2"/>
+<polygon fill="none" stroke="#175b99" points="30,-91.2 30,-324.8 333.29,-324.8 333.29,-91.2 30,-91.2"/>
+</g>
+<!-- AfStore -->
+<g id="node3" class="node">
+<title>AfStore</title>
+<polygon fill="#f0f2f5" stroke="none" points="541.63,-134 541.63,-282 823.63,-282 823.63,-134 541.63,-134"/>
+<text xml:space="preserve" text-anchor="start" x="650.12" y="-254.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">AfStore</text>
+<text xml:space="preserve" text-anchor="start" x="645.93" y="-242.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="553.63" y="-203" font-family="Arial" font-size="15.00" fill="#334155">+jdbc() : JdbcTemplate</text>
+<text xml:space="preserve" text-anchor="start" x="553.63" y="-185" font-family="Arial" font-size="15.00" fill="#334155">+one(sql: String, args: Object...) : Map</text>
+<text xml:space="preserve" text-anchor="start" x="553.63" y="-167" font-family="Arial" font-size="15.00" fill="#334155">+list(sql: String, args: Object...) : List</text>
+<text xml:space="preserve" text-anchor="start" x="553.63" y="-149" font-family="Arial" font-size="15.00" fill="#334155">+encode(value: Object) : String</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="541.63,-229 541.63,-229 823.63,-229 823.63,-229 541.63,-229"/>
+<polygon fill="none" stroke="#98a2b3" points="541.63,-134 541.63,-282 823.63,-282 823.63,-134 541.63,-134"/>
+</g>
+<!-- CourseCatalog -->
+<g id="node4" class="node">
+<title>CourseCatalog</title>
+<polygon fill="#f0f2f5" stroke="none" points="541.63,0 541.63,-94 823.63,-94 823.63,0 541.63,0"/>
+<text xml:space="preserve" text-anchor="start" x="618.62" y="-66.8" font-family="Arial" font-weight="bold" font-size="18.00" fill="#334155">CourseCatalog</text>
+<text xml:space="preserve" text-anchor="start" x="619.58" y="-54.2" font-family="Arial" font-size="12.00" fill="#334155">&lt;&lt;interface, contexto&gt;&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="553.63" y="-15" font-family="Arial" font-size="15.00" fill="#334155">+list(limit: int) : List&lt;CourseView&gt;</text>
+<polygon fill="#98a2b3" stroke="#98a2b3" points="541.63,-41 541.63,-41 823.63,-41 823.63,-41 541.63,-41"/>
+<polygon fill="none" stroke="#98a2b3" points="541.63,0 541.63,-94 823.63,-94 823.63,0 541.63,0"/>
+</g>
+</g>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#526174"><line x1="30" x2="1150" y1="638" y2="638" stroke="#D8E0E8"/><text x="30" y="661">AfStudyPlanService solicita autorização, valida o catálogo e persiste o plano. Consentimento, catálogo e persistência ficam fora desta fronteira.</text><text x="30" y="683">Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca</text><text x="30" y="704">Seta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência</text><text x="30" y="725">+ público · - privado · ~ acesso de pacote · # protegido · &lt;&lt;record&gt;&gt;: tipo de dados · &lt;&lt;module&gt;&gt;: arquivo com funções</text><text x="30" y="746">Java: Map = Map&lt;String, Object&gt;; List sem argumento = List&lt;Map&lt;String, Object&gt;&gt;; T é o tipo genérico de execute.</text></g></svg>

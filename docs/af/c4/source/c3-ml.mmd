@@ -1,0 +1,30 @@
+---
+title: "Componentes — ML API"
+---
+flowchart LR
+  core["Core<br/>[Container · Java 21 / Spring Boot 4]<br/>Regras de negócio, identidade, consentimento, documentos e pedidos de treinamento."]
+  ml_api["API de classificação<br/>[Componente · FastAPI / Pydantic / app.py]<br/>Autoriza o serviço, valida scores e expõe classificação e health."]
+  ml_runtime["Runtime de inferência<br/>[Componente · Python / engine.py]<br/>Observa a versão ativa e executa predição com o modelo em memória."]
+  ml_metrics["Telemetria de inferência<br/>[Componente · prometheus-client / app.py]<br/>Registra latência da predição e expõe métricas para coleta."]
+  models[("Registry e artefatos de ML<br/>[Container de dados · SQLite / joblib / arquivos]<br/>Mantém resultados idempotentes de treino, versão ativa e artefatos do modelo.")]
+  prometheus["Métricas<br/>[Container · Prometheus]<br/>Coleta indicadores HTTP de Core, ML API e AI Orchestrator."]
+  subgraph scope["ML API · Container"]
+    ml_api
+    ml_runtime
+    ml_metrics
+  end
+  core -->|"Envia contrato de classificação com chave [HTTP / JSON]"| ml_api
+  ml_api -->|"Inicializa ou consulta o modelo [Python / chamadas]"| ml_runtime
+  ml_api -->|"Registra tempo de inferência [Python / Histogram]"| ml_metrics
+  ml_runtime -->|"Lê registry e artefato da versão ativa [SQLite / joblib]"| models
+  prometheus -->|"Coleta /metrics [HTTP / scrape]"| ml_metrics
+  classDef focus fill:#1168BD,color:#FFFFFF,stroke:#1C5D99
+  classDef component fill:#DDEBFA,color:#17324D,stroke:#1C5D99
+  classDef context fill:#E9EDF2,color:#17324D,stroke:#9AA7B6
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#1C5D99
+  class core context
+  class ml_api component
+  class ml_runtime component
+  class ml_metrics component
+  class models context
+  class prometheus context

@@ -1,0 +1,23 @@
+---
+title: "Ranking, carteira e recompensas"
+---
+flowchart LR
+  web["Entrada web<br/>[Container · Nginx]<br/>Entrega a SPA e encaminha /api."]
+  achievements["Conquistas e progresso<br/>[Componente · Java / JPA]<br/>Calcula prêmios da conclusão."]
+  ranking["Ranking<br/>[Componente · Java / JPA]<br/>Mantém a projeção de pontos."]
+  wallet["Carteira<br/>[Componente · Java / JPA]<br/>Controla lançamentos e saldo."]
+  rewards["Recompensas<br/>[Componente · Java / JPA]<br/>Registra resgates e débito."]
+  students["Alunos<br/>[Componente · Java / JPA]<br/>Mantém alunos e locks."]
+  subgraph scope["Core · Container"]
+    achievements
+    ranking
+    wallet
+    rewards
+    students
+  end
+  web -->|"Encaminha consultas e resgates [HTTP / REST]"| rewards
+  achievements -->|"Credita moedas de aprovação [Java / WalletOperations]"| wallet
+  achievements -->|"Atualiza projeção de pontos [Java / Scoreboard]"| ranking
+  rewards -->|"Debita moedas no resgate [Java / WalletOperations]"| wallet
+  rewards -->|"Valida e bloqueia aluno [Java / StudentLookup e StudentLock]"| students
+  ranking -->|"Obtém nomes e identidade [Java / StudentDirectory e StudentLookup]"| students

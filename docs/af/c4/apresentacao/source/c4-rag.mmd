@@ -1,0 +1,55 @@
+---
+title: "C4 — Nível 4 | Código — Indexação e recuperação com fontes"
+---
+classDiagram
+    direction LR
+    %% Sistema: FORMA; container: AI Orchestrator; componente: Indexação e RAG
+    namespace ai_rag {
+    class RagService {
+        -VectorStore vectors
+        -ChatClient chat
+        +index(input: InputDocument) : Map
+        +recommend(input: Request) : Map
+    }
+    class InputDocument {
+        <<record>>
+        -String id
+        -String ownerId
+        -String title
+        -String visibility
+        -String text
+    }
+    class Request {
+        <<record>>
+        -String ownerId
+        -String question
+        -List~Course~ courses
+        -List~Map~ assessments
+    }
+    class Answer {
+        <<record>>
+        -String answer
+        -List~Long~ courseIds
+    }
+    }
+    class VectorStore {
+        <<interface Spring AI>>
+        +add(documents: List~Document~) : void
+        +similaritySearch(request: SearchRequest) : List~Document~
+    }
+    class ChatClient {
+        <<interface Spring AI>>
+        +prompt() : ChatClientRequestSpec
+    }
+    RagService --> VectorStore : grava e recupera contexto filtrado
+    RagService --> ChatClient : solicita proposta fundamentada
+    RagService ..> InputDocument : recebe texto e metadados
+    RagService ..> Request : recebe contexto autorizado
+    RagService ..> Answer : decodifica proposta do modelo
+    style RagService fill:#EFF5FB,stroke:#175B99
+    style InputDocument fill:#EFF5FB,stroke:#175B99
+    style Request fill:#EFF5FB,stroke:#175B99
+    style Answer fill:#EFF5FB,stroke:#175B99
+    style VectorStore fill:#F0F2F5,stroke:#98A2B3
+    style ChatClient fill:#F0F2F5,stroke:#98A2B3
+    note "Azul + borda do componente: implementação em foco · cinza: contrato de outro componente ou biblioteca\nSeta contínua: associação / chamada · tracejada: dependência · direção: cliente → dependência\n+ público · - privado · ~ acesso de pacote · # protegido · <<record>>: tipo de dados · <<module>>: arquivo com funções\nJava: Map = Map<String, Object>; List sem argumento = List<Map<String, Object>>; T é o tipo genérico de execute."
