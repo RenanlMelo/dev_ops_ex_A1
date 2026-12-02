@@ -25,8 +25,10 @@ const skillNames = { java: 'Programação em Java', sql: 'Banco de dados', devop
 const levelName = level => ({ INICIANTE: 'Iniciante', INTERMEDIARIO: 'Intermediário', AVANCADO: 'Avançado' }[level] || 'Nível não disponível')
 const navigation = computed(() => [
   { id: 'competencias', label: 'Minhas habilidades', icon: 'competencies' },
+  { id: 'documentos', label: 'Documentos', icon: 'documents' },
   { id: 'agente', label: 'Orientação e planos', icon: 'guidance' },
   ...(user.value?.role === 'ADMIN' ? [
+    { id: 'treinamento', label: 'Treinar a IA', icon: 'training' },
     { id: 'cursos', label: 'Cursos e conquistas', icon: 'courses' }
   ] : [])
 ])
@@ -58,9 +60,27 @@ async function run(action, operation = '', target = null) {
   } finally { busy.value = false; pendingAction.value = ''; pendingTarget.value = null }
 }
 async function load() {
-  const [q, a, p, au, c] = await Promise.all(['/af/questionnaires/current', '/af/assessments', '/af/study-plans', '/af/audit', '/af/courses'].map(path => api(path)))
-  questions.value = q; assessments.value = a; plans.value = p; audit.value = au; catalog.value = c
+  const [q, a, d, p, au, c] = await Promise.all(['/af/questionnaires/current', '/af/assessments', '/af/documents', '/af/study-plans', '/af/audit', '/af/courses'].map(path => api(path)))
+  questions.value = q; assessments.value = a; documents.value = d; plans.value = p; audit.value = au; catalog.value = c
+  if (user.value?.role === 'ADMIN') { jobs.value = await api('/af/training-jobs'); trainingRefreshError.value = '' }
 }
+async function refreshTraining() {
+  if (busy.value || refreshingTraining) return
+  const owner = user.value?.id
+  refreshingTraining = true
+  try {
+    const result = await api('/af/training-jobs')
+    if (user.value?.id === owner) jobs.value = result
+  } catch (e) {
+    if (user.value?.id !== owner) return
+    trainingRefreshError.value = 'Não foi possível atualizar o treinamento. Clique em Verificar andamento para tentar novamente.'
+    if (e.status === 401) { user.value = null; sessionStorage.removeItem('af-token') }
+  } finally { refreshingTraining = false }
+}
+watch(() => [tab.value, user.value?.id, jobs.value.some(isTraining), trainingRefreshError.value], () => {
+  clearInterval(trainingTimer)
+  if (tab.value === 'treinamento' && user.value?.role === 'ADMIN' && jobs.value.some(isTraining) && !trainingRefreshError.value) trainingTimer = setInterval(refreshTraining, 3000)
+})
 async function login() {
   await run(async () => {
     const result = await api('/af/login', { method: 'POST', body: JSON.stringify({ username: username.value, password: password.value }) })
@@ -88,8 +108,18 @@ function closeOnEscape(event) {
 async function submitAssessment() {
   await run(async () => { await api('/af/assessments', { method: 'POST', body: JSON.stringify({ answers: answers.value }) }); await load(); notice.value = 'Avaliação salva. Confira sua pontuação no histórico.' })
 }
+async function upload() {
+  await run(async () => {
+    if (!file.value) throw new Error('Selecione um arquivo TXT ou PDF.')
+    const body = new FormData(); body.append('title', title.value); body.append('visibility', visibility.value); body.append('file', file.value)
+    const result = await api('/af/documents', { method: 'POST', body }); await load()
+    notice.value = result.status === 'INDEXED' ? 'Documento pronto para ser consultado nas recomendações.' : 'Documento salvo, mas ainda não está pronto para consulta. Clique em Preparar para consulta para tentar novamente.'
+  }, 'upload')
+}
+async function index(id) { await run(async () => { await api(`/af/documents/${id}/index`, { method: 'POST' }); await load() }, 'index', id) }
 async function grant() { await run(async () => { consent.value = await api('/af/agent-consents', { method: 'POST', body: JSON.stringify({ scopes: scopes.value }) }) }) }
 async function revoke() { await run(async () => { await api(`/af/agent-consents/${consent.value.id}`, { method: 'DELETE' }); consent.value = null; notice.value = 'Autorização encerrada. O assistente não pode mais usar essas ações.' }) }
+async function train() { await run(async () => { await api('/af/training-jobs', { method: 'POST' }); await load(); notice.value = 'Treinamento solicitado. O andamento será atualizado automaticamente enquanto esta página estiver aberta.' }, 'train') }
 onMounted(async () => {
   document.addEventListener('pointerdown', closeOutside); document.addEventListener('keydown', closeOnEscape)
   if (sessionStorage.getItem('af-token')) await run(async () => { user.value = await api('/af/me'); await load() })
@@ -137,11 +167,15 @@ onUnmounted(() => {
             </article>
             <aside class="af-card"><h2>Meu histórico</h2><p v-if="!assessments.length">Suas avaliações aparecerão aqui.</p><article v-for="a in assessments" :key="a.id" class="af-result"><time>{{ date(a.created_at) }}</time><dl><template v-for="(score, key) in parse(a.scores)" :key="key"><dt>{{ skillNames[key.toLowerCase()] || key }}</dt><dd>{{ score }} / 100</dd></template></dl></article></aside>
           </section>
-
+          <section v-if="tab === 'documentos'" class="af-grid">
+            <article class="af-card"><p class="af-eyebrow">DOCUMENTOS PARA SUAS CONSULTAS</p><h1>Documentos da organização</h1><p>Envie políticas ou orientações em arquivo de texto (TXT) ou PDF com texto selecionável. Limite de 10 MB e 200 mil caracteres. Ao salvar um TXT, escolha a opção UTF-8.</p><form :aria-busy="isPending('upload')" @submit.prevent="upload"><label>Título<input v-model="title" required maxlength="160" :disabled="busy"></label><label>Quem pode consultar?<select v-model="visibility" :disabled="busy"><option value="PRIVATE">Somente eu</option><option v-if="user.role === 'ADMIN'" value="PUBLIC">Todos os colaboradores</option></select></label><label>Arquivo<input type="file" accept=".txt,.pdf" @change="file=$event.target.files[0]" required :disabled="busy"></label><button class="af-primary af-ai-button" :disabled="busy"><span v-if="isPending('upload')" class="af-spinner" aria-hidden="true"></span>{{ isPending('upload') ? 'Enviando e preparando…' : 'Enviar documento' }}</button></form></article>
+            <article class="af-card"><h2>Documentos disponíveis</h2><p v-if="!documents.length">Envie um documento para começar.</p><article v-for="d in documents" :key="d.id" class="af-result"><h3>{{ d.title }}</h3><p>{{ d.visibility === 'PUBLIC' ? 'Disponível para todos' : 'Somente você' }} · {{ d.status === 'INDEXED' ? 'Pronto para consulta' : 'Aguardando preparação' }}</p><button v-if="d.status !== 'INDEXED'" class="af-ai-button" @click="index(d.id)" :disabled="busy"><span v-if="isPending('index', d.id)" class="af-spinner" aria-hidden="true"></span>{{ isPending('index', d.id) ? 'Preparando…' : 'Preparar para consulta' }}</button></article></article>
+          </section>
           <section v-if="tab === 'agente'" class="af-grid">
             <article class="af-card"><p class="af-eyebrow">SEU PRÓXIMO PASSO</p><h1>Orientação com sua autorização</h1><p>Escolha o que o assistente pode fazer por você. Essa autorização vale por 30 minutos, e você pode encerrá-la a qualquer momento.</p><fieldset :disabled="!!consent || busy"><legend>O que o assistente pode fazer?</legend><label v-for="(label, key) in names" :key="key" class="af-option"><input type="checkbox" :value="key" v-model="scopes">{{ label }}</label></fieldset><button v-if="!consent" @click="grant" :disabled="busy || !scopes.length">Permitir as ações escolhidas</button><div v-else><p>Autorização ativa até {{ date(consent.expiresAt) }}</p><button @click="revoke" :disabled="busy">Encerrar autorização</button></div></article>
             <aside class="af-card"><h2>Meus planos salvos</h2><p v-if="!plans.length">Nenhum plano salvo ainda.</p><article v-for="p in plans" :key="p.id" class="af-result"><time>{{ date(p.created_at) }}</time><p><strong>Cursos disponíveis para estudar</strong></p><ul><li v-for="course in planCourses(p)" :key="course.id">{{ course.name }}</li></ul><details><summary>Por que esses cursos foram sugeridos?</summary><p>{{ parse(p.content).description }}</p><small>A explicação da inteligência artificial pode conter erros. Confira os cursos disponíveis na lista acima.</small></details></article><h2>Histórico do assistente</h2><p v-if="!audit.length">As consultas e os pedidos para salvar planos aparecerão aqui.</p><ul class="af-audit"><li v-for="(a,i) in audit" :key="i">{{ names[a.tool] || 'Outra ação do assistente' }} · {{ a.outcome === 'ALLOWED' ? 'Autorizado' : 'Não autorizado' }}<small>{{ date(a.created_at) }}</small></li></ul></aside>
           </section>
+          <section v-if="tab === 'treinamento'" class="af-card"><p class="af-eyebrow">PREPARAÇÃO DA INTELIGÊNCIA ARTIFICIAL</p><h1>Treinar a inteligência artificial</h1><p>Prepare a inteligência artificial para analisar as avaliações. O treinamento usa exemplos fictícios, criados para esta demonstração. Acompanhe o andamento abaixo, sem precisar ficar atualizando a página.</p><div class="af-actions"><button class="af-primary af-ai-button" @click="train" :disabled="busy"><span v-if="isPending('train')" class="af-spinner" aria-hidden="true"></span>{{ isPending('train') ? 'Solicitando treinamento…' : 'Iniciar treinamento' }}</button><button @click="run(load)" :disabled="busy">Verificar andamento</button></div><p v-if="trainingRefreshError" role="alert" class="af-error">{{ trainingRefreshError }}</p><p v-if="!jobs.length">Nenhuma solicitação registrada.</p><article v-for="j in jobs" :key="j.id" class="af-result"><h3>{{ trainingStatus(j.status) }}</h3><time>{{ date(j.created_at) }}</time><AfLoading v-if="isTraining(j)" :title="j.status === 'QUEUED' ? 'Aguardando início do treinamento…' : 'Treinamento em andamento…'" detail="Você pode continuar usando a plataforma enquanto o treinamento acontece." /><div v-if="j.result"><p v-if="parse(j.result).accuracy != null">Acertos nos testes com exemplos fictícios: <strong>{{ (parse(j.result).accuracy*100).toFixed(1) }}%</strong></p><details v-if="parse(j.result).macroF1 != null"><summary>Mais detalhes sobre o resultado</summary><p>Indicador complementar de qualidade (F1): {{ parse(j.result).macroF1.toFixed(3) }}. Valores mais próximos de 1 são melhores.</p><p>Esses resultados vêm de exemplos fictícios, usados apenas para demonstração.</p></details><p v-if="parse(j.result).error">O treinamento não pôde ser concluído. Tente iniciar o treinamento novamente.</p></div></article></section>
         </main>
         <section v-else class="af-legacy" aria-label="Cursos e conquistas"><div class="af-legacy-heading"><p class="af-eyebrow">APRENDA. CONQUISTE. EVOLUA.</p><h1>Cursos e conquistas</h1></div><LegacyApp :embedded="true" /></section>
       </div>

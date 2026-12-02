@@ -26,6 +26,7 @@ class AfSecurityAndWorkflowTest {
     @Autowired AfLearningConsentService consents;
     @Autowired AfStudyPlanService plans;
     @Autowired AfLearningService learning;
+    @Autowired AfTrainingService training;
     @MockitoBean AfGateways gateways;
     @Autowired com.example.devopsac1.curso.api.CourseCommand courseCommand;
     private AfIdentity.User learner;
@@ -88,6 +89,17 @@ class AfSecurityAndWorkflowTest {
         assertThrows(AfException.class, () -> agents.tool(learner, "af-local-service-key", consent, AfStore.id(), "create_plan", Map.of("courseIds", List.of(-1L))));
         assertThrows(AfException.class, () -> agents.tool(learner, "af-local-service-key", consent, AfStore.id(), "create_plan", Map.of("courseIds", List.of(courseId + 0.5))));
     }
+    @Test void trainingAcceptsWithoutMlAndResultsNeverRegress() {
+        var admin = new AfIdentity.User(learner.id(), learner.username(), learner.name(), "ADMIN", null);
+        String id = (String) training.create(admin).get("id");
+        assertEquals(1, store.jdbc().queryForObject("SELECT COUNT(*) FROM af_outbox WHERE delivered=false", Integer.class));
+        training.result(Map.of("jobId", id, "status", "SUCCEEDED", "version", 2));
+        training.result(Map.of("jobId", id, "status", "RUNNING", "version", 1));
+        training.result(Map.of("jobId", id, "status", "SUCCEEDED", "version", 2));
+        assertEquals("SUCCEEDED", training.job(admin, id).get("status"));
+        assertThrows(AfException.class, () -> training.create(learner));
+    }
+
     @Test void learningProtectsPlansEvenWhenTheAgentAdapterIsBypassed() {
         Long course = courseCommand.create("Plano autorizado por Aprendizagem").id();
         var arguments = Map.<String, Object>of("courseIds", List.of(course), "description", "Proposta da IA");
