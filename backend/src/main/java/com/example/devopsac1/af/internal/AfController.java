@@ -44,9 +44,12 @@ public class AfController {
         return learning.assess(user(request), body.answers());
     }
     @GetMapping("/assessments") Object assessments(HttpServletRequest request) { return learning.assessments(user(request)); }
+    @PostMapping("/assessments/{id}/classification") Object classify(HttpServletRequest request, @PathVariable String id) { return learning.classify(user(request), id, true); }
+    @GetMapping("/assessments/{id}/classification") Object queryClassification(HttpServletRequest request, @PathVariable String id) { return learning.classify(user(request), id, false); }
     @GetMapping("/documents") Object documents(HttpServletRequest request) { return documents.list(user(request)); }
     @PostMapping("/documents") Object upload(HttpServletRequest request, @RequestParam String title, @RequestParam(defaultValue = "PRIVATE") String visibility, @RequestParam MultipartFile file) throws IOException { return documents.upload(user(request), title, visibility, file); }
     @PostMapping("/documents/{id}/index") Object index(HttpServletRequest request, @PathVariable String id) { return documents.index(user(request), id); }
+    @PostMapping("/recommendations") Object recommendations(HttpServletRequest request, @Valid @RequestBody Question body) { return learning.recommendations(user(request), body.question()); }
     @PostMapping("/agent-consents") Object consent(HttpServletRequest request, @RequestBody Consent body) { return consents.grant(user(request), body.scopes()); }
     @DeleteMapping("/agent-consents/{id}") void revoke(HttpServletRequest request, @PathVariable String id) { consents.revoke(user(request), id); }
     @PostMapping("/guidance") Object guidance(HttpServletRequest request, @RequestHeader("Authorization") String authorization, @Valid @RequestBody Guidance body) { return agents.guidance(user(request), authorization, body.consentId(), body.question(), Boolean.TRUE.equals(body.savePlan())); }

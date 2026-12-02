@@ -20,10 +20,11 @@ public class AfLearningService {
         new Question("devops-2", "devops", "O que um healthcheck verifica?", List.of("Salário do usuário", "Código fonte", "Disponibilidade do serviço")));
     private static final int[] ANSWERS = {0, 1, 2, 0, 1, 2};
     private final AfStore store;
+    private final AfGateways gateways;
     private final CourseCatalog courses;
     private final AfLearningConsentService consents;
-    public AfLearningService(AfStore store, CourseCatalog courses, AfLearningConsentService consents) {
-        this.store = store; this.courses = courses; this.consents = consents;
+    public AfLearningService(AfStore store, AfGateways gateways, CourseCatalog courses, AfLearningConsentService consents) {
+        this.store = store; this.gateways = gateways; this.courses = courses; this.consents = consents;
     }
 
     List<Question> questionnaire() { return QUESTIONS; }
@@ -53,5 +54,15 @@ public class AfLearningService {
 
     List<Map<String, Object>> assessments(AfIdentity.User user) {
         return store.list("SELECT id, scores, created_at, classification FROM af_assessment WHERE owner_id=? ORDER BY created_at DESC LIMIT 100", user.id());
+    }
+    Map<String, Object> classify(AfIdentity.User user, String id, boolean persist) {
+        Map<String, Object> row = store.one("SELECT scores FROM af_assessment WHERE id=? AND owner_id=?", id, user.id());
+        Map<String, Object> result = gateways.classify(store.decode((String) row.get("scores")));
+        if (persist) { store.jdbc().update("UPDATE af_assessment SET classification=? WHERE id=? AND owner_id=?", store.encode(result), id, user.id()); }
+        return result;
+    }
+    Map<String, Object> recommendations(AfIdentity.User user, String question) {
+        if (question == null || question.isBlank() || question.length() > 2000) { throw new AfException(400, "Informe uma pergunta de até 2.000 caracteres."); }
+        return gateways.ai("/recommendations", Map.of("ownerId", user.id(), "question", question, "courses", courses(), "assessments", assessments(user)));
     }
 }

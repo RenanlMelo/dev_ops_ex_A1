@@ -1,6 +1,8 @@
 package com.example.devopsac1.af.internal;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import java.util.List;
@@ -54,9 +56,11 @@ class AfSecurityAndWorkflowTest {
             .content("{\"answers\":{\"java-1\":0,\"java-2\":1,\"sql-1\":2,\"sql-2\":0,\"devops-1\":1,\"devops-2\":2}}"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.scores.java").value(100)).andReturn().getResponse().getContentAsString();
         String id = JsonPath.read(response, "$.id");
+        when(gateways.classify(anyMap())).thenThrow(new AfException(503, "unavailable"));
+        mvc.perform(post("/af/assessments/" + id + "/classification").header("Authorization", token)).andExpect(status().isServiceUnavailable());
         assertEquals(1, store.jdbc().queryForObject("SELECT COUNT(*) FROM af_assessment WHERE id=?", Integer.class, id));
         store.jdbc().update("UPDATE af_assessment SET owner_id=? WHERE id=?", AfStore.id(), id);
-        mvc.perform(get("/af/assessments").header("Authorization", token)).andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+        mvc.perform(get("/af/assessments/" + id + "/classification").header("Authorization", token)).andExpect(status().isNotFound());
     }
     @Test void everyToolChecksScopesRevocationAndAudit() {
         String consent = (String) consents.grant(learner, List.of("read_assessments")).get("id");
